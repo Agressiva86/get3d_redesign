@@ -2,7 +2,59 @@
 /* Cookies — stany JS, przełączniki */
 body.cookie-open { overflow: hidden; }
 .cookie[hidden] { display: none; }
-.cookie-card.is-wide { width: min(1040px, 100%); }
+.cookie-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 15rem);
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+}
+.cookie-layout-main { min-width: 0; }
+.cookie-layout-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+.cookie-layout-actions .btn {
+  width: 100%;
+}
+.btn-cookie-alt {
+  --pill: var(--stone-200);
+  --pill-on: var(--stone-300);
+  --pill-ink: var(--ink);
+  --chip: var(--dark-2);
+  --btn-h: 52px;
+  background: var(--stone-200);
+  color: var(--ink);
+  border-color: var(--stone-200);
+  filter: none;
+}
+.btn-cookie-alt::after {
+  content: none;
+}
+.btn-cookie-alt:has(.btn-chip):hover .btn-chip,
+.btn-cookie-alt:has(.btn-chip):focus-visible .btn-chip {
+  color: var(--dark-2);
+}
+@media (max-width: 720px) {
+  .cookie {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 1rem;
+  }
+  .cookie-layout {
+    grid-template-columns: 1fr;
+  }
+  .cookie-layout-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+  .cookie-layout-actions .btn {
+    width: 100%;
+  }
+}
 .cookie-switch {
   position: relative;
   display: inline-flex;

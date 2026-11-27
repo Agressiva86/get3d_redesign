@@ -21,7 +21,7 @@
     const textLink = (el.classList.contains("btn-line") && !el.classList.contains("btn-block"))
       || (el.classList.contains("hero-caption-btn-line") && !icon);
     const chipHost = !textLink && (
-      el.matches(".btn-dark, .btn-red, .mega-cart, .bf-cta, .hero-caption-btn-solid, .btn-block")
+      el.matches(".btn-dark, .btn-red, .btn-cookie-alt, .mega-cart, .bf-cta, .hero-caption-btn-solid, .btn-block")
       || (el.classList.contains("hero-caption-btn") && icon)
     );
     if (!chipHost) return;
@@ -1403,7 +1403,6 @@
 
   const cookieKey = "get3d-cookie";
   const cookieEl = document.getElementById("cookie");
-  const cookieCard = cookieEl.querySelector(".cookie-card");
   const cookieMain = cookieEl.querySelector("[data-cookie-view='main']");
   const cookiePrefs = cookieEl.querySelector("[data-cookie-view='prefs']");
   let cookieSaved = null;
@@ -1418,8 +1417,10 @@
     const prefs = name === "prefs";
     cookieMain.hidden = prefs;
     cookiePrefs.hidden = !prefs;
-    cookieCard.classList.toggle("is-wide", prefs);
-    cookieCard.setAttribute("aria-labelledby", prefs ? "cookie-prefs-title" : "cookie-title");
+    cookieEl.querySelector(".cookie-card")?.setAttribute(
+      "aria-labelledby",
+      prefs ? "cookie-prefs-title" : "cookie-title"
+    );
     const focusTarget = prefs
       ? cookiePrefs.querySelector("input:not(:disabled)")
       : cookieMain.querySelector(".btn");
