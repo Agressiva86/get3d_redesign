@@ -1,4 +1,6 @@
 ---
+import { productHref } from "../../data/product-url";
+
 const sectionClass =
   "mx-5 w-[calc(100%-40px)] rounded-[22px] bg-stone-50 px-[max(10px,calc((100%-1500px)/2-20px))] py-9 pb-12 text-left max-[640px]:pt-[42px] min-[641px]:max-[980px]:mx-[30px] min-[641px]:max-[980px]:w-[calc(100%-60px)] min-[641px]:max-[980px]:rounded-none min-[641px]:max-[980px]:bg-transparent min-[641px]:max-[980px]:px-0 min-[641px]:max-[980px]:py-0 min-[641px]:max-[980px]:pb-10";
 
@@ -148,8 +150,8 @@ const slideClass =
                   <span class="mega-save">-150&nbsp;zł</span>
                 </p>
                 <div class="card-actions">
-                  <a class="mini-link card-details" href="#drukarki">Szczegóły</a>
-                  <a class="mega-cart mega-cart-variant" href="#drukarki">
+                  <a class="mini-link card-details" href={productHref("bambu-lab-a1-combo")}>Szczegóły</a>
+                  <a class="mega-cart mega-cart-variant" href={productHref("bambu-lab-a1-combo")}>
                     <span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant
                   </a>
                 </div>
@@ -173,8 +175,8 @@ const slideClass =
                   <span class="mega-amount"><small>od</small> 1&nbsp;160<sup>00</sup> <span class="mega-currency">zł</span></span>
                 </p>
                 <div class="card-actions">
-                  <a class="mini-link card-details" href="#drukarki">Szczegóły</a>
-                  <a class="mega-cart mega-cart-variant" href="#drukarki">
+                  <a class="mini-link card-details" href={productHref("bambu-lab-a1")}>Szczegóły</a>
+                  <a class="mega-cart mega-cart-variant" href={productHref("bambu-lab-a1")}>
                     <span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant
                   </a>
                 </div>
@@ -197,8 +199,8 @@ const slideClass =
                   <span class="mega-amount"><small>od</small> 845<sup>00</sup> <span class="mega-currency">zł</span></span>
                 </p>
                 <div class="card-actions">
-                  <a class="mini-link card-details" href="#drukarki">Szczegóły</a>
-                  <a class="mega-cart mega-cart-variant" href="#drukarki">
+                  <a class="mini-link card-details" href={productHref("bambu-lab-a1-mini")}>Szczegóły</a>
+                  <a class="mega-cart mega-cart-variant" href={productHref("bambu-lab-a1-mini")}>
                     <span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant
                   </a>
                 </div>
@@ -221,7 +223,7 @@ const slideClass =
                   <span class="mega-save">-400&nbsp;zł</span>
                 </p>
                 <div class="card-actions">
-                  <a class="mini-link card-details" href="#drukarki">Szczegóły</a>
+                  <a class="mini-link card-details" href={productHref("bambu-lab-x2d-combo")}>Szczegóły</a>
                   <button class="mega-cart" type="button" data-add data-id="x2d-combo" data-name="Bambu Lab X2D Combo" data-price="3379">
                     <span class="icon icon-cart" aria-hidden="true"></span> Kup teraz
                   </button>
@@ -246,7 +248,7 @@ const slideClass =
                   <span class="mega-save">-300&nbsp;zł</span>
                 </p>
                 <div class="card-actions">
-                  <a class="mini-link card-details" href="https://get3d.pl/drukarki-3d/bambu-lab-ams-2-pro/">Szczegóły</a>
+                  <a class="mini-link card-details" href={productHref("bambu-lab-ams-2-pro")}>Szczegóły</a>
                   <button class="mega-cart" type="button" data-add data-id="ams-2-pro" data-name="Bambu Lab AMS 2 Pro" data-price="990">
                     <span class="icon icon-cart" aria-hidden="true"></span> Kup teraz
                   </button>

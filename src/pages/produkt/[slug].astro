@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SkipLink from "../../components/sections/SkipLink.astro";
+import Header from "../../components/sections/Header.astro";
+import Footer from "../../components/sections/Footer.astro";
+import SiteOverlay from "../../components/sections/SiteOverlay.astro";
+import CartDrawer from "../../components/sections/CartDrawer.astro";
+import CookieConsent from "../../components/sections/CookieConsent.astro";
+import ProductView from "../../components/product/ProductView.astro";
+import { getProduct, products } from "../../data/products";
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+
+if (!product) {
+  return Astro.redirect(import.meta.env.BASE_URL);
+}
+
+const title = `${product.name} | get3D`;
+const description = product.shortDescription;
+---
+
+<BaseLayout title={title} description={description}>
+  <SkipLink />
+  <Header />
+  <main id="tresc" class="product-page-main m-0 overflow-x-clip bg-white">
+    <ProductView product={product} />
+  </main>
+  <Footer />
+  <SiteOverlay />
+  <CartDrawer />
+  <CookieConsent />
+</BaseLayout>

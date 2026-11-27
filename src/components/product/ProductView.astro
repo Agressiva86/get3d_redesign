@@ -1,0 +1,602 @@
+---
+import type { ProductRecord } from "../../data/products";
+import { getProduct } from "../../data/products";
+import { homeHref, manufacturerHref, productHref } from "../../data/product-url";
+import ProductCard from "./ProductCard.astro";
+
+type Props = {
+  product: ProductRecord;
+};
+
+const { product } = Astro.props;
+
+const accessories = product.accessorySlugs
+  .map((slug) => getProduct(slug))
+  .filter((p): p is ProductRecord => Boolean(p));
+
+const related = product.relatedSlugs
+  .map((slug) => getProduct(slug))
+  .filter((p): p is ProductRecord => Boolean(p));
+
+const defaultVariant =
+  product.variants?.find((v) => v.id === product.defaultVariantId) ?? product.variants?.[0];
+
+const activePrice = product.buy?.priceAmount ?? defaultVariant?.priceAmount ?? product.priceAmount;
+const activePriceDisplay = product.buy?.price ?? defaultVariant?.priceDisplay ?? product.priceDisplay;
+const cartId = product.addToCartId ?? product.buy?.id ?? defaultVariant?.id ?? product.sku;
+const cartName = product.buy?.name ?? product.name;
+
+/** Orientacyjna rata leasingu (37 mies.) — jak w komunikacji sklepu. */
+const leaseMonthly = (activePrice / 37).toLocaleString("pl-PL", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+const specPreview = product.specification.slice(0, 5);
+const galleryImages = product.gallery.length ? product.gallery : [product.img];
+
+const wrapClass = "mx-auto w-full max-w-[1500px] px-[30px]";
+---
+
+<article class="product-view product type-product" itemscope itemtype="https://schema.org/Product">
+<div class={wrapClass}>
+  <nav class="woocommerce-breadcrumb product-breadcrumb" aria-label="Okruszki">
+    <ol class="product-breadcrumb-list">
+      <li><a href={homeHref()}>Strona główna</a></li>
+      <li><a href={`${homeHref()}#bestsellery`}>{product.category.name}</a></li>
+      <li>
+        <a href={manufacturerHref(product.manufacturer.slug)}>{product.manufacturer.name}</a>
+      </li>
+      <li><span aria-current="page">{product.name}</span></li>
+    </ol>
+  </nav>
+
+  <div class="product-top product-hero-grid woocommerce-product-gallery-wrapper">
+    <div class="product-col product-col-gallery">
+      <div
+        class="woocommerce-product-gallery product-gallery"
+        data-product-gallery
+        data-gallery-items={JSON.stringify(galleryImages)}
+        data-gallery-alt={product.alt}
+      >
+        <figure class="woocommerce-product-gallery__wrapper product-gallery-main">
+          <button
+            type="button"
+            class="product-gallery-main-btn"
+            data-gallery-main
+            aria-label="Powiększ zdjęcie produktu"
+            aria-haspopup="dialog"
+          >
+            <img
+              src={galleryImages[0]}
+              alt={product.alt}
+              width="540"
+              height="540"
+              class="wp-post-image"
+              itemprop="image"
+              data-gallery-image
+            />
+            <span class="product-gallery-zoom-hint" aria-hidden="true">
+              <span class="icon icon-search"></span>
+            </span>
+          </button>
+        </figure>
+        {galleryImages.length > 1 ? (
+          <ul class="flex-control-thumbs product-gallery-thumbs" role="list">
+            {galleryImages.map((src, index) => (
+              <li>
+                <button
+                  type="button"
+                  class:list={["product-gallery-thumb", index === 0 && "is-active"]}
+                  data-gallery-thumb={src}
+                  aria-label={`Miniatura ${index + 1}`}
+                >
+                  <img src={src} alt="" width="64" height="64" loading="lazy" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        <div class="product-gallery-lightbox" data-product-lightbox hidden>
+          <button type="button" class="product-gallery-lightbox-backdrop" data-product-lightbox-close tabindex="-1" aria-label="Zamknij podgląd"></button>
+          <div
+            class="product-gallery-lightbox-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Galeria zdjęć produktu"
+            tabindex="-1"
+          >
+            <div class="product-gallery-lightbox-toolbar">
+              <p class="product-gallery-lightbox-counter" data-product-lightbox-counter aria-live="polite"></p>
+              <button type="button" class="product-gallery-lightbox-close" data-product-lightbox-close aria-label="Zamknij">
+                <span class="product-gallery-lightbox-close-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="product-gallery-lightbox-nav product-gallery-lightbox-prev"
+              data-product-lightbox-prev
+              aria-label="Poprzednie zdjęcie"
+            >
+              <span class="icon icon-back" aria-hidden="true"></span>
+            </button>
+            <figure class="product-gallery-lightbox-figure">
+              <img class="product-gallery-lightbox-image" src="" alt="" width="1200" height="1200" data-product-lightbox-image />
+            </figure>
+            <button
+              type="button"
+              class="product-gallery-lightbox-nav product-gallery-lightbox-next"
+              data-product-lightbox-next
+              aria-label="Następne zdjęcie"
+            >
+              <span class="icon icon-arrow" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-col product-col-info summary entry-summary product-summary">
+      <h1 class="product_title entry-title" itemprop="name">{product.name}</h1>
+
+      <p class="product-meta">
+        <a class="product-brand-link" href={manufacturerHref(product.manufacturer.slug)} itemprop="brand">
+          {product.manufacturer.name}
+        </a>
+        <span class="product-meta-sep" aria-hidden="true">·</span>
+        <span class="product-sku">SKU: {product.sku}</span>
+      </p>
+
+      <div class="woocommerce-product-details__short-description product-short-desc" itemprop="description">
+        <p>{product.shortDescription}</p>
+      </div>
+
+      {specPreview.length ? (
+        <dl class="product-spec-preview">
+          {specPreview.map((row) => (
+            <>
+              <dt>{row.label.replace(/:?\s*$/, "")}:</dt>
+              <dd>{row.value}</dd>
+            </>
+          ))}
+        </dl>
+      ) : null}
+
+      {product.type === "variable" && product.variants?.length ? (
+        <form class="variations_form cart product-variations" data-product-variations>
+          <fieldset>
+            <legend class="product-variations-legend">Wybierz wariant produktu:</legend>
+            <div class="product-variation-options" role="radiogroup" aria-label="Wybierz wariant produktu">
+              {product.variants.map((variant) => (
+                <label class="product-variation-option">
+                  <input
+                    type="radio"
+                    name="attribute_wariant"
+                    value={variant.id}
+                    data-variant-price={variant.priceAmount}
+                    data-variant-price-display={variant.priceDisplay}
+                    data-variant-label={variant.label}
+                    checked={variant.id === (product.defaultVariantId ?? product.variants?.[0]?.id)}
+                  />
+                  <span class="product-variation-chip">{variant.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </form>
+      ) : null}
+    </div>
+
+    <aside class="product-col product-col-buy product-buybox" aria-label="Cena i zakup">
+      <div class="product-buybox-block product-buybox-price" data-product-price-wrap>
+        <div class="mega-buy product-buybox-mega">
+          <p class="mega-price">
+            <span class="mega-amount">
+              {product.priceFrom && !product.buy ? <small>od</small> : null}
+              <span data-product-price-display>{activePriceDisplay}</span>
+              <sup>00</sup>
+              <span class="mega-currency">zł</span>
+            </span>
+            {product.saveDisplay ? (
+              <span class="mega-save" data-product-save>-{product.saveDisplay}&nbsp;zł</span>
+            ) : null}
+          </p>
+          {product.lowestDisplay ? (
+            <p class="mega-low">Najniższa cena: {product.lowestDisplay}&nbsp;zł</p>
+          ) : null}
+        </div>
+        <span class="screen-reader-text" data-product-price-raw>{activePrice}</span>
+      </div>
+
+      <div class="product-buybox-block product-buybox-leasing">
+        <a class="product-leasing" href="#cennik">
+          <span class="product-leasing-value">
+            Leasing od <span data-product-lease>{leaseMonthly}</span>&nbsp;zł
+          </span>
+          <span class="product-leasing-note">/ mies.</span>
+        </a>
+      </div>
+
+      <ul class="product-buybox-perks">
+        <li
+          class:list={[
+            "stock",
+            product.inStock ? "in-stock" : "out-of-stock",
+            "product-stock",
+          ]}
+          data-product-stock
+        >
+          <span class="icon icon-check product-buybox-icon" aria-hidden="true"></span>
+          <span>{product.stockLabel ?? (product.inStock ? "Dostępny" : "Brak w magazynie")}</span>
+        </li>
+        <li>
+          <span class="icon icon-box product-buybox-icon" aria-hidden="true"></span>
+          <span>Wysyłka w 24 h</span>
+        </li>
+        <li>
+          <span class="icon icon-pin product-buybox-icon" aria-hidden="true"></span>
+          <span>Dostępny w salonie — Łódź, Wróblewskiego 70/72</span>
+        </li>
+      </ul>
+
+      <div class="product-buybox-block product-buybox-cta">
+      <form class="cart product-add-to-cart" action="#" method="post">
+        <input type="hidden" name="add-to-cart" value={cartId} data-product-cart-id />
+        <input type="hidden" name="product_id" value={cartId} />
+        <button
+          type="button"
+          class="single_add_to_cart_button button alt mega-cart btn btn-dark product-add-btn"
+          data-add
+          data-id={cartId}
+          data-name={cartName}
+          data-price={String(activePrice)}
+          data-product-add
+        >
+          <span class="icon icon-cart" aria-hidden="true"></span>
+          Dodaj do koszyka
+        </button>
+      </form>
+      </div>
+    </aside>
+  </div>
+
+  <div class="woocommerce-tabs product-tabs wc-tabs-wrapper" data-product-tabs>
+    <ul class="tabs wc-tabs product-tablist" role="tablist" aria-label="Informacje o produkcie">
+      <span class="tab-indicator" aria-hidden="true"></span>
+      <li role="presentation">
+        <button type="button" class="product-tab is-active" role="tab" aria-selected="true" data-product-tab="opis">
+          Opis
+        </button>
+      </li>
+      <li role="presentation">
+        <button type="button" class="product-tab" role="tab" aria-selected="false" data-product-tab="specyfikacja">
+          Specyfikacja
+        </button>
+      </li>
+      <li role="presentation">
+        <button type="button" class="product-tab" role="tab" aria-selected="false" data-product-tab="pobieranie">
+          Materiały do pobrania
+        </button>
+      </li>
+      <li role="presentation">
+        <button type="button" class="product-tab" role="tab" aria-selected="false" data-product-tab="faq">
+          FAQ
+        </button>
+      </li>
+    </ul>
+
+    <div class="woocommerce-Tabs-panel panel entry-content" id="tab-opis" data-product-panel="opis">
+      <div class="product-description woocommerce-product-details__description" set:html={product.descriptionHtml ?? `<p>${product.shortDescription}</p>`} />
+      {product.videoUrl ? (
+        <figure class="product-video">
+          <video controls preload="none" width="960" height="540" poster={product.img}>
+            <source src={product.videoUrl} type="video/mp4" />
+            Twoja przeglądarka nie obsługuje odtwarzacza wideo.
+          </video>
+          <figcaption>Rozpakowywanie</figcaption>
+        </figure>
+      ) : null}
+    </div>
+
+    <div class="woocommerce-Tabs-panel panel shop_attributes" id="tab-specyfikacja" data-product-panel="specyfikacja" hidden>
+      <table class="woocommerce-product-attributes shop_attributes product-spec-table">
+        <tbody>
+          {product.specification.map((row) => (
+            <tr class="woocommerce-product-attributes-item">
+              <th class="woocommerce-product-attributes-item__label">{row.label}</th>
+              <td class="woocommerce-product-attributes-item__value">{row.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="woocommerce-Tabs-panel panel" id="tab-pobieranie" data-product-panel="pobieranie" hidden>
+      {product.downloads.length ? (
+        <ul class="product-downloads">
+          {product.downloads.map((file) => (
+            <li>
+              <a class="mini-link" href={file.href} download>
+                {file.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="text-stone-600">Brak plików do pobrania dla tego produktu.</p>
+      )}
+    </div>
+
+    <div class="woocommerce-Tabs-panel panel faq faq-main product-faq-panel" id="tab-faq" data-product-panel="faq" hidden>
+      <div class="accordion" data-product-faq-accordion>
+        {product.faq.map((item) => (
+          <article class="acc">
+            <button
+              type="button"
+              class="flex w-full items-center justify-between gap-6 border-0 bg-transparent py-[22px] text-left font-heading text-lg font-medium leading-[1.3] text-ink"
+              aria-expanded="false"
+            >
+              <span class="acc-q min-w-0">{item.question}</span>
+              <span class="plus" aria-hidden="true"></span>
+            </button>
+            <div class="acc-panel">
+              <div class="acc-panel-inner">
+                <p class="max-w-[62ch] py-0 pr-14 pb-[22px] text-[15px] leading-[1.55] text-stone-600">{item.answer}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  {accessories.length ? (
+    <section class="product-related-section" aria-labelledby="product-accessories-title">
+      <header class="product-related-head">
+        <h2 id="product-accessories-title" class="product-related-title">Akcesoria i materiały</h2>
+        <a class="mini-link" href={`${homeHref()}#bestsellery`}>Zobacz katalog</a>
+      </header>
+      <div class="bestsellery-grid product-related-grid" role="list">
+        {accessories.map((item) => (
+          <ProductCard product={item} />
+        ))}
+      </div>
+    </section>
+  ) : null}
+
+  {related.length ? (
+    <section class="product-related-section" aria-labelledby="product-related-title">
+      <header class="product-related-head">
+        <h2 id="product-related-title" class="product-related-title">Produkty powiązane</h2>
+      </header>
+      <div class="bestsellery-grid product-related-grid" role="list">
+        {related.map((item) => (
+          <ProductCard product={item} />
+        ))}
+      </div>
+    </section>
+  ) : null}
+
+  <section class="product-expert" aria-labelledby="product-expert-title">
+    <div class="product-expert-inner">
+      <div class="product-expert-copy">
+        <h2 id="product-expert-title" class="product-expert-title">Zapytaj eksperta o ten produkt</h2>
+        <p class="product-expert-lead">
+          Wsparcie techniczne get3D — dobór wariantu, materiałów i konfiguracji pod Twoje stanowisko.
+        </p>
+        <div class="faq-faces" aria-hidden="true">
+          <img class="faq-face" src="assets/faq/zespol-1.webp" alt="" width="36" height="36" />
+          <img class="faq-face" src="assets/faq/zespol-2.webp" alt="" width="36" height="36" />
+          <img class="faq-face" src="assets/faq/zespol-3.webp" alt="" width="36" height="36" />
+        </div>
+      </div>
+      <form class="product-expert-form" action="https://get3d.pl/kontakt/" method="get">
+        <label class="product-expert-field">
+          <span class="product-expert-label">Twój e-mail</span>
+          <input type="email" name="email" autocomplete="email" required placeholder="np. jan@firma.pl" />
+        </label>
+        <label class="product-expert-field">
+          <span class="product-expert-label">Pytanie o produkt</span>
+          <textarea name="message" rows="3" required placeholder={`Chcę dowiedzieć się więcej o: ${product.name}`}></textarea>
+        </label>
+        <input type="hidden" name="product" value={product.name} />
+        <label class="product-expert-consent">
+          <input type="checkbox" name="consent" required class="product-expert-consent-input" value="1" />
+          <span>
+            Wyrażam zgodę na otrzymywanie od get3D Sp. z o.o. na podany adres e-mail odpowiedzi na zadane
+            przeze mnie w tej sekcji pytanie dotyczące produktu. Wiem, że zgodę mogę wycofać w dowolnym
+            momencie.
+            <a href="https://get3d.pl/polityka-prywatnosci/" class="product-expert-consent-link">Polityka prywatności</a>.
+          </span>
+        </label>
+        <button type="submit" class="btn btn-dark product-expert-submit">Wyślij zapytanie</button>
+      </form>
+    </div>
+  </section>
+
+</div>
+
+  <meta itemprop="sku" content={product.sku} />
+  <span itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+    <meta itemprop="priceCurrency" content="PLN" />
+    <meta itemprop="price" content={String(activePrice)} />
+    <meta itemprop="availability" content={product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"} />
+    <link itemprop="url" href={productHref(product.slug)} />
+  </span>
+</article>
+
+<script>
+  const root = document.querySelector(".product-view");
+  if (root) {
+    const galleryEl = root.querySelector("[data-product-gallery]");
+    const mainImg = root.querySelector("[data-gallery-image]");
+    const mainBtn = root.querySelector("[data-gallery-main]");
+    const lightbox = root.querySelector("[data-product-lightbox]");
+    const lightboxImg = root.querySelector("[data-product-lightbox-image]");
+    const lightboxCounter = root.querySelector("[data-product-lightbox-counter]");
+    const lightboxDialog = lightbox?.querySelector(".product-gallery-lightbox-dialog");
+    const lightboxPrev = root.querySelector("[data-product-lightbox-prev]");
+    const lightboxNext = root.querySelector("[data-product-lightbox-next]");
+
+    const galleryItems = (() => {
+      try {
+        const raw = galleryEl?.getAttribute("data-gallery-items");
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    })();
+    const galleryAlt = galleryEl?.getAttribute("data-gallery-alt") ?? "";
+    let galleryIndex = 0;
+
+    const syncGalleryThumbs = (index) => {
+      const thumbs = root.querySelectorAll("[data-gallery-thumb]");
+      thumbs.forEach((btn, i) => {
+        btn.classList.toggle("is-active", i === index);
+      });
+    };
+
+    const setGalleryImage = (index) => {
+      if (!galleryItems.length || !mainImg) return;
+      const safe = ((index % galleryItems.length) + galleryItems.length) % galleryItems.length;
+      galleryIndex = safe;
+      mainImg.setAttribute("src", galleryItems[safe]);
+      syncGalleryThumbs(safe);
+    };
+
+    root.querySelectorAll("[data-gallery-thumb]").forEach((btn, index) => {
+      btn.addEventListener("click", () => {
+        const src = btn.dataset.galleryThumb;
+        if (!src) return;
+        const found = galleryItems.indexOf(src);
+        setGalleryImage(found >= 0 ? found : index);
+      });
+    });
+
+    const renderLightbox = () => {
+      if (!(lightboxImg instanceof HTMLImageElement)) return;
+      lightboxImg.src = galleryItems[galleryIndex] ?? "";
+      lightboxImg.alt = galleryAlt;
+      if (lightboxCounter) {
+        lightboxCounter.textContent =
+          galleryItems.length > 1 ? `${galleryIndex + 1} / ${galleryItems.length}` : "";
+      }
+      const multi = galleryItems.length > 1;
+      lightboxPrev?.toggleAttribute("hidden", !multi);
+      lightboxNext?.toggleAttribute("hidden", !multi);
+    };
+
+    const openLightbox = () => {
+      if (!lightbox || !galleryItems.length) return;
+      renderLightbox();
+      lightbox.hidden = false;
+      document.documentElement.classList.add("product-gallery-lightbox-open");
+      lightboxDialog?.focus();
+    };
+
+    const closeLightbox = () => {
+      if (!lightbox) return;
+      lightbox.hidden = true;
+      document.documentElement.classList.remove("product-gallery-lightbox-open");
+      mainBtn?.focus();
+    };
+
+    mainBtn?.addEventListener("click", () => openLightbox());
+
+    lightboxPrev?.addEventListener("click", () => {
+      setGalleryImage(galleryIndex - 1);
+      renderLightbox();
+    });
+
+    lightboxNext?.addEventListener("click", () => {
+      setGalleryImage(galleryIndex + 1);
+      renderLightbox();
+    });
+
+    root.querySelectorAll("[data-product-lightbox-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeLightbox());
+    });
+
+    lightbox?.addEventListener("click", (event) => {
+      if (event.target === lightbox || event.target instanceof HTMLElement && event.target.classList.contains("product-gallery-lightbox-backdrop")) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!lightbox || lightbox.hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeLightbox();
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setGalleryImage(galleryIndex - 1);
+        renderLightbox();
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setGalleryImage(galleryIndex + 1);
+        renderLightbox();
+      }
+    });
+
+    const tablist = root.querySelector(".product-tablist");
+    const tabs = root.querySelectorAll("[data-product-tab]");
+    const panels = root.querySelectorAll("[data-product-panel]");
+
+    const placeTabPill = () => {
+      if (!tablist) return;
+      const active = tablist.querySelector(".product-tab.is-active");
+      const indicator = tablist.querySelector(".tab-indicator");
+      if (!active || !indicator) return;
+      indicator.style.width = `${active.offsetWidth}px`;
+      indicator.style.height = `${active.offsetHeight}px`;
+      indicator.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
+      tablist.classList.add("has-pill");
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.dataset.productTab;
+        tabs.forEach((item) => {
+          const on = item === tab;
+          item.classList.toggle("is-active", on);
+          item.setAttribute("aria-selected", String(on));
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.productPanel !== key;
+        });
+        placeTabPill();
+      });
+    });
+    placeTabPill();
+    window.addEventListener("resize", placeTabPill);
+
+    const priceDisplay = root.querySelector("[data-product-price-display]");
+    const leaseEl = root.querySelector("[data-product-lease]");
+    const addBtn = root.querySelector("[data-product-add]");
+    const cartIdInput = root.querySelector("[data-product-cart-id]");
+
+    const formatLease = (amount) =>
+      (amount / 37).toLocaleString("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    root.querySelectorAll('[name="attribute_wariant"]').forEach((input) => {
+      input.addEventListener("change", () => {
+        if (!(input instanceof HTMLInputElement) || !input.checked) return;
+        const display = input.dataset.variantPriceDisplay;
+        const amount = Number(input.dataset.variantPrice);
+        const label = input.dataset.variantLabel;
+        if (priceDisplay && display) priceDisplay.textContent = display;
+        if (leaseEl && Number.isFinite(amount)) leaseEl.textContent = formatLease(amount);
+        if (addBtn && amount) {
+          addBtn.dataset.price = String(amount);
+          addBtn.dataset.id = input.value;
+          if (label) addBtn.dataset.name = `${root.querySelector(".product_title")?.textContent ?? ""} — ${label}`;
+        }
+        if (cartIdInput instanceof HTMLInputElement) cartIdInput.value = input.value;
+      });
+    });
+  }
+</script>

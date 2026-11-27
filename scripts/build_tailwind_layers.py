@@ -33,6 +33,9 @@ SECTION_INTERACTIONS = {
     "cart": ("cart-interactions.css",),
 }
 
+# Komponenty spoza monolitu styles.css (np. widok produktu WooCommerce).
+EXTRA_COMPONENT_IMPORTS = ("product.css",)
+
 # Sekcje usunięte z witryny — nie generuj CSS.
 REMOVED_SECTIONS = frozenset(
     {
@@ -301,6 +304,8 @@ def main() -> None:
         imports.append(f'@import "./components/{name}.css";')
         for extra in SECTION_INTERACTIONS.get(name, ()):
             imports.append(f'@import "./components/{extra}";')
+    for extra in EXTRA_COMPONENT_IMPORTS:
+        imports.append(f'@import "./components/{extra}";')
     imports.append('@import "./responsive.css";')
     write(OUT / "index.css", "\n".join(imports) + "\n")
 

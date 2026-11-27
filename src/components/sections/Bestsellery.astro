@@ -1,17 +1,11 @@
 ---
-type Product = {
-  href: string;
-  img: string;
-  alt: string;
-  name: string;
-  badges: string[];
-  price: string;
-  from?: boolean;
-  save?: string;
-  low?: string;
-  variants?: string;
-  buy?: { id: string; name: string; price: string };
-};
+import {
+  bestselleryAkcesoria,
+  bestselleryDrukarki,
+  bestselleryFilamenty,
+  getProduct,
+} from "../../data/products";
+import { productHref } from "../../data/product-url";
 
 const sectionClass = "bestsellery py-7 pb-12";
 
@@ -32,223 +26,24 @@ const tabBtnClass =
 
 const panelsClass = "bestsellery-panels grid [&[hidden]]:hidden";
 
+const amsDeal = getProduct("bambu-lab-ams-2-pro")!;
+
 const deal = {
-  id: "ams-2-pro-deal",
+  id: amsDeal.buy?.id ?? "ams-2-pro",
   name: "Bambu Lab AMS 2 Pro – Automatic Material System",
-  img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-  alt: "Drukarka 3D Bambu Lab A1 Combo",
-  price: "990",
+  img: amsDeal.img,
+  alt: amsDeal.alt,
+  price: amsDeal.priceDisplay,
   save: "170",
-  lowest: "1 110,00",
-  href: "https://get3d.pl/drukarki-3d/bambu-lab-ams-2-pro/",
-  badges: ["372×280×226 mm", "Suszenie 65°C", "RFID"],
+  lowest: amsDeal.lowestDisplay ?? "1 110,00",
+  href: productHref(amsDeal.slug),
+  badges: amsDeal.badges,
 };
 
-const drukarki: Product[] = [
-  {
-    href: "#drukarki",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "Drukarka 3D Bambu Lab A1 Combo",
-    name: "Bambu Lab A1 Combo",
-    badges: ["256×256×256 mm", "AMS", "WiFi"],
-    price: "1\u00a0160",
-    from: true,
-    save: "150",
-    low: "1\u00a0310,00",
-    variants: "3 warianty",
-  },
-  {
-    href: "#drukarki",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "Drukarka 3D Bambu Lab A1",
-    name: "Bambu Lab A1",
-    badges: ["256×256×256 mm", "AMS", "WiFi"],
-    price: "1\u00a0160",
-    from: true,
-    variants: "2 warianty",
-  },
-  {
-    href: "#drukarki",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "Drukarka 3D Bambu Lab A1 mini",
-    name: "Bambu Lab A1 mini",
-    badges: ["180×180×180 mm", "AMS", "WiFi"],
-    price: "845",
-    from: true,
-    variants: "4 warianty",
-  },
-  {
-    href: "#drukarki",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "Drukarka 3D Bambu Lab X2D Combo",
-    name: "Bambu Lab X2D Combo",
-    badges: ["256×256×260 mm", "AMS", "WiFi"],
-    price: "3\u00a0379",
-    save: "400",
-    low: "3\u00a0779,00",
-    buy: { id: "x2d-combo", name: "Bambu Lab X2D Combo", price: "3379" },
-  },
-  {
-    href: "https://get3d.pl/drukarki-3d/bambu-lab-ams-2-pro/",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "Bambu Lab AMS 2 Pro",
-    name: "Bambu Lab AMS 2 Pro",
-    badges: ["372×280×226 mm", "Suszenie 65°C", "RFID"],
-    price: "990",
-    save: "300",
-    low: "1\u00a0110,00",
-    buy: { id: "ams-2-pro", name: "Bambu Lab AMS 2 Pro", price: "990" },
-  },
-  {
-    href: "#drukarki",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "Drukarka 3D Bambu Lab P1S Combo",
-    name: "Bambu Lab P1S Combo",
-    badges: ["256×256×256 mm", "AMS", "WiFi"],
-    price: "2\u00a0899",
-    from: true,
-    save: "200",
-    low: "3\u00a0099,00",
-    variants: "2 warianty",
-  },
-];
-
-const filamenty: Product[] = [
-  {
-    href: "#materialy",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "PLA Basic",
-    name: "PLA Basic 1 kg",
-    badges: ["1,75 mm", "PLA", "1 kg"],
-    price: "79",
-    from: true,
-    variants: "12 wariantów",
-  },
-  {
-    href: "#materialy",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "PETG Natural",
-    name: "PETG Natural 1 kg",
-    badges: ["1,75 mm", "PETG", "1 kg"],
-    price: "89",
-    save: "10",
-    low: "99,00",
-    buy: { id: "petg-natural", name: "PETG Natural 1 kg", price: "89" },
-  },
-  {
-    href: "#materialy",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "ABS Black",
-    name: "ABS Black 1 kg",
-    badges: ["1,75 mm", "ABS", "1 kg"],
-    price: "89",
-    from: true,
-    variants: "4 warianty",
-  },
-  {
-    href: "#materialy",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "TPU 95A",
-    name: "TPU 95A 1 kg",
-    badges: ["1,75 mm", "TPU", "1 kg"],
-    price: "119",
-    from: true,
-    low: "119,00",
-    variants: "3 warianty",
-  },
-  {
-    href: "#materialy",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "Żywica Tough Grey",
-    name: "Żywica Tough Grey 1 kg",
-    badges: ["405 nm", "Tough", "1 kg"],
-    price: "149",
-    save: "20",
-    low: "169,00",
-    buy: { id: "resin-tough-grey", name: "Żywica Tough Grey 1 kg", price: "149" },
-  },
-  {
-    href: "#materialy",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "PLA Silk",
-    name: "PLA Silk 1 kg",
-    badges: ["1,75 mm", "Silk", "1 kg"],
-    price: "99",
-    from: true,
-    variants: "6 wariantów",
-  },
-];
-
-const akcesoria: Product[] = [
-  {
-    href: "https://get3d.pl/drukarki-3d/bambu-lab-ams-2-pro/",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "Bambu Lab AMS 2 Pro",
-    name: "Bambu Lab AMS 2 Pro",
-    badges: ["372×280×226 mm", "Suszenie 65°C", "RFID"],
-    price: "990",
-    save: "300",
-    low: "1\u00a0110,00",
-    buy: { id: "ams-2-pro", name: "Bambu Lab AMS 2 Pro", price: "990" },
-  },
-  {
-    href: "#akcesoria",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "Stół PEI dwustronny",
-    name: "Stół PEI dwustronny",
-    badges: ["256 mm", "PEI", "Dwustronny"],
-    price: "129",
-    from: true,
-    variants: "2 warianty",
-  },
-  {
-    href: "#akcesoria",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "Zestaw dysz hardened",
-    name: "Zestaw dysz hardened 0,4 mm",
-    badges: ["0,4 mm", "Hardened", "Zestaw"],
-    price: "89",
-    save: "20",
-    low: "109,00",
-    buy: { id: "nozzle-04", name: "Zestaw dysz hardened 0,4 mm", price: "89" },
-  },
-  {
-    href: "#akcesoria",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "Suszarka filamentów",
-    name: "Suszarka filamentów",
-    badges: ["65°C", "Filament", "RFID"],
-    price: "449",
-    from: true,
-    variants: "2 warianty",
-  },
-  {
-    href: "#akcesoria",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "Obudowa filamentu",
-    name: "Obudowa filamentu z wagą",
-    badges: ["Waga", "Obudowa", "1 szpula"],
-    price: "229",
-    low: "229,00",
-    buy: { id: "spool-box", name: "Obudowa filamentu z wagą", price: "229" },
-  },
-  {
-    href: "#akcesoria",
-    img: "assets/drukarka-3d-bambu-lab-a1-combo.webp",
-    alt: "Zestaw narzędzi",
-    name: "Zestaw narzędzi do usuwania modeli",
-    badges: ["Nóż", "Szpachelka", "Zestaw"],
-    price: "59",
-    save: "10",
-    low: "69,00",
-    buy: { id: "tool-kit", name: "Zestaw narzędzi do usuwania modeli", price: "59" },
-  },
-];
-
 const categories = [
-  { id: "drukarki", label: "Drukarki 3D", items: drukarki },
-  { id: "filamenty", label: "Filamenty", items: filamenty },
-  { id: "akcesoria", label: "Akcesoria", items: akcesoria },
+  { id: "drukarki", label: "Drukarki 3D", items: bestselleryDrukarki },
+  { id: "filamenty", label: "Filamenty", items: bestselleryFilamenty },
+  { id: "akcesoria", label: "Akcesoria", items: bestselleryAkcesoria },
 ];
 ---
 

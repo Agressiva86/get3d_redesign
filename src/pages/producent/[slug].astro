@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SkipLink from "../../components/sections/SkipLink.astro";
+import Header from "../../components/sections/Header.astro";
+import Footer from "../../components/sections/Footer.astro";
+import SiteOverlay from "../../components/sections/SiteOverlay.astro";
+import CartDrawer from "../../components/sections/CartDrawer.astro";
+import CookieConsent from "../../components/sections/CookieConsent.astro";
+import ProductCard from "../../components/product/ProductCard.astro";
+import { getProductsByManufacturer, manufacturers } from "../../data/products";
+import { homeHref } from "../../data/product-url";
+
+export function getStaticPaths() {
+  return manufacturers.map((m) => ({
+    params: { slug: m.slug },
+    props: { manufacturer: m },
+  }));
+}
+
+const { manufacturer } = Astro.props;
+const items = getProductsByManufacturer(manufacturer.slug);
+const wrapClass = "mx-auto w-full max-w-[1500px] px-[30px]";
+---
+
+<BaseLayout
+  title={`${manufacturer.name} — produkty | get3D`}
+  description={`Lista produktów producenta ${manufacturer.name} w sklepie get3D.`}
+>
+  <SkipLink />
+  <Header />
+  <main id="tresc" class="m-0 overflow-x-clip bg-white py-9 pb-16">
+    <div class={wrapClass}>
+      <nav class="product-breadcrumb woocommerce-breadcrumb" aria-label="Okruszki">
+        <ol class="product-breadcrumb-list">
+          <li><a href={homeHref()}>Strona główna</a></li>
+          <li><span aria-current="page">{manufacturer.name}</span></li>
+        </ol>
+      </nav>
+      <h1 class="mt-6 text-[clamp(28px,3vw,40px)] font-semibold">Produkty {manufacturer.name}</h1>
+      <p class="mt-3 max-w-[60ch] text-[17px] text-stone-600">
+        Przegląd modeli dostępnych w redesignie get3D — struktura listy jak archiwum kategorii WooCommerce.
+      </p>
+      <div class="bestsellery-grid mt-9" role="list">
+        {items.map((product) => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+    </div>
+  </main>
+  <Footer />
+  <SiteOverlay />
+  <CartDrawer />
+  <CookieConsent />
+</BaseLayout>
