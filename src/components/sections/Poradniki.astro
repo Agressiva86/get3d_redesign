@@ -1,0 +1,31 @@
+---
+import PoradnikiIntro from "./poradniki/PoradnikiIntro.astro";
+import PoradnikiList from "./poradniki/PoradnikiList.astro";
+import {
+  poradnikiAllHref,
+  poradnikiEntries,
+  poradnikiIntro,
+} from "./poradniki/poradniki-data";
+
+const sectionClass =
+  "poradniki py-14 pb-20 max-[980px]:py-11 max-[980px]:pb-16";
+
+const wrapClass = "mx-auto w-full max-w-[1500px] px-[30px]";
+
+const layoutClass =
+  "grid grid-cols-1 items-start gap-10 min-[981px]:grid-cols-[minmax(280px,0.4fr)_minmax(0,0.6fr)] min-[981px]:gap-x-16 min-[981px]:gap-y-0 max-[980px]:gap-9";
+---
+
+<section class={sectionClass} id="poradniki" aria-labelledby="poradniki-title">
+  <div class={wrapClass}>
+    <div class={layoutClass}>
+      <PoradnikiIntro
+        title="Poradniki get3D"
+        intro={poradnikiIntro}
+        ctaHref={poradnikiAllHref}
+        ctaLabel="Wszystkie poradniki"
+      />
+      <PoradnikiList items={poradnikiEntries} />
+    </div>
+  </div>
+</section>
