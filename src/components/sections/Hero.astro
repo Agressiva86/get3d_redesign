@@ -1,5 +1,6 @@
 ---
-import { productHref } from "../../data/product-url";
+import ProductCardMain from "../product/product-card-main.astro";
+import { heroSliderProducts } from "../../data/product-card";
 
 const sectionClass =
   "mx-5 w-[calc(100%-40px)] rounded-[22px] bg-stone-50 px-[max(10px,calc((100%-1500px)/2-20px))] py-9 pb-12 text-left max-[640px]:pt-[42px] min-[641px]:max-[980px]:mx-[30px] min-[641px]:max-[980px]:w-[calc(100%-60px)] min-[641px]:max-[980px]:rounded-none min-[641px]:max-[980px]:bg-transparent min-[641px]:max-[980px]:px-0 min-[641px]:max-[980px]:py-0 min-[641px]:max-[980px]:pb-10";
@@ -65,7 +66,8 @@ const trackClass =
   "hero-slider-track relative block h-auto transition-[height] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[980px]:flex max-[980px]:w-full max-[980px]:gap-3.5 max-[980px]:transition-transform max-[980px]:duration-[550ms] max-[980px]:ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 const slideClass =
-  "hero-slide group relative top-auto left-auto flex min-w-0 w-[calc((100%-14px)/2)] flex-[0_0_calc((100%-14px)/2)] cursor-pointer flex-col rounded-[22px] bg-white p-4 min-[981px]:absolute min-[981px]:top-0 min-[981px]:left-0 min-[981px]:w-full min-[981px]:flex-[0_0_100%] max-[640px]:w-full max-[640px]:flex-[0_0_100%] [transform-style:preserve-3d] [transition:transform_0.55s_cubic-bezier(0.22,1,0.36,1),opacity_0.45s_ease,--hero-shade_0.55s_linear] min-[981px]:first:relative [&_.card-details]:before:absolute [&_.card-details]:before:inset-0 [&_.card-details]:before:z-[1] [&_.card-details]:before:content-[''] [&_.mega-cart]:relative [&_.mega-cart]:z-[2] after:pointer-events-none after:absolute after:inset-0 after:z-[4] after:rounded-[inherit] after:bg-black after:opacity-[var(--hero-shade,0)] after:content-[''] [&_.product-shot_img]:aspect-square [&_.product-shot_img]:h-auto [&_.product-shot_img]:w-full [&_.product-shot_img]:rounded-lg [&_.product-shot_img]:bg-stone-50 [&_.product-shot_img]:object-contain [&_.product-shot_img]:transition-transform [&_.product-shot_img]:duration-[650ms] [&_.product-shot_img]:ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:[&_.product-shot_img]:scale-105";
+  "hero-slide group relative top-auto left-auto flex min-w-0 w-[calc((100%-14px)/2)] flex-[0_0_calc((100%-14px)/2)] cursor-pointer flex-col rounded-[22px] bg-white p-4 min-[981px]:absolute min-[981px]:top-0 min-[981px]:left-0 min-[981px]:w-full min-[981px]:flex-[0_0_100%] max-[640px]:w-full max-[640px]:flex-[0_0_100%] [transform-style:preserve-3d] [transition:transform_0.55s_cubic-bezier(0.22,1,0.36,1),opacity_0.45s_ease,--hero-shade_0.55s_linear] min-[981px]:first:relative [&>*:not(a)]:pointer-events-none [&_.card-actions_*]:pointer-events-none [&_.card-details]:before:content-none after:pointer-events-none after:absolute after:inset-0 after:z-[4] after:rounded-[inherit] after:bg-black after:opacity-[var(--hero-shade,0)] after:content-[''] [&_.product-shot_img]:aspect-square [&_.product-shot_img]:h-auto [&_.product-shot_img]:w-full [&_.product-shot_img]:rounded-lg [&_.product-shot_img]:bg-stone-50 [&_.product-shot_img]:object-contain [&_.product-shot_img]:transition-transform [&_.product-shot_img]:duration-[650ms] [&_.product-shot_img]:ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:[&_.product-shot_img]:scale-105";
+
 ---
 
 <style is:global>
@@ -132,130 +134,15 @@ const slideClass =
       <div class={sliderClass} data-hero-slider>
         <div class={viewportClass}>
           <div class={trackClass}>
-            <article class={slideClass}>
-              <div class="product-shot overflow-hidden rounded-lg bg-stone-50">
-                <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1 Combo" />
-                <span class="variant-count">3 warianty</span>
-              </div>
-              <p class="hero-slide-name">Bambu Lab A1 Combo</p>
-              <ul class="product-badges">
-                <li>256×256×256 mm</li>
-                <li>AMS</li>
-                <li>WiFi</li>
-                <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
-              </ul>
-              <div class="mega-buy">
-                <p class="mega-price">
-                  <span class="mega-amount"><small>od</small> 1&nbsp;160<sup>00</sup> <span class="mega-currency">zł</span></span>
-                  <span class="mega-save">-150&nbsp;zł</span>
-                </p>
-                <div class="card-actions">
-                  <a class="mini-link card-details" href={productHref("bambu-lab-a1-combo")}>Szczegóły</a>
-                  <a class="mega-cart mega-cart-variant" href={productHref("bambu-lab-a1-combo")}>
-                    <span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant
-                  </a>
-                </div>
-                <p class="mega-low">Najniższa cena: 1&nbsp;310,00&nbsp;zł</p>
-              </div>
-            </article>
-            <article class={slideClass}>
-              <div class="product-shot overflow-hidden rounded-lg bg-stone-50">
-                <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1" />
-                <span class="variant-count">2 warianty</span>
-              </div>
-              <p class="hero-slide-name">Bambu Lab A1</p>
-              <ul class="product-badges">
-                <li>256×256×256 mm</li>
-                <li>AMS</li>
-                <li>WiFi</li>
-                <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
-              </ul>
-              <div class="mega-buy">
-                <p class="mega-price">
-                  <span class="mega-amount"><small>od</small> 1&nbsp;160<sup>00</sup> <span class="mega-currency">zł</span></span>
-                </p>
-                <div class="card-actions">
-                  <a class="mini-link card-details" href={productHref("bambu-lab-a1")}>Szczegóły</a>
-                  <a class="mega-cart mega-cart-variant" href={productHref("bambu-lab-a1")}>
-                    <span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant
-                  </a>
-                </div>
-              </div>
-            </article>
-            <article class={slideClass}>
-              <div class="product-shot overflow-hidden rounded-lg bg-stone-50">
-                <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1 mini" />
-                <span class="variant-count">4 warianty</span>
-              </div>
-              <p class="hero-slide-name">Bambu Lab A1 mini</p>
-              <ul class="product-badges">
-                <li>180×180×180 mm</li>
-                <li>AMS</li>
-                <li>WiFi</li>
-                <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
-              </ul>
-              <div class="mega-buy">
-                <p class="mega-price">
-                  <span class="mega-amount"><small>od</small> 845<sup>00</sup> <span class="mega-currency">zł</span></span>
-                </p>
-                <div class="card-actions">
-                  <a class="mini-link card-details" href={productHref("bambu-lab-a1-mini")}>Szczegóły</a>
-                  <a class="mega-cart mega-cart-variant" href={productHref("bambu-lab-a1-mini")}>
-                    <span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant
-                  </a>
-                </div>
-              </div>
-            </article>
-            <article class={slideClass}>
-              <div class="product-shot overflow-hidden rounded-lg bg-stone-50">
-                <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab X2D Combo" />
-              </div>
-              <p class="hero-slide-name">Bambu Lab X2D Combo</p>
-              <ul class="product-badges">
-                <li>256×256×260 mm</li>
-                <li>AMS</li>
-                <li>WiFi</li>
-                <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
-              </ul>
-              <div class="mega-buy">
-                <p class="mega-price">
-                  <span class="mega-amount">3&nbsp;379<sup>00</sup> <span class="mega-currency">zł</span></span>
-                  <span class="mega-save">-400&nbsp;zł</span>
-                </p>
-                <div class="card-actions">
-                  <a class="mini-link card-details" href={productHref("bambu-lab-x2d-combo")}>Szczegóły</a>
-                  <button class="mega-cart" type="button" data-add data-id="x2d-combo" data-name="Bambu Lab X2D Combo" data-price="3379">
-                    <span class="icon icon-cart" aria-hidden="true"></span> Kup teraz
-                  </button>
-                </div>
-                <p class="mega-low">Najniższa cena: 3&nbsp;779,00&nbsp;zł</p>
-              </div>
-            </article>
-            <article class={slideClass}>
-              <div class="product-shot overflow-hidden rounded-lg bg-stone-50">
-                <img src="assets/bambu-lab-ams-2-pro.webp" alt="Bambu Lab AMS 2 Pro" />
-              </div>
-              <p class="hero-slide-name">Bambu Lab AMS 2 Pro – Automatic Material System</p>
-              <ul class="product-badges">
-                <li>372×280×226 mm</li>
-                <li>Suszenie 65°C</li>
-                <li>RFID</li>
-                <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
-              </ul>
-              <div class="mega-buy">
-                <p class="mega-price">
-                  <span class="mega-amount">990<sup>00</sup> <span class="mega-currency">zł</span></span>
-                  <span class="mega-save">-300&nbsp;zł</span>
-                </p>
-                <div class="card-actions">
-                  <a class="mini-link card-details" href={productHref("bambu-lab-ams-2-pro")}>Szczegóły</a>
-                  <button class="mega-cart" type="button" data-add data-id="ams-2-pro" data-name="Bambu Lab AMS 2 Pro" data-price="990">
-                    <span class="icon icon-cart" aria-hidden="true"></span> Kup teraz
-                  </button>
-                </div>
-                <p class="mega-low">Najniższa cena: 1&nbsp;110,00&nbsp;zł</p>
-              </div>
-            </article>
+            {
+              heroSliderProducts.map((product) => (
+                <ProductCardMain
+                  product={product}
+                  class={slideClass}
+                  shotClass="overflow-hidden rounded-lg bg-stone-50"
+                />
+              ))
+            }
           </div>
         </div>
         <div class="hero-slider-bar">

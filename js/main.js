@@ -1166,10 +1166,15 @@
       if (!heroGrab || event.pointerId !== heroGrab.id) return;
       const moved = heroGrab.moved;
       const velocity = heroGrab.velocity;
+      const cardLink = heroGrab.cardLink;
       heroGrab = null;
       viewport.classList.remove("is-grabbing");
       slides.forEach((slide) => { slide.style.transition = ""; });
       track.style.transition = "";
+      if (!moved && cardLink?.href) {
+        window.location.assign(cardLink.href);
+        return;
+      }
       let shift = 0;
       if (isDeck()) {
         if (heroDrag > 0.5) shift = Math.max(1, Math.round(heroDrag));
@@ -1187,6 +1192,7 @@
       if (event.button !== 0 || slides.length < 2) return;
       if (!isDeck() && maxTrackIndex() < 1) return;
       if (event.target.closest("button, .mega-cart")) return;
+      const cardLink = event.target.closest(".product-card-main-hit, .hero-slide > a[href]");
       heroGrab = {
         id: event.pointerId,
         x: event.clientX,
@@ -1194,7 +1200,8 @@
         moved: false,
         velocity: 0,
         lastX: event.clientX,
-        lastT: performance.now()
+        lastT: performance.now(),
+        cardLink: cardLink || null,
       };
       viewport.setPointerCapture(event.pointerId);
       viewport.classList.add("is-grabbing");
@@ -1351,9 +1358,14 @@
     const release = (event) => {
       if (!grab || event.pointerId !== grab.id) return;
       const moved = grab.moved;
+      const cardLink = grab.cardLink;
       grab = null;
       viewport.classList.remove("is-grabbing");
       track.style.transition = "";
+      if (!moved && cardLink?.href) {
+        window.location.assign(cardLink.href);
+        return;
+      }
       let shift = 0;
       if (drag > 0.18) shift = 1;
       else if (drag < -0.18) shift = -1;
@@ -1364,7 +1376,8 @@
     viewport.addEventListener("pointerdown", (event) => {
       if (event.button !== 0 || maxIndex() < 1) return;
       if (event.target.closest("button, .mega-cart")) return;
-      grab = { id: event.pointerId, x: event.clientX, drag, moved: false };
+      const cardLink = event.target.closest(".product-card-main-hit, .hero-slide > a[href]");
+      grab = { id: event.pointerId, x: event.clientX, drag, moved: false, cardLink: cardLink || null };
       viewport.setPointerCapture(event.pointerId);
       viewport.classList.add("is-grabbing");
       track.style.transition = "none";

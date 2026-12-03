@@ -1,7 +1,6 @@
 ---
-import { productHrefByName } from "../../data/product-url";
-
-const productLink = (name: string) => productHrefByName(name);
+import ProductCardMaker from "../product/product-card-maker.astro";
+import { productHref } from "../../data/product-url";
 
 const sectionClass = "makers py-[72px] pb-7 max-[760px]:pt-12";
 
@@ -43,20 +42,6 @@ const captionBtnClass = "hero-caption-btn hero-caption-btn-solid";
 
 const productsClass = "maker-products mt-3.5 flex flex-col gap-2 px-0.5";
 
-const productClass =
-  "maker-product grid grid-cols-[76px_minmax(0,1fr)] items-center gap-3 rounded-[14px] bg-stone-50 px-3 py-2.5 text-inherit no-underline transition-[background-color,box-shadow] duration-200 ease-out hover:bg-white hover:shadow-[inset_0_0_0_1px_var(--stone-200)] focus-visible:bg-white focus-visible:shadow-[inset_0_0_0_1px_var(--stone-200)]";
-
-const productShotClass =
-  "maker-product-shot block aspect-square overflow-hidden rounded-[10px] bg-white [&_img]:h-full [&_img]:w-full [&_img]:object-contain";
-
-const productBodyClass = "maker-product-body flex min-w-0 flex-col items-start gap-1.5";
-
-const productNameClass =
-  "maker-product-name block font-heading text-sm font-semibold leading-[1.25] text-ink";
-
-const pricingClass =
-  "maker-product-pricing flex w-full flex-col items-start gap-0.5 [&_.mega-currency]:text-xs [&_.mega-low]:m-0 [&_.mega-low]:text-[11px] [&_.mega-low]:leading-[1.35] [&_.mega-price]:text-[22px] [&_.mega-price:not(:has(.mega-save))]:text-stone-900 [&_.mega-price_small]:text-[11px] [&_.mega-price_sup]:-top-[0.65em] [&_.mega-price_sup]:text-[10px] [&_.mega-save]:text-[11px] [&_.mega-save]:leading-[14px]";
-
 const allClass = "mini-link maker-all mt-3 self-start";
 
 const scrollWrapClass = "makers-scroll-wrap mt-4 pb-1";
@@ -93,27 +78,9 @@ const spacerClass = "makers-scroll-spacer h-px pointer-events-none";
             </span>
           </a>
           <div class={productsClass}>
-          <a class={productClass} href={productLink("Bambu Lab A1 Combo")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Bambu Lab A1 Combo</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 1&nbsp;160<sup>00</sup> <span class="mega-currency">zł</span></span> <span class="mega-save">-150&nbsp;zł</span></span><p class="mega-low">Najniższa cena: 1&nbsp;310,00&nbsp;zł</p></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("Bambu Lab A1 mini")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Bambu Lab A1 mini</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 845<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("Bambu Lab AMS 2 Pro")}>
-            <span class={productShotClass}><img src="assets/bambu-lab-ams-2-pro.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Bambu Lab AMS 2 Pro</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount">990<sup>00</sup> <span class="mega-currency">zł</span></span> <span class="mega-save">-300&nbsp;zł</span></span><p class="mega-low">Najniższa cena: 1&nbsp;110,00&nbsp;zł</p></span>
-            </span>
-          </a>
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Bambu Lab A1 Combo", price: "1 160", from: true, save: "150", low: "1 310,00" }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Bambu Lab A1 mini", price: "845", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/bambu-lab-ams-2-pro.webp", name: "Bambu Lab AMS 2 Pro", price: "990", save: "300", low: "1 110,00" }} />
           </div>
           <a class={allClass} href="#drukarki">Zobacz wszystkie produkty</a>
         </div>
@@ -131,27 +98,9 @@ const spacerClass = "makers-scroll-spacer h-px pointer-events-none";
             </span>
           </a>
           <div class={productsClass}>
-          <a class={productClass} href={productLink("BigRep ONE")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>BigRep ONE</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 62&nbsp;900<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("BigRep Studio")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>BigRep Studio</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 48&nbsp;500<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("BigRep Pro")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>BigRep Pro</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 89&nbsp;000<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "BigRep ONE", price: "62 900", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "BigRep Studio", price: "48 500", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "BigRep Pro", price: "89 000", from: true }} />
           </div>
           <a class={allClass} href="#drukarki">Zobacz wszystkie produkty</a>
         </div>
@@ -169,27 +118,9 @@ const spacerClass = "makers-scroll-spacer h-px pointer-events-none";
             </span>
           </a>
           <div class={productsClass}>
-          <a class={productClass} href={productLink("Desktop Metal Studio System")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Desktop Metal Studio System</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 189&nbsp;000<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("Desktop Metal Shop System")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Desktop Metal Shop System</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 325&nbsp;000<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("Desktop Metal PureSinter")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Desktop Metal PureSinter</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 420&nbsp;000<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Desktop Metal Studio System", price: "189 000", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Desktop Metal Shop System", price: "325 000", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Desktop Metal PureSinter", price: "420 000", from: true }} />
           </div>
           <a class={allClass} href="#drukarki">Zobacz wszystkie produkty</a>
         </div>
@@ -207,27 +138,9 @@ const spacerClass = "makers-scroll-spacer h-px pointer-events-none";
             </span>
           </a>
           <div class={productsClass}>
-          <a class={productClass} href={productLink("eufyMake E1")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>eufyMake E1</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 2&nbsp;199<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("Zestaw startowy eufyMake")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Zestaw startowy eufyMake</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 2&nbsp;499<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("Filament eufyMake PLA")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Filament eufyMake PLA</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount">89<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "eufyMake E1", price: "2 199", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Zestaw startowy eufyMake", price: "2 499", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Filament eufyMake PLA", price: "89" }} />
           </div>
           <a class={allClass} href="#drukarki">Zobacz wszystkie produkty</a>
         </div>
@@ -245,27 +158,9 @@ const spacerClass = "makers-scroll-spacer h-px pointer-events-none";
             </span>
           </a>
           <div class={productsClass}>
-          <a class={productClass} href={productLink("Formlabs Form 4")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Formlabs Form 4</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 18&nbsp;900<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("Formlabs Form 4L")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Formlabs Form 4L</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 32&nbsp;500<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("Formlabs Form 3+")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Formlabs Form 3+</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 14&nbsp;200<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Formlabs Form 4", price: "18 900", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Formlabs Form 4L", price: "32 500", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Formlabs Form 3+", price: "14 200", from: true }} />
           </div>
           <a class={allClass} href="#drukarki">Zobacz wszystkie produkty</a>
         </div>
@@ -283,27 +178,9 @@ const spacerClass = "makers-scroll-spacer h-px pointer-events-none";
             </span>
           </a>
           <div class={productsClass}>
-          <a class={productClass} href={productLink("miniFactory Ignite")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>miniFactory Ignite</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 89&nbsp;000<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("miniFactory Ultra 2")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>miniFactory Ultra 2</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 124&nbsp;000<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("Zestaw suszenia filamentu")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Zestaw suszenia filamentu</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 12&nbsp;400<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "miniFactory Ignite", price: "89 000", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "miniFactory Ultra 2", price: "124 000", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Zestaw suszenia filamentu", price: "12 400", from: true }} />
           </div>
           <a class={allClass} href="#drukarki">Zobacz wszystkie produkty</a>
         </div>
@@ -321,27 +198,9 @@ const spacerClass = "makers-scroll-spacer h-px pointer-events-none";
             </span>
           </a>
           <div class={productsClass}>
-          <a class={productClass} href={productLink("Original Prusa MK4S")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Original Prusa MK4S</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 4&nbsp;240<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("Original Prusa CORE One+")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Original Prusa CORE One+</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 5&nbsp;800<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("Original Prusa XL")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Original Prusa XL</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 11&nbsp;000<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Original Prusa MK4S", price: "4 240", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Original Prusa CORE One+", price: "5 800", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Original Prusa XL", price: "11 000", from: true }} />
           </div>
           <a class={allClass} href="#drukarki">Zobacz wszystkie produkty</a>
         </div>
@@ -359,27 +218,9 @@ const spacerClass = "makers-scroll-spacer h-px pointer-events-none";
             </span>
           </a>
           <div class={productsClass}>
-          <a class={productClass} href={productLink("Raise3D Pro3")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Raise3D Pro3</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 24&nbsp;900<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("Raise3D Pro3 HS")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Raise3D Pro3 HS</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 28&nbsp;900<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("Raise3D E3")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Raise3D E3</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 5&nbsp;890<sup>00</sup> <span class="mega-currency">zł</span></span> <span class="mega-save">-500&nbsp;zł</span></span><p class="mega-low">Najniższa cena: 6&nbsp;390,00&nbsp;zł</p></span>
-            </span>
-          </a>
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Raise3D Pro3", price: "24 900", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Raise3D Pro3 HS", price: "28 900", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Raise3D E3", price: "5 890", from: true, save: "500", low: "6 390,00" }} />
           </div>
           <a class={allClass} href="#drukarki">Zobacz wszystkie produkty</a>
         </div>
@@ -397,27 +238,9 @@ const spacerClass = "makers-scroll-spacer h-px pointer-events-none";
             </span>
           </a>
           <div class={productsClass}>
-          <a class={productClass} href={productLink("Sinterit Lisa X")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Sinterit Lisa X</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 89&nbsp;000<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("Sinterit Suzy")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Sinterit Suzy</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 54&nbsp;900<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("Zestaw startowy proszków")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>Zestaw startowy proszków</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 4&nbsp;200<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Sinterit Lisa X", price: "89 000", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Sinterit Suzy", price: "54 900", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "Zestaw startowy proszków", price: "4 200", from: true }} />
           </div>
           <a class={allClass} href="#drukarki">Zobacz wszystkie produkty</a>
         </div>
@@ -435,27 +258,9 @@ const spacerClass = "makers-scroll-spacer h-px pointer-events-none";
             </span>
           </a>
           <div class={productsClass}>
-          <a class={productClass} href={productLink("UltiMaker S5")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>UltiMaker S5</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 19&nbsp;900<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("UltiMaker Factor 4")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>UltiMaker Factor 4</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 42&nbsp;500<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
-          <a class={productClass} href={productLink("UltiMaker S3")}>
-            <span class={productShotClass}><img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt=""></span>
-            <span class={productBodyClass}>
-              <span class={productNameClass}>UltiMaker S3</span>
-              <span class={pricingClass}><span class="mega-price"><span class="mega-amount"><small>od</small> 15&nbsp;900<sup>00</sup> <span class="mega-currency">zł</span></span></span></span>
-            </span>
-          </a>
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "UltiMaker S5", price: "19 900", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "UltiMaker Factor 4", price: "42 500", from: true }} />
+          <ProductCardMaker product={{ href: productHref(), img: "assets/drukarka-3d-bambu-lab-a1-combo.webp", name: "UltiMaker S3", price: "15 900", from: true }} />
           </div>
           <a class={allClass} href="#drukarki">Zobacz wszystkie produkty</a>
         </div>

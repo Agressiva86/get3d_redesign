@@ -2,7 +2,7 @@
 import type { ProductRecord } from "../../data/products";
 import { getProduct } from "../../data/products";
 import { homeHref, manufacturerHref, productHref } from "../../data/product-url";
-import ProductCard from "./ProductCard.astro";
+import ProductCardRelated from "./product-card-related.astro";
 
 type Props = {
   product: ProductRecord;
@@ -498,7 +498,7 @@ const wrapClass = "mx-auto w-full max-w-[1500px] px-[30px]";
       </header>
       <div class="bestsellery-grid product-related-grid" role="list">
         {accessories.map((item) => (
-          <ProductCard product={item} />
+          <ProductCardRelated product={item} />
         ))}
       </div>
     </section>
@@ -511,7 +511,7 @@ const wrapClass = "mx-auto w-full max-w-[1500px] px-[30px]";
       </header>
       <div class="bestsellery-grid product-related-grid" role="list">
         {related.map((item) => (
-          <ProductCard product={item} />
+          <ProductCardRelated product={item} />
         ))}
       </div>
     </section>

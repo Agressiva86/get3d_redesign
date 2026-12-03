@@ -1,0 +1,43 @@
+---
+import type { MakerCardProduct } from "../../data/product-card";
+
+type Props = {
+  product: MakerCardProduct;
+};
+
+const { product } = Astro.props;
+
+const linkClass =
+  "maker-product grid grid-cols-[76px_minmax(0,1fr)] items-center gap-3 rounded-[14px] bg-stone-50 px-3 py-2.5 text-inherit no-underline transition-[background-color,box-shadow] duration-200 ease-out hover:bg-white hover:shadow-[inset_0_0_0_1px_var(--stone-200)] focus-visible:bg-white focus-visible:shadow-[inset_0_0_0_1px_var(--stone-200)]";
+
+const shotClass =
+  "maker-product-shot block aspect-square overflow-hidden rounded-[10px] bg-white [&_img]:h-full [&_img]:w-full [&_img]:object-contain";
+
+const bodyClass = "maker-product-body flex min-w-0 flex-col items-start gap-1.5";
+
+const nameClass =
+  "maker-product-name block font-heading text-sm font-semibold leading-[1.25] text-ink";
+
+const pricingClass =
+  "maker-product-pricing flex w-full flex-col items-start gap-0.5 [&_.mega-currency]:text-xs [&_.mega-low]:m-0 [&_.mega-low]:text-[11px] [&_.mega-low]:leading-[1.35] [&_.mega-price]:text-[22px] [&_.mega-price:not(:has(.mega-save))]:text-stone-900 [&_.mega-price_small]:text-[11px] [&_.mega-price_sup]:-top-[0.65em] [&_.mega-price_sup]:text-[10px] [&_.mega-save]:text-[11px] [&_.mega-save]:leading-[14px]";
+---
+
+<a class={linkClass} href={product.href}>
+  <span class={shotClass}>
+    <img src={product.img} alt={product.alt ?? ""} loading="lazy" width="76" height="76" />
+  </span>
+  <span class={bodyClass}>
+    <span class={nameClass}>{product.name}</span>
+    <span class={pricingClass}>
+      <span class="mega-price">
+        <span class="mega-amount">
+          {product.from ? <small>od</small> : null}
+          {product.price}
+          <sup>00</sup> <span class="mega-currency">zł</span>
+        </span>
+        {product.save ? <span class="mega-save">-{product.save}&nbsp;zł</span> : null}
+      </span>
+      {product.low ? <p class="mega-low">Najniższa cena: {product.low}&nbsp;zł</p> : null}
+    </span>
+  </span>
+</a>

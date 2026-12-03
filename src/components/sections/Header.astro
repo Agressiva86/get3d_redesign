@@ -1,4 +1,7 @@
 ---
+import ProductCardMain from "../product/product-card-main.astro";
+import { menuFeaturedProduct } from "../../data/product-card";
+
 /** Powłoka nagłówka — bez utilities (stany .is-compact / .is-open w header-interactions + responsive). */
 const navClass = "nav";
 const infoBarClass = "info-bar";
@@ -91,7 +94,7 @@ const megaKickerClass =
   "mega-kicker mx-3 mt-1 mb-2.5 font-heading text-lg font-semibold leading-tight text-ink max-[980px]:hidden";
 const megaNewClass =
   "mega-new ml-2 inline-flex items-center justify-center border border-accent px-[5px] pt-0.5 pb-0 text-[9px] font-semibold leading-none tracking-[0.04em] text-accent uppercase";
-const megaFeatureClass = "mega-feature hero-slide";
+const megaFeatureClass = "mega-feature";
 const megaBuyClass = "mega-buy mt-3.5 grid grid-cols-1 items-stretch gap-x-2 gap-y-1";
 const megaPriceClass =
   "mega-price m-0 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-heading text-[26px] font-semibold leading-none";
@@ -385,29 +388,7 @@ const bfCtaClass = "bf-cta";
               </div>
             </div>
           </div>
-          <div class={megaFeatureClass}>
-            <div class="product-shot">
-              <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1 Combo">
-              <span class="variant-count">3 warianty</span>
-            </div>
-            <p class="hero-slide-name">Bambu Lab A1 Combo</p>
-            <ul class="product-badges">
-              <li>256×256×256 mm</li>
-              <li>AMS</li>
-              <li>WiFi</li>
-              <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
-            </ul>
-            <div class={megaBuyClass}>
-              <p class={megaPriceClass}><span class={megaAmountClass}><small>od</small> 1&nbsp;160<sup>00</sup> <span class={megaCurrencyClass}>zł</span></span> <span class={megaSaveClass}>-150&nbsp;zł</span></p>
-              <div class="card-actions">
-                <a class="mini-link card-details" href="#drukarki">Szczegóły</a>
-                <a class={megaCartVariantClass} href="#drukarki">
-                  <span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant
-                </a>
-              </div>
-              <p class={megaLowClass}>Najniższa cena: 1&nbsp;310,00&nbsp;zł</p>
-            </div>
-          </div>
+          <ProductCardMain product={menuFeaturedProduct} as="div" class={megaFeatureClass} />
         </div>
       </div>
       <div class={catDropClass}>
@@ -429,29 +410,7 @@ const bfCtaClass = "bf-cta";
               <div class={megaBranchClass}><a class={megaNameClass} href="#kontakt">Zapytaj o stanowisko</a></div>
             </div>
           </div>
-          <div class={megaFeatureClass}>
-            <div class="product-shot">
-              <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1 Combo">
-              <span class="variant-count">3 warianty</span>
-            </div>
-            <p class="hero-slide-name">Bambu Lab A1 Combo</p>
-            <ul class="product-badges">
-              <li>256×256×256 mm</li>
-              <li>AMS</li>
-              <li>WiFi</li>
-              <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
-            </ul>
-            <div class={megaBuyClass}>
-              <p class={megaPriceClass}><span class={megaAmountClass}><small>od</small> 1&nbsp;160<sup>00</sup> <span class={megaCurrencyClass}>zł</span></span> <span class={megaSaveClass}>-150&nbsp;zł</span></p>
-              <div class="card-actions">
-                <a class="mini-link card-details" href="#drukarki">Szczegóły</a>
-                <a class={megaCartVariantClass} href="#drukarki">
-                  <span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant
-                </a>
-              </div>
-              <p class={megaLowClass}>Najniższa cena: 1&nbsp;310,00&nbsp;zł</p>
-            </div>
-          </div>
+          <ProductCardMain product={menuFeaturedProduct} as="div" class={megaFeatureClass} />
         </div>
       </div>
       <div class={catDropClass}>
@@ -490,29 +449,7 @@ const bfCtaClass = "bf-cta";
               </div>
             </div>
           </div>
-          <div class={megaFeatureClass}>
-            <div class="product-shot">
-              <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1 Combo">
-              <span class="variant-count">3 warianty</span>
-            </div>
-            <p class="hero-slide-name">Bambu Lab A1 Combo</p>
-            <ul class="product-badges">
-              <li>256×256×256 mm</li>
-              <li>AMS</li>
-              <li>WiFi</li>
-              <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
-            </ul>
-            <div class={megaBuyClass}>
-              <p class={megaPriceClass}><span class={megaAmountClass}><small>od</small> 1&nbsp;160<sup>00</sup> <span class={megaCurrencyClass}>zł</span></span> <span class={megaSaveClass}>-150&nbsp;zł</span></p>
-              <div class="card-actions">
-                <a class="mini-link card-details" href="#drukarki">Szczegóły</a>
-                <a class={megaCartVariantClass} href="#drukarki">
-                  <span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant
-                </a>
-              </div>
-              <p class={megaLowClass}>Najniższa cena: 1&nbsp;310,00&nbsp;zł</p>
-            </div>
-          </div>
+          <ProductCardMain product={menuFeaturedProduct} as="div" class={megaFeatureClass} />
         </div>
       </div>
       <div class={catDropClass}>
@@ -537,29 +474,7 @@ const bfCtaClass = "bf-cta";
               <div class={megaBranchClass}><a class={megaNameClass} href="#akcesoria">Urządzenia</a></div>
             </div>
           </div>
-          <div class={megaFeatureClass}>
-            <div class="product-shot">
-              <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1 Combo">
-              <span class="variant-count">3 warianty</span>
-            </div>
-            <p class="hero-slide-name">Bambu Lab A1 Combo</p>
-            <ul class="product-badges">
-              <li>256×256×256 mm</li>
-              <li>AMS</li>
-              <li>WiFi</li>
-              <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
-            </ul>
-            <div class={megaBuyClass}>
-              <p class={megaPriceClass}><span class={megaAmountClass}><small>od</small> 1&nbsp;160<sup>00</sup> <span class={megaCurrencyClass}>zł</span></span> <span class={megaSaveClass}>-150&nbsp;zł</span></p>
-              <div class="card-actions">
-                <a class="mini-link card-details" href="#drukarki">Szczegóły</a>
-                <a class={megaCartVariantClass} href="#drukarki">
-                  <span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant
-                </a>
-              </div>
-              <p class={megaLowClass}>Najniższa cena: 1&nbsp;310,00&nbsp;zł</p>
-            </div>
-          </div>
+          <ProductCardMain product={menuFeaturedProduct} as="div" class={megaFeatureClass} />
         </div>
       </div>
       <div class={catDropClass}>

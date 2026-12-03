@@ -519,6 +519,11 @@ body.nav-fixed .nav {
   width: 320px;
   pointer-events: none;
 }
+.nav-cats .drop-panel > .mega-feature.product-card-main {
+  position: absolute;
+  width: 320px;
+  max-width: 320px;
+}
 .mega-offer {
   display: block;
   width: 100%;

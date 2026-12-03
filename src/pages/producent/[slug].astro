@@ -6,7 +6,7 @@ import Footer from "../../components/sections/Footer.astro";
 import SiteOverlay from "../../components/sections/SiteOverlay.astro";
 import CartDrawer from "../../components/sections/CartDrawer.astro";
 import CookieConsent from "../../components/sections/CookieConsent.astro";
-import ProductCard from "../../components/product/ProductCard.astro";
+import ProductCardMain from "../../components/product/product-card-main.astro";
 import { getProductsByManufacturer, manufacturers } from "../../data/products";
 import { homeHref } from "../../data/product-url";
 
@@ -42,7 +42,7 @@ const wrapClass = "mx-auto w-full max-w-[1500px] px-[30px]";
       </p>
       <div class="bestsellery-grid mt-9" role="list">
         {items.map((product) => (
-          <ProductCard product={product} />
+          <ProductCardMain product={product} listItem class="border border-stone-100" />
         ))}
       </div>
     </div>
