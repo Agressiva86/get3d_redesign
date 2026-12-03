@@ -63,6 +63,8 @@
 .icon-fire { --icon: url("/get3d_redesign/assets/icons/fire.svg"); }
 .icon-percent { --icon: url("/get3d_redesign/assets/icons/percent.svg"); }
 .icon-layers { --icon: url("/get3d_redesign/assets/icons/layers.svg"); }
+.icon-download { --icon: url("/get3d_redesign/assets/icons/download.svg"); width: 18px; height: 18px; }
+.icon-external-link { --icon: url("/get3d_redesign/assets/icons/external-link.svg"); width: 16px; height: 16px; }
 .burger span {
   display: block;
   width: 18px;

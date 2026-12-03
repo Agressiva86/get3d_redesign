@@ -1,9 +1,10 @@
-import { toSlug } from "./slug";
-
 const base = import.meta.env.BASE_URL;
 
-export function productHref(slug: string): string {
-  return `${base}produkt/${slug}.html`;
+/** Główny szablon karty produktu — wszystkie linki z sekcji kierują tutaj. */
+export const primaryProductSlug = "bambu-lab-a2l";
+
+export function productHref(_slug?: string): string {
+  return `${base}produkt/${primaryProductSlug}.html`;
 }
 
 export function manufacturerHref(slug: string): string {
@@ -15,6 +16,6 @@ export function homeHref(): string {
 }
 
 /** Link do karty produktu po nazwie (jak na stronie głównej). */
-export function productHrefByName(name: string, slug?: string): string {
-  return productHref(slug ?? toSlug(name));
+export function productHrefByName(_name: string, _slug?: string): string {
+  return productHref(primaryProductSlug);
 }

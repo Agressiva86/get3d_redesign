@@ -930,9 +930,13 @@
     if (add) {
       event.stopPropagation();
       const id = add.dataset.id;
+      const qtyField = add.closest("[data-product-add-form]")?.querySelector("[data-product-qty-input]");
+      const qtyToAdd = qtyField
+        ? Math.min(99, Math.max(1, Number(qtyField.value) || 1))
+        : 1;
       const found = cart.find((item) => item.id === id);
-      if (found) found.qty += 1;
-      else cart.push({ id, name: add.dataset.name, price: Number(add.dataset.price), qty: 1 });
+      if (found) found.qty += qtyToAdd;
+      else cart.push({ id, name: add.dataset.name, price: Number(add.dataset.price), qty: qtyToAdd });
       renderCart();
       openCartPop();
       return;

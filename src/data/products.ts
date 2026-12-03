@@ -1,5 +1,4 @@
 import { productHref } from "./product-url";
-import { toSlug } from "./slug";
 
 export type ProductManufacturer = {
   slug: string;
@@ -34,6 +33,19 @@ export type ProductSpecRow = {
   value: string;
 };
 
+/** Krótka pozycja „Dodatkowe akcesoria” na karcie produktu. */
+export type ProductCrossSellItem = {
+  id: string;
+  name: string;
+  description: string;
+  priceAmount: number;
+  /** Wyświetlana cena, np. „994,00”. */
+  priceLabel: string;
+  img: string;
+  alt: string;
+  href?: string;
+};
+
 export type ProductRecord = {
   slug: string;
   name: string;
@@ -43,6 +55,10 @@ export type ProductRecord = {
   category: ProductCategory;
   shortDescription: string;
   descriptionHtml?: string;
+  /** Fragment opisu po sekcji FAQ (tabela, pliki do pobrania itd.). */
+  descriptionRestHtml?: string;
+  /** Panel zakładki Bezpieczeństwo (GPSR / producent). */
+  safetyHtml?: string;
   img: string;
   gallery: string[];
   alt: string;
@@ -62,6 +78,7 @@ export type ProductRecord = {
   faq: ProductFaqItem[];
   relatedSlugs: string[];
   accessorySlugs: string[];
+  crossSellItems?: ProductCrossSellItem[];
   videoUrl?: string;
   /** Koszyk — data-* jak na stronie głównej */
   addToCartId?: string;
@@ -89,35 +106,12 @@ const a2lGallery = [
   "assets/images/products/bambu-lab-a2l/bambu-lab-a2l-chuchuang0602a.jpg",
 ];
 const a2lImg = a2lGallery[0];
-const heroPrinterImg = "assets/hero-drukarka.webp";
-const bambuLabStudioImg = "assets/makers/photos/bambu-lab.webp";
-const bigRepOneImg = "assets/makers/new/BigRep_ONE-4-scaled.jpg";
 const imgFilamenty = "assets/images/get3d-filamenty.webp";
 const imgZywice = "assets/images/get3d-zywice.webp";
 const imgAkcesoria = "assets/images/get3d-akcesoria.webp";
 
-/** Wszystkie zdjęcia drukarek Bambu Lab dostępne w repozytorium. */
-const bambuPrinterShots = [a2lImg, defaultImg, amsImg, heroPrinterImg, bambuLabStudioImg];
-
-function bambuPrinterGallery(lead: string = defaultImg): string[] {
-  const rest = bambuPrinterShots.filter((src) => src !== lead);
-  return [lead, ...rest];
-}
-
-function makerPhoto(slug: string): string {
-  return `assets/makers/photos/${slug}.webp`;
-}
-
-function makerPrinterGallery(manufacturerSlug: string): string[] {
-  const shots = [makerPhoto(manufacturerSlug)];
-  if (manufacturerSlug === "bigrep") shots.push(bigRepOneImg);
-  return shots;
-}
-
 const bambu: ProductManufacturer = { slug: "bambu-lab", name: "Bambu Lab" };
 const catDrukarki: ProductCategory = { slug: "drukarki-3d", name: "Drukarki 3D" };
-const catMaterialy: ProductCategory = { slug: "materialy", name: "Materiały" };
-const catAkcesoria: ProductCategory = { slug: "akcesoria", name: "Akcesoria" };
 
 const genericFaq: ProductFaqItem[] = [
   {
@@ -147,52 +141,152 @@ function stubProduct(
     downloads: partial.downloads ?? [],
     faq: partial.faq ?? genericFaq,
     relatedSlugs: partial.relatedSlugs ?? [],
-    accessorySlugs: partial.accessorySlugs ?? ["bambu-lab-ams-2-pro", "stol-pei-dwustronny"],
+    accessorySlugs: partial.accessorySlugs ?? [],
     ...partial,
   };
 }
 
+const a2lLead =
+  "Bambu Lab A2L to wszechstronny „twórczy plac zabaw” zaprojektowany dla twórców, którzy potrzebują swobody przestrzeni, oferujący dużą przestrzeń roboczą o wymiarach 330 x 320 x 325 mm. Ta duża przestrzeń jest o 105% większa niż w standardowych drukarkach 256 mm, co czyni ją idealnym narzędziem do drukowania dużych rekwizytów bez konieczności dzielenia na części, a także do produkcji dużych partii w projektach życia codziennego czy zabawek zdalnie sterowanych.";
+
+/** Materiały graficzne hostowane na get3d.pl — bez kopiowania do repozytorium. */
+const a2lGet3dMedia = {
+  kv: "https://get3d.pl/wp-content/uploads/2026/05/kv-compressed-1024x320.jpg",
+  cuttingModule: "https://get3d.pl/wp-content/uploads/2026/05/Bambu-Lab-A2L-Module.jpg",
+  penModule: "https://get3d.pl/wp-content/uploads/2026/05/Bambu-Lab-A2L-Pen-Module.jpg",
+  greenguard: "https://get3d.pl/wp-content/uploads/2026/05/Bambu-Lab-A2L-Greenguard.jpg",
+  pkgA2l: "https://get3d.pl/wp-content/uploads/2026/05/A2L.jpg",
+  pkgToolBox: "https://get3d.pl/wp-content/uploads/2026/05/Tool_Box.jpg",
+  pkgBuildPlate: "https://get3d.pl/wp-content/uploads/2026/05/Build_Plate.jpg",
+  pkgSpoolHolder: "https://get3d.pl/wp-content/uploads/2026/05/Spool_Holder.jpg",
+  pkgAmsLite: "https://get3d.pl/wp-content/uploads/2026/05/AMS_lite.jpg",
+  bambuLogo: "https://get3d.pl/wp-content/uploads/2023/05/Bambu_Lab_Logo-300x93.png",
+};
+
+const extFigure = (href: string, alt: string, width: number, height: number) =>
+  `<figure class="product-description-figure product-description-figure--external"><a href="${href}" target="_blank" rel="noopener noreferrer"><img src="${href}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></figure>`;
+
+const pkgThumb = (href: string, alt: string) =>
+  `<a class="product-package-thumb" href="${href}" target="_blank" rel="noopener noreferrer"><img src="${href}" alt="${alt}" width="60" height="53" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>`;
+
+const checkIcon = `<span class="product-package-check" aria-hidden="true">✓</span>`;
+
 const a2lDescription = `
+${extFigure(a2lGet3dMedia.kv, "Bambu Lab A2L", 1024, 320)}
+<h2>Bambu Lab A2L</h2>
 <h2>Wielka przestrzeń dla wielkich pomysłów</h2>
-<p>Bambu Lab A2L to wszechstronny „twórczy plac zabaw” dla twórców, którzy potrzebują swobody przestrzeni — pole robocze ma wymiary 330 × 320 × 325 mm. To o 105% więcej niż w typowych drukarkach 256 mm, idealne do dużych rekwizytów bez dzielenia na części oraz do większych partii w projektach codziennych.</p>
-<p>Oprócz klasycznego druku 3D, A2L oferuje modułowe dodatki (m.in. cięcie i rysowanie), wielokolorowe wydruki z systemami AMS lite / AMS / AMS 2 oraz cichą pracę na poziomie ok. 49 dB w trybie cichym.</p>
-<h3>Kluczowe cechy</h3>
-<ul>
-  <li>Serwoekstruder PMSM z pętlą zamkniętą i monitoringiem anomalii ekstruzji</li>
-  <li>Adaptacyjna kompensacja drgań i tłumiki rezonansu w ramie</li>
-  <li>Modułowy punkt montażowy pod moduł tnący do projektów 2D</li>
-  <li>Niezawodniejsze wykrywanie zalepienia dyszy (kontakt fizyczny)</li>
+<p>${a2lLead}</p>
+${extFigure(a2lGet3dMedia.cuttingModule, "Bambu Lab A2L Cutting Module", 1600, 762)}
+<p>Oprócz tradycyjnego druku 3D, Bambu Lab A2L oferuje modułowe dodatki, które natychmiast przekształcają maszynę w inteligentne narzędzie do cięcia ostrzami i rysowania piórem, umożliwiając personalizację projektów za pomocą niestandardowych naklejek, skóry i tkanin. Oferuje płynne, wielokolorowe doznania dzięki kompatybilności z niezawodnymi systemami AMS lite / AMS i AMS 2 generacji, które zapewniają aktywne suszenie filamentu i hermetyczne przechowywanie. Dzięki inteligentnemu monitorowaniu oraz cichej pracy na poziomie 49 dB, A2L zapewnia zautomatyzowane, bezpieczne i wydajne środowisko dla każdego początkującego użytkownika, który chce myśleć przyszłościowo.</p>
+${extFigure(a2lGet3dMedia.penModule, "Bambu Lab A2L Pen Module", 1600, 762)}
+`;
+
+const a2lDescriptionRest = `
+<h3 class="product-description-heading">Zawartość opakowania</h3>
+<table class="product-package-table woocommerce-table">
+  <thead>
+    <tr>
+      <th scope="col"></th>
+      <th scope="col"></th>
+      <th scope="col">A2L</th>
+      <th scope="col">A2L Combo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>${pkgThumb(a2lGet3dMedia.pkgA2l, "Bambu Lab A2L")}</td>
+      <td>Drukarka 3D A2L</td>
+      <td>${checkIcon}</td>
+      <td>${checkIcon}</td>
+    </tr>
+    <tr>
+      <td>${pkgThumb(a2lGet3dMedia.pkgToolBox, "Tool Box")}</td>
+      <td>Skrzynka narzędziowa</td>
+      <td>${checkIcon}</td>
+      <td>${checkIcon}</td>
+    </tr>
+    <tr>
+      <td>${pkgThumb(a2lGet3dMedia.pkgBuildPlate, "Build Plate")}</td>
+      <td>Płyta robocza</td>
+      <td>${checkIcon}</td>
+      <td>${checkIcon}</td>
+    </tr>
+    <tr>
+      <td>${pkgThumb(a2lGet3dMedia.pkgSpoolHolder, "Spool Holder")}</td>
+      <td>Uchwyt na szpulę</td>
+      <td>${checkIcon}</td>
+      <td>${checkIcon}</td>
+    </tr>
+    <tr>
+      <td>${pkgThumb(a2lGet3dMedia.pkgAmsLite, "AMS lite")}</td>
+      <td>AMS Lite (wersja Combo)</td>
+      <td></td>
+      <td>${checkIcon}</td>
+    </tr>
+  </tbody>
+</table>
+${extFigure(a2lGet3dMedia.greenguard, "Bambu Lab A2L Greenguard", 1600, 694)}
+<h2>Do pobrania</h2>
+<ul class="product-downloads">
+  <li><a class="mini-link" href="https://get3d.pl/wp-content/uploads/2026/05/Bambu_Lab_A2L_TDS_EN.pdf" target="_blank" rel="noopener noreferrer">Specyfikacja techniczna (EN)</a></li>
+  <li><a class="mini-link" href="https://get3d.pl/wp-content/uploads/2026/05/%E3%80%90BBL-DE%E3%80%91EU-Declaration-of-Conformity_A2L.pdf" target="_blank" rel="noopener noreferrer">Deklaracja zgodności EU</a></li>
 </ul>
+`;
+
+const a2lSafetyHtml = `
+<div class="product-safety">
+  <p class="product-safety-brand">Bambu Lab</p>
+  <div class="product-safety-producer">
+    <a class="product-safety-logo" href="${a2lGet3dMedia.bambuLogo}" target="_blank" rel="noopener noreferrer">
+      <img src="${a2lGet3dMedia.bambuLogo}" alt="Bambu Lab" width="250" height="78" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+    </a>
+    <div>
+      <h2>Producent</h2>
+      <p>Shenzhen Tuozhu Technology Co., Ltd.<br>First Qianhai Shengang Cooperation Zone No. 1, Building A<br>518000 Shenzhen<br>Chiny<br><a href="mailto:Contact@bambulab.com">Contact@bambulab.com</a></p>
+    </div>
+  </div>
+  <div class="product-safety-responsible">
+    <h2>Podmiot odpowiedzialny</h2>
+    <p>Bambulab GmbH<br>Hanauer Landstraße 291b<br>60314 Hessen<br>Niemcy<br><a href="mailto:ComplianceEU@bambulab.com">ComplianceEU@bambulab.com</a></p>
+  </div>
+</div>
 `;
 
 const a2lFaq: ProductFaqItem[] = [
   {
-    question: "Co wyróżnia A2L względem innych modeli?",
-    answer:
-      "Oprócz większej komory (330 × 320 × 325 mm) A2L ma ulepszony ekstruder PMSM, adaptacyjną kompensację drgań, tłumiki w ramie, moduł tnący oraz pewniejsze wykrywanie zalepienia dyszy.",
+    question: "Jakie są główne różnice między A2L a modelem A1? Czy jest to po prostu większa wersja A1?",
+    answer: `<p>Oprócz wzrostu objętości roboczej o 105% (do 330 mm x 320 mm x 325 mm) model A2L oferuje znaczące przełomy w zakresie kluczowego sprzętu i algorytmów:</p>
+<ul>
+  <li>Ulepszenie systemu ekstruzji: wyposażony w serwoekstruder PMSM z pętlą zamkniętą, zapewniający stabilną moc wyjściową podczas szybkiego drukowania i obsługujący aktywne monitorowanie anomalii ekstruzji.</li>
+  <li>Adaptacyjna kompensacja drgań: pierwszy model z adaptacyjnym algorytmem z wielopunktową kalibracją i dostosowaniem do obciążenia, znacząco ograniczającym ghosting i ringing na dużych lub wysokich wydrukach.</li>
+  <li>Fizyczne tłumienie rezonansu: dwa tłumiki granulowane są wbudowane w ramę, aby fizycznie pochłaniać rezonans, dodatkowo poprawiając jakość powierzchni.</li>
+  <li>Wielofunkcyjna kreatywność: nowy modułowy punkt montażowy umożliwia instalację modułu tnącego do kreatywnych projektów 2D.</li>
+  <li>Bardziej niezawodne wykrywanie zalepienia dyszy: dodano nowy przełącznik wykrywania zalepienia dyszy. Dedykowany sprzęt przeprowadza teraz wykrywanie przez fizyczny kontakt, dzięki czemu jest ono stabilniejsze i bardziej niezawodne.</li>
+</ul>`,
   },
   {
     question: "Jaki jest typowy poziom hałasu podczas pracy?",
     answer:
-      "W trybie cichym poniżej 49 dB; w trybie standardowym szczyt około 52 dB (dane wewnętrznych testów Bambu Lab).",
+      "<p>A2L zapewnia wyjątkowo cichą pracę. W trybie cichym poziom hałasu pozostaje poniżej 49 dB (porównywalnie z cichym szeptem w bibliotece). W trybie standardowym szczytowy poziom hałasu wynosi około 52 dB. (Źródło danych: wewnętrzne testy Bambu Lab)</p>",
   },
   {
     question: "Dlaczego maksymalna temperatura stołu jest niższa niż w modelu A1?",
     answer:
-      "A2L to drukarka otwarta pod materiały nieinżynieryjne (PLA, PETG). Większa powierzchnia stołu wymusza limit 80°C dla rozsądnego zużycia energii w domu.",
+      "<p>Jako drukarka otwarta, A2L została zaprojektowana do druku z materiałów nieinżynieryjnych, jak PLA czy PETG, które mają niższe wymagania temperatury stołu. Z powodu znacznie większej powierzchni stołu, utrzymanie wysokiej temperatury oznaczałoby wysokie zużycie energii. Aby ochronić domowe sieci energetyczne, ustaliliśmy maksymalną temperaturę stołu na 80°C. Pozwala to na efektywne drukowanie z typowych materiałów oraz rozsądne zużycie energii.</p>",
   },
   {
-    question: "Ile stacji AMS może być podłączonych?",
-    answer: "Do czterech stacji AMS oraz jednej AMS lite — nawet 19 kolorów w jednym wydruku.",
-  },
-  {
-    question: "Czy suszenie w AMS wymaga osobnego zasilacza?",
-    answer: "Tak.",
-  },
-  {
-    question: "Czy A2L wspiera wycinanie laserem?",
+    question: "Ile stacji AMS może być podłączonych jednocześnie do A2L?",
     answer:
-      "Ze względu na otwartą konstrukcję i bezpieczeństwo — nie. Dostępne są obróbka nożem i funkcja plotera.",
+      "<p>Drukarka Bambu Lab A2L wspiera maksymalnie cztery stacje AMS oraz 1 stację AMS lite, umożliwiając nawet 19-kolorowe wydruki.</p>",
+  },
+  {
+    question: "Czy korzystanie z funkcji suszenia w stacjach AMS wymaga osobnego zasilacza?",
+    answer: "<p>Tak.</p>",
+  },
+  {
+    question: "Czy drukarka A2L wspiera wycinanie laserem?",
+    answer:
+      "<p>Z uwagi na otwartą konstrukcję drukarki oraz zapewnienie bezpieczeństwa, drukarka A2L nie umożliwia obróbki laserowej. Możliwa jest natomiast obróbka materiałów za pomocą noża oraz funkcja plotera.</p>",
   },
 ];
 
@@ -204,9 +298,10 @@ const catalog: ProductRecord[] = [
     type: "variable",
     manufacturer: bambu,
     category: catDrukarki,
-    shortDescription:
-      "Duże pole robocze 330 × 320 × 325 mm, moduły kreatywne, wielokolor z AMS i cicha praca — idealna do dużych projektów w domu i pracowni.",
+    shortDescription: a2lLead,
     descriptionHtml: a2lDescription,
+    descriptionRestHtml: a2lDescriptionRest,
+    safetyHtml: a2lSafetyHtml,
     img: a2lImg,
     gallery: [...a2lGallery],
     alt: "Drukarka 3D Bambu Lab A2L",
@@ -223,419 +318,76 @@ const catalog: ProductRecord[] = [
       { id: "a2l-combo", label: "A2L Combo (z AMS Lite)", priceDisplay: "2 199", priceAmount: 2199, inStock: true },
     ],
     defaultVariantId: "a2l",
-    specification: [
-      { label: "Marka", value: "Bambu Lab" },
-      { label: "Technologia", value: "FDM" },
-      { label: "Pole robocze", value: "330 × 320 × 325 mm" },
-      { label: "Hałas (tryb cichy)", value: "< 49 dB" },
-      { label: "Maks. temp. stołu", value: "80°C" },
-      { label: "AMS", value: "do 4× AMS + 1× AMS lite" },
-    ],
+    specification: [{ label: "Marka", value: "Bambu Lab" }],
     downloads: [
-      { label: "Specyfikacja techniczna (EN)", href: "#" },
-      { label: "Deklaracja zgodności EU", href: "#" },
+      {
+        label: "Instrukcja",
+        href: "https://wiki.bambulab.com/en/a2l/manual",
+      },
+      {
+        label: "Specyfikacja techniczna (EN)",
+        href: "https://get3d.pl/wp-content/uploads/2026/05/Bambu_Lab_A2L_TDS_EN.pdf",
+      },
+      {
+        label: "Deklaracja zgodności EU",
+        href: "https://get3d.pl/wp-content/uploads/2026/05/%E3%80%90BBL-DE%E3%80%91EU-Declaration-of-Conformity_A2L.pdf",
+      },
     ],
     faq: a2lFaq,
-    relatedSlugs: ["bambu-lab-a1-combo", "bambu-lab-ams-2-pro", "bambu-lab-p1s-combo"],
-    accessorySlugs: ["bambu-lab-ams-2-pro", "pla-basic-1-kg", "stol-pei-dwustronny"],
+    relatedSlugs: [],
+    accessorySlugs: [],
+    crossSellItems: [
+      {
+        id: "ams-2-pro-bundle",
+        name: "System AMS 2 Pro + Filament PLA Glossy",
+        description: "Drukarka stołowa — automatyczny system materiałów i filament PLA.",
+        priceAmount: 994,
+        priceLabel: "994,00",
+        img: amsImg,
+        alt: "Bambu Lab AMS 2 Pro",
+      },
+      {
+        id: "bambu-dynamic-pla",
+        name: "Bambu Lab Dynamic PLA",
+        description: "Filament z kategorii Basic do druku na Bambu Lab A2L.",
+        priceAmount: 84,
+        priceLabel: "84,00",
+        img: imgFilamenty,
+        alt: "Bambu Lab Dynamic PLA",
+      },
+      {
+        id: "bambu-a2-build-plate",
+        name: "Magnetyczna patyczkowa folia BBL A2",
+        description: "Stół drukujący kompatybilny z Bambu Lab A2 / A2L.",
+        priceAmount: 104,
+        priceLabel: "104,00",
+        img: a2lGallery[7],
+        alt: "Magnetyczna folia BBL A2",
+      },
+      {
+        id: "bambu-abs-basic",
+        name: "Bambu ABS Basic",
+        description: "Filament z kategorii Basic — wytrzymałe wydruki funkcjonalne.",
+        priceAmount: 94,
+        priceLabel: "94,00",
+        img: imgFilamenty,
+        alt: "Bambu ABS Basic",
+      },
+      {
+        id: "bambu-ptfe-kit",
+        name: "System PTFE Tube & Fitting",
+        description: "Zestaw wężyka i złączy do konserwacji stanowiska Bambu Lab.",
+        priceAmount: 74,
+        priceLabel: "74,00",
+        img: imgAkcesoria,
+        alt: "PTFE Tube & Fitting",
+      },
+    ],
     videoUrl: "https://store.bblcdn.eu/s8/default/f7f89dfa7c9f434d8ea44a343eb3a975/pc.mp4",
   }),
-  stubProduct({
-    slug: "bambu-lab-a1-combo",
-    name: "Bambu Lab A1 Combo",
-    sku: "BL-A1-COMBO",
-    type: "variable",
-    manufacturer: bambu,
-    category: catDrukarki,
-    shortDescription: "Kompaktowa drukarka z systemem AMS — szybki start z wielokolorowym drukiem w domu i małej pracowni.",
-    img: defaultImg,
-    gallery: bambuPrinterGallery(defaultImg),
-    alt: "Drukarka 3D Bambu Lab A1 Combo",
-    badges: ["256×256×256 mm", "AMS", "WiFi"],
-    priceDisplay: "1 160",
-    priceAmount: 1160,
-    priceFrom: true,
-    saveDisplay: "150",
-    lowestDisplay: "1 310,00",
-    inStock: true,
-    relatedSlugs: ["bambu-lab-a1", "bambu-lab-a1-mini", "bambu-lab-ams-2-pro"],
-  }),
-  stubProduct({
-    slug: "bambu-lab-a1",
-    name: "Bambu Lab A1",
-    sku: "BL-A1",
-    type: "variable",
-    manufacturer: bambu,
-    category: catDrukarki,
-    shortDescription: "Uniwersalna drukarka FDM z pełnym wsparciem oprogramowania Bambu Studio i szybką kalibracją.",
-    img: defaultImg,
-    gallery: bambuPrinterGallery(defaultImg),
-    alt: "Drukarka 3D Bambu Lab A1",
-    badges: ["256×256×256 mm", "AMS", "WiFi"],
-    priceDisplay: "1 160",
-    priceAmount: 1160,
-    priceFrom: true,
-    inStock: true,
-    relatedSlugs: ["bambu-lab-a1-combo", "bambu-lab-a1-mini"],
-  }),
-  stubProduct({
-    slug: "bambu-lab-a1-mini",
-    name: "Bambu Lab A1 mini",
-    sku: "BL-A1-MINI",
-    type: "variable",
-    manufacturer: bambu,
-    category: catDrukarki,
-    shortDescription: "Mniejsze pole robocze w kompaktowej obudowie — idealna na biurko i szybkie prototypy.",
-    img: defaultImg,
-    gallery: bambuPrinterGallery(defaultImg),
-    alt: "Drukarka 3D Bambu Lab A1 mini",
-    badges: ["180×180×180 mm", "AMS", "WiFi"],
-    priceDisplay: "845",
-    priceAmount: 845,
-    priceFrom: true,
-    inStock: true,
-    relatedSlugs: ["bambu-lab-a1-combo", "bambu-lab-a1"],
-  }),
-  stubProduct({
-    slug: "bambu-lab-x2d-combo",
-    name: "Bambu Lab X2D Combo",
-    sku: "BL-X2D-COMBO",
-    type: "simple",
-    manufacturer: bambu,
-    category: catDrukarki,
-    shortDescription: "Zaawansowany układ dwuekstruderowy w wersji Combo z AMS do materiałów technicznych i wielokoloru.",
-    img: defaultImg,
-    gallery: bambuPrinterGallery(defaultImg),
-    alt: "Drukarka 3D Bambu Lab X2D Combo",
-    badges: ["256×256×260 mm", "AMS", "WiFi"],
-    priceDisplay: "3 379",
-    priceAmount: 3379,
-    saveDisplay: "400",
-    lowestDisplay: "3 779,00",
-    inStock: true,
-    buy: { id: "x2d-combo", name: "Bambu Lab X2D Combo", price: "3379", priceAmount: 3379 },
-    addToCartId: "x2d-combo",
-    relatedSlugs: ["bambu-lab-p1s-combo", "bambu-lab-ams-2-pro"],
-  }),
-  stubProduct({
-    slug: "bambu-lab-ams-2-pro",
-    name: "Bambu Lab AMS 2 Pro",
-    sku: "BL-AMS-2-PRO",
-    type: "simple",
-    manufacturer: bambu,
-    category: catAkcesoria,
-    shortDescription:
-      "Automatic Material System z aktywnym suszeniem filamentu, RFID i obsługą wielu kolorów w jednym wydruku.",
-    img: amsImg,
-    gallery: [amsImg, defaultImg, a2lImg, heroPrinterImg],
-    alt: "Bambu Lab AMS 2 Pro",
-    badges: ["372×280×226 mm", "Suszenie 65°C", "RFID"],
-    priceDisplay: "990",
-    priceAmount: 990,
-    saveDisplay: "300",
-    lowestDisplay: "1 110,00",
-    inStock: true,
-    buy: { id: "ams-2-pro", name: "Bambu Lab AMS 2 Pro", price: "990", priceAmount: 990 },
-    addToCartId: "ams-2-pro",
-    relatedSlugs: ["bambu-lab-a1-combo", "bambu-lab-a1"],
-    accessorySlugs: ["pla-basic-1-kg", "stol-pei-dwustronny"],
-  }),
-  stubProduct({
-    slug: "bambu-lab-p1s-combo",
-    name: "Bambu Lab P1S Combo",
-    sku: "BL-P1S-COMBO",
-    type: "variable",
-    manufacturer: bambu,
-    category: catDrukarki,
-    shortDescription: "Obudowana drukarka pod materiały wymagające stabilnej temperatury — wersja Combo z AMS.",
-    img: defaultImg,
-    gallery: bambuPrinterGallery(defaultImg),
-    alt: "Drukarka 3D Bambu Lab P1S Combo",
-    badges: ["256×256×256 mm", "AMS", "WiFi"],
-    priceDisplay: "2 899",
-    priceAmount: 2899,
-    priceFrom: true,
-    saveDisplay: "200",
-    lowestDisplay: "3 099,00",
-    inStock: true,
-    relatedSlugs: ["bambu-lab-a1-combo", "bambu-lab-x2d-combo"],
-  }),
-  stubProduct({
-    slug: "pla-basic-1-kg",
-    name: "PLA Basic 1 kg",
-    sku: "MAT-PLA-BASIC",
-    type: "variable",
-    manufacturer: { slug: "bambu-lab", name: "Bambu Lab" },
-    category: catMaterialy,
-    shortDescription: "Uniwersalny filament PLA do codziennego druku — dostępny w wielu kolorach.",
-    img: imgFilamenty,
-    alt: "PLA Basic",
-    badges: ["1,75 mm", "PLA", "1 kg"],
-    priceDisplay: "79",
-    priceAmount: 79,
-    priceFrom: true,
-    inStock: true,
-    relatedSlugs: ["petg-natural-1-kg", "pla-silk-1-kg"],
-  }),
-  stubProduct({
-    slug: "petg-natural-1-kg",
-    name: "PETG Natural 1 kg",
-    sku: "MAT-PETG-NAT",
-    type: "simple",
-    manufacturer: { slug: "bambu-lab", name: "Bambu Lab" },
-    category: catMaterialy,
-    shortDescription: "PETG o dobrej przezroczystości i odporności termicznej — naturalna szpula 1 kg.",
-    img: imgFilamenty,
-    alt: "PETG Natural",
-    badges: ["1,75 mm", "PETG", "1 kg"],
-    priceDisplay: "89",
-    priceAmount: 89,
-    saveDisplay: "10",
-    lowestDisplay: "99,00",
-    inStock: true,
-    buy: { id: "petg-natural", name: "PETG Natural 1 kg", price: "89", priceAmount: 89 },
-    addToCartId: "petg-natural",
-  }),
-  stubProduct({
-    slug: "abs-black-1-kg",
-    name: "ABS Black 1 kg",
-    sku: "MAT-ABS-BLK",
-    type: "variable",
-    manufacturer: { slug: "bambu-lab", name: "Bambu Lab" },
-    category: catMaterialy,
-    shortDescription: "ABS w kolorze czarnym — wytrzymały materiał pod części funkcjonalne.",
-    img: imgFilamenty,
-    alt: "ABS Black",
-    badges: ["1,75 mm", "ABS", "1 kg"],
-    priceDisplay: "89",
-    priceAmount: 89,
-    priceFrom: true,
-    inStock: true,
-  }),
-  stubProduct({
-    slug: "tpu-95a-1-kg",
-    name: "TPU 95A 1 kg",
-    sku: "MAT-TPU-95A",
-    type: "variable",
-    manufacturer: { slug: "bambu-lab", name: "Bambu Lab" },
-    category: catMaterialy,
-    shortDescription: "Elastyczny TPU 95A do uszczelek, nakładek i amortyzacji.",
-    img: imgFilamenty,
-    alt: "TPU 95A",
-    badges: ["1,75 mm", "TPU", "1 kg"],
-    priceDisplay: "119",
-    priceAmount: 119,
-    priceFrom: true,
-    lowestDisplay: "119,00",
-    inStock: true,
-  }),
-  stubProduct({
-    slug: "zywica-tough-grey-1-kg",
-    name: "Żywica Tough Grey 1 kg",
-    sku: "MAT-RESIN-TOUGH",
-    type: "simple",
-    manufacturer: { slug: "formlabs", name: "Formlabs" },
-    category: catMaterialy,
-    shortDescription: "Żywica tough w kolorze grey pod wytrzymałe modele SLA/DLP.",
-    img: imgZywice,
-    alt: "Żywica Tough Grey",
-    badges: ["405 nm", "Tough", "1 kg"],
-    priceDisplay: "149",
-    priceAmount: 149,
-    saveDisplay: "20",
-    lowestDisplay: "169,00",
-    inStock: true,
-    buy: { id: "resin-tough-grey", name: "Żywica Tough Grey 1 kg", price: "149", priceAmount: 149 },
-    addToCartId: "resin-tough-grey",
-  }),
-  stubProduct({
-    slug: "pla-silk-1-kg",
-    name: "PLA Silk 1 kg",
-    sku: "MAT-PLA-SILK",
-    type: "variable",
-    manufacturer: { slug: "bambu-lab", name: "Bambu Lab" },
-    category: catMaterialy,
-    shortDescription: "PLA z połyskiem silk — dekoracyjne wykończenie powierzchni.",
-    img: imgFilamenty,
-    alt: "PLA Silk",
-    badges: ["1,75 mm", "Silk", "1 kg"],
-    priceDisplay: "99",
-    priceAmount: 99,
-    priceFrom: true,
-    inStock: true,
-  }),
-  stubProduct({
-    slug: "stol-pei-dwustronny",
-    name: "Stół PEI dwustronny",
-    sku: "ACC-PEI-256",
-    type: "variable",
-    manufacturer: { slug: "bambu-lab", name: "Bambu Lab" },
-    category: catAkcesoria,
-    shortDescription: "Dwustronna płyta PEI pod lepszą adhezję pierwszej warstwy.",
-    img: imgAkcesoria,
-    alt: "Stół PEI dwustronny",
-    badges: ["256 mm", "PEI", "Dwustronny"],
-    priceDisplay: "129",
-    priceAmount: 129,
-    priceFrom: true,
-    inStock: true,
-  }),
-  stubProduct({
-    slug: "zestaw-dysz-hardened-04",
-    name: "Zestaw dysz hardened 0,4 mm",
-    sku: "ACC-NOZ-04",
-    type: "simple",
-    manufacturer: { slug: "bambu-lab", name: "Bambu Lab" },
-    category: catAkcesoria,
-    shortDescription: "Hardened dysze 0,4 mm do materiałów z wypełnieniem ściernym.",
-    img: imgAkcesoria,
-    alt: "Zestaw dysz hardened",
-    badges: ["0,4 mm", "Hardened", "Zestaw"],
-    priceDisplay: "89",
-    priceAmount: 89,
-    saveDisplay: "20",
-    lowestDisplay: "109,00",
-    inStock: true,
-    buy: { id: "nozzle-04", name: "Zestaw dysz hardened 0,4 mm", price: "89", priceAmount: 89 },
-    addToCartId: "nozzle-04",
-  }),
-  stubProduct({
-    slug: "suszarka-filamentow",
-    name: "Suszarka filamentów",
-    sku: "ACC-DRY",
-    type: "variable",
-    manufacturer: { slug: "bambu-lab", name: "Bambu Lab" },
-    category: catAkcesoria,
-    shortDescription: "Suszenie i przechowywanie szpul — mniej problemów z wilgocią w PETG i nylonie.",
-    img: imgAkcesoria,
-    alt: "Suszarka filamentów",
-    badges: ["65°C", "Filament", "RFID"],
-    priceDisplay: "449",
-    priceAmount: 449,
-    priceFrom: true,
-    inStock: true,
-  }),
-  stubProduct({
-    slug: "obudowa-filamentu-z-waga",
-    name: "Obudowa filamentu z wagą",
-    sku: "ACC-SPOOL-BOX",
-    type: "simple",
-    manufacturer: { slug: "bambu-lab", name: "Bambu Lab" },
-    category: catAkcesoria,
-    shortDescription: "Obudowa ze zintegrowaną wagą — kontrola zużycia materiału podczas druku.",
-    img: imgAkcesoria,
-    alt: "Obudowa filamentu",
-    badges: ["Waga", "Obudowa", "1 szpula"],
-    priceDisplay: "229",
-    priceAmount: 229,
-    lowestDisplay: "229,00",
-    inStock: true,
-    buy: { id: "spool-box", name: "Obudowa filamentu z wagą", price: "229", priceAmount: 229 },
-    addToCartId: "spool-box",
-  }),
-  stubProduct({
-    slug: "zestaw-narzedzi-modeli",
-    name: "Zestaw narzędzi do usuwania modeli",
-    sku: "ACC-TOOL",
-    type: "simple",
-    manufacturer: { slug: "get3d", name: "get3D" },
-    category: catAkcesoria,
-    shortDescription: "Nóż, szpachelka i akcesoria do bezpiecznego zdejmowania wydruków ze stołu.",
-    img: imgAkcesoria,
-    alt: "Zestaw narzędzi",
-    badges: ["Nóż", "Szpachelka", "Zestaw"],
-    priceDisplay: "59",
-    priceAmount: 59,
-    saveDisplay: "10",
-    lowestDisplay: "69,00",
-    inStock: true,
-    buy: { id: "tool-kit", name: "Zestaw narzędzi do usuwania modeli", price: "59", priceAmount: 59 },
-    addToCartId: "tool-kit",
-  }),
 ];
 
-const makersStubs: Array<{
-  name: string;
-  manufacturer: ProductManufacturer;
-  priceDisplay: string;
-  priceAmount: number;
-  priceFrom?: boolean;
-}> = [
-  { name: "BigRep ONE", manufacturer: { slug: "bigrep", name: "BigRep" }, priceDisplay: "62 900", priceAmount: 62900, priceFrom: true },
-  { name: "BigRep Studio", manufacturer: { slug: "bigrep", name: "BigRep" }, priceDisplay: "48 500", priceAmount: 48500, priceFrom: true },
-  { name: "BigRep Pro", manufacturer: { slug: "bigrep", name: "BigRep" }, priceDisplay: "89 000", priceAmount: 89000, priceFrom: true },
-  {
-    name: "Desktop Metal Studio System",
-    manufacturer: { slug: "desktop-metal", name: "Desktop Metal" },
-    priceDisplay: "19 900",
-    priceAmount: 19900,
-    priceFrom: true,
-  },
-  {
-    name: "Desktop Metal Shop System",
-    manufacturer: { slug: "desktop-metal", name: "Desktop Metal" },
-    priceDisplay: "45 000",
-    priceAmount: 45000,
-    priceFrom: true,
-  },
-  {
-    name: "Desktop Metal PureSinter",
-    manufacturer: { slug: "desktop-metal", name: "Desktop Metal" },
-    priceDisplay: "29 500",
-    priceAmount: 29500,
-    priceFrom: true,
-  },
-  { name: "eufyMake E1", manufacturer: { slug: "eufymake", name: "eufyMake" }, priceDisplay: "4 999", priceAmount: 4999, priceFrom: true },
-  { name: "Zestaw startowy eufyMake", manufacturer: { slug: "eufymake", name: "eufyMake" }, priceDisplay: "699", priceAmount: 699 },
-  { name: "Filament eufyMake PLA", manufacturer: { slug: "eufymake", name: "eufyMake" }, priceDisplay: "89", priceAmount: 89, priceFrom: true },
-  { name: "Formlabs Form 4", manufacturer: { slug: "formlabs", name: "Formlabs" }, priceDisplay: "24 900", priceAmount: 24900, priceFrom: true },
-  { name: "Formlabs Form 4L", manufacturer: { slug: "formlabs", name: "Formlabs" }, priceDisplay: "38 500", priceAmount: 38500, priceFrom: true },
-  { name: "Formlabs Form 3+", manufacturer: { slug: "formlabs", name: "Formlabs" }, priceDisplay: "18 900", priceAmount: 18900, priceFrom: true },
-  { name: "miniFactory Ignite", manufacturer: { slug: "minifactory", name: "miniFactory" }, priceDisplay: "52 000", priceAmount: 52000, priceFrom: true },
-  { name: "miniFactory Ultra 2", manufacturer: { slug: "minifactory", name: "miniFactory" }, priceDisplay: "78 000", priceAmount: 78000, priceFrom: true },
-  { name: "Zestaw suszenia filamentu", manufacturer: { slug: "minifactory", name: "miniFactory" }, priceDisplay: "3 200", priceAmount: 3200 },
-  { name: "Original Prusa MK4S", manufacturer: { slug: "prusa", name: "Prusa Research" }, priceDisplay: "4 299", priceAmount: 4299, priceFrom: true },
-  { name: "Original Prusa CORE One+", manufacturer: { slug: "prusa", name: "Prusa Research" }, priceDisplay: "7 999", priceAmount: 7999, priceFrom: true },
-  { name: "Original Prusa XL", manufacturer: { slug: "prusa", name: "Prusa Research" }, priceDisplay: "12 490", priceAmount: 12490, priceFrom: true },
-  { name: "Raise3D Pro3", manufacturer: { slug: "raise3d", name: "Raise3D" }, priceDisplay: "18 900", priceAmount: 18900, priceFrom: true },
-  { name: "Raise3D Pro3 HS", manufacturer: { slug: "raise3d", name: "Raise3D" }, priceDisplay: "24 500", priceAmount: 24500, priceFrom: true },
-  { name: "Raise3D E3", manufacturer: { slug: "raise3d", name: "Raise3D" }, priceDisplay: "11 900", priceAmount: 11900, priceFrom: true },
-  { name: "Sinterit Lisa X", manufacturer: { slug: "sinterit", name: "Sinterit" }, priceDisplay: "34 900", priceAmount: 34900, priceFrom: true },
-  { name: "Sinterit Suzy", manufacturer: { slug: "sinterit", name: "Sinterit" }, priceDisplay: "8 900", priceAmount: 8900 },
-  { name: "Zestaw startowy proszków", manufacturer: { slug: "sinterit", name: "Sinterit" }, priceDisplay: "1 490", priceAmount: 1490 },
-  { name: "UltiMaker S5", manufacturer: { slug: "ultimaker", name: "UltiMaker" }, priceDisplay: "22 900", priceAmount: 22900, priceFrom: true },
-  { name: "UltiMaker Factor 4", manufacturer: { slug: "ultimaker", name: "UltiMaker" }, priceDisplay: "49 900", priceAmount: 49900, priceFrom: true },
-  { name: "UltiMaker S3", manufacturer: { slug: "ultimaker", name: "UltiMaker" }, priceDisplay: "14 500", priceAmount: 14500, priceFrom: true },
-];
-
-const makersProducts = makersStubs.map((item) =>
-  stubProduct({
-    slug: toSlug(item.name),
-    name: item.name,
-    sku: `MK-${toSlug(item.name).slice(0, 12).toUpperCase()}`,
-    type: item.priceFrom ? "variable" : "simple",
-    manufacturer: item.manufacturer,
-    category: catDrukarki,
-    shortDescription: `${item.name} — rozwiązanie od ${item.manufacturer.name}, dostępne w ofercie get3D z doradztwem i wsparciem serwisowym.`,
-    img: makerPhoto(item.manufacturer.slug),
-    gallery: makerPrinterGallery(item.manufacturer.slug),
-    alt: item.name,
-    badges: ["Doradztwo get3D", "Serwis", "Wysyłka PL"],
-    priceDisplay: item.priceDisplay,
-    priceAmount: item.priceAmount,
-    priceFrom: item.priceFrom,
-    inStock: true,
-  }),
-);
-
-const merged = [...catalog, ...makersProducts];
-
-const bySlug = new Map<string, ProductRecord>();
-for (const product of merged) {
-  if (!bySlug.has(product.slug)) bySlug.set(product.slug, product);
-}
-
-export const products: ProductRecord[] = [...bySlug.values()];
+export const products: ProductRecord[] = catalog;
 
 export const productsBySlug: Record<string, ProductRecord> = Object.fromEntries(
   products.map((p) => [p.slug, p]),
@@ -670,41 +422,185 @@ export function toCardProduct(p: ProductRecord) {
   };
 }
 
-export const bestselleryDrukarki = products
-  .filter((p) =>
-    [
-      "bambu-lab-a1-combo",
-      "bambu-lab-a1",
-      "bambu-lab-a1-mini",
-      "bambu-lab-x2d-combo",
-      "bambu-lab-ams-2-pro",
-      "bambu-lab-p1s-combo",
-    ].includes(p.slug),
-  )
-  .map(toCardProduct);
+type ProductCardFields = ReturnType<typeof toCardProduct>;
 
-export const bestselleryFilamenty = products
-  .filter((p) =>
-    [
-      "pla-basic-1-kg",
-      "petg-natural-1-kg",
-      "abs-black-1-kg",
-      "tpu-95a-1-kg",
-      "zywica-tough-grey-1-kg",
-      "pla-silk-1-kg",
-    ].includes(p.slug),
-  )
-  .map(toCardProduct);
+const homepageCard = (partial: Omit<ProductCardFields, "href">): ProductCardFields => ({
+  href: productHref("bambu-lab-a2l"),
+  ...partial,
+});
 
-export const bestselleryAkcesoria = products
-  .filter((p) =>
-    [
-      "bambu-lab-ams-2-pro",
-      "stol-pei-dwustronny",
-      "zestaw-dysz-hardened-04",
-      "suszarka-filamentow",
-      "obudowa-filamentu-z-waga",
-      "zestaw-narzedzi-modeli",
-    ].includes(p.slug),
-  )
-  .map(toCardProduct);
+const a2lProduct = catalog[0];
+
+export const bestselleryDrukarki: ProductCardFields[] = [
+  toCardProduct(a2lProduct),
+  homepageCard({
+    img: defaultImg,
+    alt: "Drukarka 3D Bambu Lab A1 Combo",
+    name: "Bambu Lab A1 Combo",
+    badges: ["256×256×256 mm", "AMS", "WiFi"],
+    price: "1 160",
+    from: true,
+    save: "150",
+    low: "1 310,00",
+    variants: "2 wariantów",
+  }),
+  homepageCard({
+    img: defaultImg,
+    alt: "Drukarka 3D Bambu Lab A1",
+    name: "Bambu Lab A1",
+    badges: ["256×256×256 mm", "AMS", "WiFi"],
+    price: "1 160",
+    from: true,
+    variants: "2 wariantów",
+  }),
+  homepageCard({
+    img: defaultImg,
+    alt: "Drukarka 3D Bambu Lab A1 mini",
+    name: "Bambu Lab A1 mini",
+    badges: ["180×180×180 mm", "AMS", "WiFi"],
+    price: "845",
+    from: true,
+    variants: "2 wariantów",
+  }),
+  homepageCard({
+    img: defaultImg,
+    alt: "Drukarka 3D Bambu Lab X2D Combo",
+    name: "Bambu Lab X2D Combo",
+    badges: ["256×256×260 mm", "AMS", "WiFi"],
+    price: "3 379",
+    save: "400",
+    low: "3 779,00",
+    buy: { id: "x2d-combo", name: "Bambu Lab X2D Combo", price: "3379" },
+  }),
+  homepageCard({
+    img: amsImg,
+    alt: "Bambu Lab AMS 2 Pro",
+    name: "Bambu Lab AMS 2 Pro",
+    badges: ["372×280×226 mm", "Suszenie 65°C", "RFID"],
+    price: "990",
+    save: "300",
+    low: "1 110,00",
+    buy: { id: "ams-2-pro", name: "Bambu Lab AMS 2 Pro", price: "990" },
+  }),
+];
+
+export const bestselleryFilamenty: ProductCardFields[] = [
+  homepageCard({
+    img: imgFilamenty,
+    alt: "PLA Basic",
+    name: "PLA Basic 1 kg",
+    badges: ["1,75 mm", "PLA", "1 kg"],
+    price: "79",
+    from: true,
+    variants: "kilka wariantów",
+  }),
+  homepageCard({
+    img: imgFilamenty,
+    alt: "PETG Natural",
+    name: "PETG Natural 1 kg",
+    badges: ["1,75 mm", "PETG", "1 kg"],
+    price: "89",
+    save: "10",
+    low: "99,00",
+    buy: { id: "petg-natural", name: "PETG Natural 1 kg", price: "89" },
+  }),
+  homepageCard({
+    img: imgFilamenty,
+    alt: "ABS Black",
+    name: "ABS Black 1 kg",
+    badges: ["1,75 mm", "ABS", "1 kg"],
+    price: "89",
+    from: true,
+    variants: "kilka wariantów",
+  }),
+  homepageCard({
+    img: imgFilamenty,
+    alt: "TPU 95A",
+    name: "TPU 95A 1 kg",
+    badges: ["1,75 mm", "TPU", "1 kg"],
+    price: "119",
+    from: true,
+    low: "119,00",
+    variants: "kilka wariantów",
+  }),
+  homepageCard({
+    img: imgZywice,
+    alt: "Żywica Tough Grey",
+    name: "Żywica Tough Grey 1 kg",
+    badges: ["405 nm", "Tough", "1 kg"],
+    price: "149",
+    save: "20",
+    low: "169,00",
+    buy: { id: "resin-tough-grey", name: "Żywica Tough Grey 1 kg", price: "149" },
+  }),
+  homepageCard({
+    img: imgFilamenty,
+    alt: "PLA Silk",
+    name: "PLA Silk 1 kg",
+    badges: ["1,75 mm", "Silk", "1 kg"],
+    price: "99",
+    from: true,
+    variants: "kilka wariantów",
+  }),
+];
+
+export const bestselleryAkcesoria: ProductCardFields[] = [
+  homepageCard({
+    img: amsImg,
+    alt: "Bambu Lab AMS 2 Pro",
+    name: "Bambu Lab AMS 2 Pro",
+    badges: ["372×280×226 mm", "Suszenie 65°C", "RFID"],
+    price: "990",
+    save: "300",
+    low: "1 110,00",
+    buy: { id: "ams-2-pro", name: "Bambu Lab AMS 2 Pro", price: "990" },
+  }),
+  homepageCard({
+    img: imgAkcesoria,
+    alt: "Stół PEI dwustronny",
+    name: "Stół PEI dwustronny",
+    badges: ["256 mm", "PEI", "Dwustronny"],
+    price: "129",
+    from: true,
+    variants: "kilka wariantów",
+  }),
+  homepageCard({
+    img: imgAkcesoria,
+    alt: "Zestaw dysz hardened",
+    name: "Zestaw dysz hardened 0,4 mm",
+    badges: ["0,4 mm", "Hardened", "Zestaw"],
+    price: "89",
+    save: "20",
+    low: "109,00",
+    buy: { id: "nozzle-04", name: "Zestaw dysz hardened 0,4 mm", price: "89" },
+  }),
+  homepageCard({
+    img: imgAkcesoria,
+    alt: "Suszarka filamentów",
+    name: "Suszarka filamentów",
+    badges: ["65°C", "Filament", "RFID"],
+    price: "449",
+    from: true,
+    variants: "kilka wariantów",
+  }),
+  homepageCard({
+    img: imgAkcesoria,
+    alt: "Obudowa filamentu",
+    name: "Obudowa filamentu z wagą",
+    badges: ["Waga", "Obudowa", "1 szpula"],
+    price: "229",
+    low: "229,00",
+    buy: { id: "spool-box", name: "Obudowa filamentu z wagą", price: "229" },
+  }),
+  homepageCard({
+    img: imgAkcesoria,
+    alt: "Zestaw narzędzi",
+    name: "Zestaw narzędzi do usuwania modeli",
+    badges: ["Nóż", "Szpachelka", "Zestaw"],
+    price: "59",
+    save: "10",
+    low: "69,00",
+    buy: { id: "tool-kit", name: "Zestaw narzędzi do usuwania modeli", price: "59" },
+  }),
+];
+

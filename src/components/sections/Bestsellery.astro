@@ -26,16 +26,16 @@ const tabBtnClass =
 
 const panelsClass = "bestsellery-panels grid [&[hidden]]:hidden";
 
-const amsDeal = getProduct("bambu-lab-ams-2-pro")!;
+const amsDeal = getProduct("bambu-lab-a2l")!;
 
 const deal = {
-  id: amsDeal.buy?.id ?? "ams-2-pro",
-  name: "Bambu Lab AMS 2 Pro – Automatic Material System",
+  id: amsDeal.defaultVariantId ?? "a2l",
+  name: amsDeal.name,
   img: amsDeal.img,
   alt: amsDeal.alt,
   price: amsDeal.priceDisplay,
-  save: "170",
-  lowest: amsDeal.lowestDisplay ?? "1 110,00",
+  save: amsDeal.saveDisplay ?? "200",
+  lowest: amsDeal.lowestDisplay ?? "1 945,00",
   href: productHref(amsDeal.slug),
   badges: amsDeal.badges,
 };
