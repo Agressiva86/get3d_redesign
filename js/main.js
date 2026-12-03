@@ -65,6 +65,7 @@
   const closeDrops = () => {
     document.querySelectorAll(".drop").forEach((drop) => {
       window.clearTimeout(drop._closeTimer);
+      window.clearTimeout(drop._openTimer);
       drop.classList.remove("is-open");
       drop.querySelector(".drop-btn")?.setAttribute("aria-expanded", "false");
     });
@@ -354,23 +355,33 @@
     panel.style.left = `${Math.max(0, left)}px`;
   };
 
+  const desktopDropOpenDelay = 220;
+
   document.querySelectorAll(".nav-cats .drop").forEach((drop) => {
+    const openDrop = () => {
+      if (!drop.matches(":hover")) return;
+      drop.classList.add("is-open");
+      drop.querySelector(".drop-btn")?.setAttribute("aria-expanded", "true");
+    };
     drop.addEventListener("mouseenter", () => {
       if (nav.classList.contains("is-menu-quiet")) return;
       placeCatPanel(drop);
       if (mobileNav() || nav.classList.contains("is-compact")) return;
       window.clearTimeout(drop._closeTimer);
+      window.clearTimeout(drop._openTimer);
       document.querySelectorAll(".nav-cats .drop").forEach((other) => {
         if (other === drop) return;
         window.clearTimeout(other._closeTimer);
+        window.clearTimeout(other._openTimer);
         other.classList.remove("is-open");
         other.querySelector(".drop-btn")?.setAttribute("aria-expanded", "false");
       });
-      drop.classList.add("is-open");
-      drop.querySelector(".drop-btn")?.setAttribute("aria-expanded", "true");
+      drop._openTimer = window.setTimeout(openDrop, desktopDropOpenDelay);
     });
     drop.addEventListener("mouseleave", () => {
       if (mobileNav() || nav.classList.contains("is-compact")) return;
+      window.clearTimeout(drop._openTimer);
+      drop._openTimer = 0;
       window.clearTimeout(drop._closeTimer);
       drop._closeTimer = window.setTimeout(() => {
         if (drop.matches(":hover")) return;

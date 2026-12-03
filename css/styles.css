@@ -1294,6 +1294,11 @@ body.nav-fixed .nav {
 .drop-wide .drop-panel { width: 560px; }
 .drop-wide .drop-links { grid-template-columns: 1fr 1fr; }
 .drop.is-open .drop-panel, .drop:hover .drop-panel { display: block; }
+@media (min-width: 981px) {
+  .nav:not(.is-compact) .nav-cats .drop:hover > .drop-panel { display: none; }
+  .nav:not(.is-compact) .nav-cats .drop.is-open > .drop-panel,
+  .nav:not(.is-compact) .nav-cats .drop:focus-within > .drop-panel { display: block; }
+}
 .nav.is-menu-quiet .drop:hover .drop-panel { display: none; }
 .nav.is-menu-quiet .tool:hover > .account-pop,
 .nav.is-menu-quiet .tool:hover > .cart-pop,
@@ -4257,7 +4262,8 @@ body.cookie-open { overflow: hidden; }
     pointer-events: none;
     transition: opacity 0.28s ease, visibility 0s linear 0.28s;
   }
-  .nav:has(.nav-cats .drop:hover) .nav-shade,
+  .nav.is-compact:has(.nav-cats .drop:hover) .nav-shade,
+  .nav:not(.is-compact):has(.nav-cats .drop.is-open) .nav-shade,
   .nav:has(.nav-cats .drop.is-open) .nav-shade,
   .nav:has(.tool:hover) .nav-shade,
   .nav:has(.tool.is-open) .nav-shade,
@@ -4515,7 +4521,9 @@ body.cookie-open { overflow: hidden; }
   .cart-pop { transform-origin: top right; }
   .nav-cats .drop-panel { transform-origin: top left; }
   .nav.is-compact .nav-cats .drop-panel { transform: translateX(-8px); transform-origin: center left; }
-  .nav-cats .drop:hover > .drop-panel,
+  .nav.is-compact .nav-cats .drop:hover > .drop-panel,
+  .nav:not(.is-compact) .nav-cats .drop.is-open > .drop-panel,
+  .nav:not(.is-compact) .nav-cats .drop:focus-within > .drop-panel,
   .nav-cats .drop.is-open > .drop-panel,
   .nav-cats .drop:focus-within > .drop-panel,
   .tool:hover > .account-pop,
@@ -4534,7 +4542,9 @@ body.cookie-open { overflow: hidden; }
   }
   @starting-style {
     .nav.is-compact.is-open .cat-bar,
-    .nav-cats .drop:hover > .drop-panel,
+    .nav.is-compact .nav-cats .drop:hover > .drop-panel,
+    .nav:not(.is-compact) .nav-cats .drop.is-open > .drop-panel,
+    .nav:not(.is-compact) .nav-cats .drop:focus-within > .drop-panel,
     .nav-cats .drop.is-open > .drop-panel,
     .nav-cats .drop:focus-within > .drop-panel,
     .tool:hover > .account-pop,

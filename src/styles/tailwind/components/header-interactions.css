@@ -742,6 +742,11 @@ body.nav-fixed .nav {
 .drop-wide .drop-panel { width: 560px; }
 .drop-wide .drop-links { grid-template-columns: 1fr 1fr; }
 .drop.is-open .drop-panel, .drop:hover .drop-panel { display: block; }
+@media (min-width: 981px) {
+  .nav:not(.is-compact) .nav-cats .drop:hover > .drop-panel { display: none; }
+  .nav:not(.is-compact) .nav-cats .drop.is-open > .drop-panel,
+  .nav:not(.is-compact) .nav-cats .drop:focus-within > .drop-panel { display: block; }
+}
 .nav.is-menu-quiet .drop:hover .drop-panel { display: none; }
 .nav.is-menu-quiet .tool:hover > .account-pop,
 .nav.is-menu-quiet .tool:hover > .cart-pop,

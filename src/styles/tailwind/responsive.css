@@ -526,7 +526,8 @@
     pointer-events: none;
     transition: opacity 0.28s ease, visibility 0s linear 0.28s;
   }
-  .nav:has(.nav-cats .drop:hover) .nav-shade,
+  .nav.is-compact:has(.nav-cats .drop:hover) .nav-shade,
+  .nav:not(.is-compact):has(.nav-cats .drop.is-open) .nav-shade,
   .nav:has(.nav-cats .drop.is-open) .nav-shade,
   .nav:has(.tool:hover) .nav-shade,
   .nav:has(.tool.is-open) .nav-shade,
@@ -784,7 +785,9 @@
   .cart-pop { transform-origin: top right; }
   .nav-cats .drop-panel { transform-origin: top left; }
   .nav.is-compact .nav-cats .drop-panel { transform: translateX(-8px); transform-origin: center left; }
-  .nav-cats .drop:hover > .drop-panel,
+  .nav.is-compact .nav-cats .drop:hover > .drop-panel,
+  .nav:not(.is-compact) .nav-cats .drop.is-open > .drop-panel,
+  .nav:not(.is-compact) .nav-cats .drop:focus-within > .drop-panel,
   .nav-cats .drop.is-open > .drop-panel,
   .nav-cats .drop:focus-within > .drop-panel,
   .tool:hover > .account-pop,
@@ -803,7 +806,9 @@
   }
   @starting-style {
     .nav.is-compact.is-open .cat-bar,
-    .nav-cats .drop:hover > .drop-panel,
+    .nav.is-compact .nav-cats .drop:hover > .drop-panel,
+    .nav:not(.is-compact) .nav-cats .drop.is-open > .drop-panel,
+    .nav:not(.is-compact) .nav-cats .drop:focus-within > .drop-panel,
     .nav-cats .drop.is-open > .drop-panel,
     .nav-cats .drop:focus-within > .drop-panel,
     .tool:hover > .account-pop,
