@@ -22,6 +22,8 @@ const thumbImgClass =
 
 const bodyClass = "flex min-w-0 flex-1 flex-col";
 
+const titleWrapClass = "block w-fit max-w-full self-start";
+
 const titleClass =
   "poradnik-title-link text-[clamp(17px,1.55vw,20px)] font-semibold leading-[1.35] text-ink";
 
@@ -46,7 +48,9 @@ const moreClass = "mini-link mt-3 inline-flex text-[14px]";
             />
           </span>
           <span class={bodyClass}>
-            <span class={titleClass}>{item.title}</span>
+            <span class={titleWrapClass}>
+              <span class={titleClass}>{item.title}</span>
+            </span>
             <span class={excerptClass}>{item.excerpt}</span>
             <span class={moreClass}>Czytaj dalej</span>
           </span>
