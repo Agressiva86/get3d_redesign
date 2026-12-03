@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "sync:css": "python scripts/build_tailwind_layers.py",
     "sync:js": "node -e \"import fs from 'fs'; fs.mkdirSync('public/js',{recursive:true}); fs.copyFileSync('js/main.js','public/js/main.js');\"",
-    "build": "npm run sync:css && python scripts/sync_public_assets.py && npm run sync:js && astro build",
+    "build:favicons": "node scripts/build_favicons.mjs",
+    "build": "npm run sync:css && python scripts/sync_public_assets.py && npm run sync:js && npm run build:favicons && astro build",
     "preview": "astro preview",
     "bootstrap:sections": "python scripts/bootstrap_astro.py"
   },
@@ -15,5 +16,9 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^5.7.10",
     "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "to-ico": "^1.1.5"
   }
 }
