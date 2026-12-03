@@ -563,6 +563,10 @@ body.nav-fixed .nav {
   margin-top: 14px;
   pointer-events: auto;
 }
+.product-card-main > .mega-buy,
+.product-card-related > .mega-buy {
+  margin-top: 0;
+}
 .mega-price {
   display: flex;
   flex-wrap: wrap;
@@ -682,17 +686,43 @@ body.nav-fixed .nav {
 }
 .mega-cart:hover > .icon,
 .mega-cart:focus-visible > .icon { color: #fff; }
-.mega-cart-variant {
-  --pill: var(--stone-700);
-  --pill-on: var(--accent);
-  --pill-ink: #fff;
-  border-color: var(--stone-700);
-  background: var(--stone-700);
-  filter: drop-shadow(0 6px 14px rgba(21, 0, 41, 0.16));
+.mega-cart-variant:has(.btn-chip) {
+  --btn-h: 40px;
+  --chip: #fff;
+  --pill: transparent;
+  --pill-on: transparent;
+  --pill-ink: var(--stone-700);
+  justify-content: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--stone-700);
+  filter: none;
+  box-shadow: none;
+  transition: color 0.25s ease;
 }
-.mega-cart-variant:hover,
-.mega-cart-variant:focus-visible {
-  --pill-ink: #fff;
+.mega-cart-variant:has(.btn-chip) .btn-chip {
+  margin-left: auto;
+  background: var(--dark-2);
+  color: #fff;
+  transition: background-color 0.25s ease;
+}
+.mega-cart-variant:has(.btn-chip) .btn-chip .icon {
+  width: 14px;
+  height: 14px;
+  color: #fff;
+}
+.mega-cart-variant:has(.btn-chip) .btn-label {
+  color: inherit;
+}
+.mega-cart-variant:has(.btn-chip):hover,
+.mega-cart-variant:has(.btn-chip):focus-visible {
+  background: transparent;
+  color: var(--accent);
+}
+.mega-cart-variant:has(.btn-chip):hover .btn-chip,
+.mega-cart-variant:has(.btn-chip):focus-visible .btn-chip {
+  background: var(--accent);
   color: #fff;
 }
 .mega-photo {

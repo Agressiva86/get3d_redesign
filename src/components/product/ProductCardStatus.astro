@@ -1,0 +1,36 @@
+---
+interface Props {
+  inStock?: boolean;
+  expectedShipDisplay?: string;
+}
+
+const { inStock = true, expectedShipDisplay = "27.12.2026" } = Astro.props;
+---
+
+<ul class="product-card-status">
+  {
+    inStock ? (
+      <>
+        <li class="product-card-status-item in-stock">
+          <span class="icon icon-check product-card-status-icon" aria-hidden="true"></span>
+          <span>Produkt dostępny</span>
+        </li>
+        <li class="product-card-status-item">
+          <span class="icon icon-box product-card-status-icon" aria-hidden="true"></span>
+          <span>Wysyłamy w ciągu 24h</span>
+        </li>
+      </>
+    ) : (
+      <>
+        <li class="product-card-status-item out-of-stock">
+          <span class="icon icon-clock product-card-status-icon" aria-hidden="true"></span>
+          <span>Oczekujemy na dostawę</span>
+        </li>
+        <li class="product-card-status-item">
+          <span class="icon icon-box product-card-status-icon" aria-hidden="true"></span>
+          <span>Wysyłka ok {expectedShipDisplay}</span>
+        </li>
+      </>
+    )
+  }
+</ul>

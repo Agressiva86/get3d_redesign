@@ -34,6 +34,43 @@
   white-space: nowrap;
 }
 .product-badges .icon { width: 12px; height: 12px; }
+.product-card-status {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--stone-700);
+}
+.product-card-status-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.product-card-status-item.in-stock {
+  color: var(--stone-800);
+  font-weight: 500;
+}
+.product-card-status-item.in-stock .product-card-status-icon {
+  color: #25a244;
+}
+.product-card-status-item.out-of-stock {
+  color: #b8922e;
+  font-weight: 500;
+}
+.product-card-status-item.out-of-stock .product-card-status-icon {
+  color: #b8922e;
+}
+.product-card-status-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
 .card-actions {
   display: flex;
   flex-wrap: wrap;
@@ -75,7 +112,21 @@
 }
 .mini-link:hover { color: var(--stone-850); }
 .mini-link:hover::after { background-color: var(--stone-850); }
-.hero-slide .mega-buy { margin-top: 12px; }
+.hero-slide:not(.product-card-main):not(.product-card-related) .mega-buy {
+  margin-top: 12px;
+}
+.hero-slide.product-card-main > .product-card-status,
+.hero-slide.product-card-related > .product-card-status,
+.mega-feature.product-card-main > .product-card-status,
+.bs-deal .product-card-main > .product-card-status {
+  margin: 10px 0;
+}
+.hero-slide.product-card-main > .mega-buy,
+.hero-slide.product-card-related > .mega-buy,
+.mega-feature.product-card-main > .mega-buy,
+.bs-deal .product-card-main > .mega-buy {
+  margin-top: 0;
+}
 .hero-slider-bar {
   display: flex;
   align-items: center;
@@ -128,4 +179,26 @@
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .hero-slide:hover .product-shot img { transform: scale(1.05); }
+.card-actions .mega-cart:not(.mega-cart-variant) {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    filter 0.25s ease;
+}
+.product-card-main:hover .mega-cart-variant:has(.btn-chip),
+.product-card-related:hover .mega-cart-variant:has(.btn-chip) {
+  color: var(--accent);
+}
+.product-card-main:hover .mega-cart-variant:has(.btn-chip) .btn-chip,
+.product-card-related:hover .mega-cart-variant:has(.btn-chip) .btn-chip {
+  background: var(--accent);
+  color: #fff;
+}
+.product-card-main:hover .card-actions .mega-cart:not(.mega-cart-variant),
+.product-card-related:hover .card-actions .mega-cart:not(.mega-cart-variant) {
+  background: var(--dark-2);
+  border-color: var(--dark-2);
+  filter: drop-shadow(0 6px 14px rgba(21, 0, 41, 0.16));
+}
 }

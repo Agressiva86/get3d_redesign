@@ -70,6 +70,8 @@ export type ProductRecord = {
   lowestDisplay?: string;
   inStock: boolean;
   stockLabel?: string;
+  /** Data orientacyjnej wysyłki przy braku na stanie, np. „27.12.2026”. */
+  expectedShipDisplay?: string;
   variants?: ProductVariant[];
   defaultVariantId?: string;
   buy?: { id: string; name: string; price: string; priceAmount: number };
@@ -419,6 +421,9 @@ export function toCardProduct(p: ProductRecord) {
     buy: p.buy
       ? { id: p.buy.id, name: p.buy.name, price: p.buy.price }
       : undefined,
+    inStock: p.inStock,
+    stockLabel: p.stockLabel,
+    expectedShipDisplay: p.expectedShipDisplay,
   };
 }
 
@@ -481,6 +486,28 @@ export const bestselleryDrukarki: ProductCardFields[] = [
     save: "300",
     low: "1 110,00",
     buy: { id: "ams-2-pro", name: "Bambu Lab AMS 2 Pro", price: "990" },
+  }),
+  homepageCard({
+    img: defaultImg,
+    alt: "Drukarka 3D Bambu Lab P1S",
+    name: "Bambu Lab P1S",
+    badges: ["256×256×256 mm", "Enclosed", "WiFi"],
+    price: "2 499",
+    from: true,
+    variants: "2 wariantów",
+    inStock: false,
+    expectedShipDisplay: "27.12.2026",
+  }),
+  homepageCard({
+    img: defaultImg,
+    alt: "Drukarka 3D Bambu Lab H2D",
+    name: "Bambu Lab H2D",
+    badges: ["350×320×325 mm", "Dual nozzle", "WiFi"],
+    price: "4 299",
+    save: "200",
+    low: "4 499,00",
+    inStock: false,
+    expectedShipDisplay: "27.12.2026",
   }),
 ];
 

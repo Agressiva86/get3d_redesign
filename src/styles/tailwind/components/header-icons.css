@@ -27,6 +27,7 @@
 .icon-back { --icon: url("/get3d_redesign/assets/icons/arrow-left.svg"); width: 18px; height: 18px; }
 .icon-mode { --icon: url("/get3d_redesign/assets/icons/dark-light-mode.svg"); }
 .icon-check { --icon: url("/get3d_redesign/assets/icons/shield-check.svg"); }
+.icon-clock { --icon: url("/get3d_redesign/assets/icons/refresh.svg"); }
 .icon-box { --icon: url("/get3d_redesign/assets/icons/box.svg"); }
 .icon-cube { --icon: url("/get3d_redesign/assets/icons/cube.svg"); }
 .icon-trend { --icon: url("/get3d_redesign/assets/icons/trending-up.svg"); }

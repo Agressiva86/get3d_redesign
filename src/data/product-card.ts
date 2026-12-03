@@ -15,6 +15,9 @@ export type MainCardProduct = {
   low?: string;
   variants?: string;
   buy?: { id: string; name: string; price: string };
+  inStock?: boolean;
+  stockLabel?: string;
+  expectedShipDisplay?: string;
 };
 
 export type MakerCardProduct = {
@@ -48,6 +51,9 @@ export function mainCardFromRecord(product: ProductRecord): MainCardProduct {
     buy: product.buy
       ? { id: product.buy.id, name: product.buy.name, price: product.buy.price }
       : undefined,
+    inStock: product.inStock,
+    stockLabel: product.stockLabel,
+    expectedShipDisplay: product.expectedShipDisplay,
   };
 }
 
@@ -64,6 +70,9 @@ export function mainCardFromHomepage(card: HomepageCard): MainCardProduct {
     low: card.low,
     variants: card.variants,
     buy: card.buy,
+    inStock: card.inStock,
+    stockLabel: card.stockLabel,
+    expectedShipDisplay: card.expectedShipDisplay,
   };
 }
 
