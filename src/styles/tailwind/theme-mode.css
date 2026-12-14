@@ -75,8 +75,12 @@ html[data-theme="dark"] .skip {
   color: #fff;
 }
 
-html[data-theme="dark"] .logo img {
-  filter: invert(1) hue-rotate(180deg);
+html[data-theme="dark"] .nav-shade {
+  background: rgba(17, 16, 25, 0.58);
+}
+
+html[data-theme="dark"] .maker-brand {
+  background-color: #fff;
 }
 
 html[data-theme="dark"] :is(.btn-dark, .account-login),
@@ -186,8 +190,12 @@ html[data-theme="dark"] :is(
     color: #fff;
   }
 
-  html:not([data-theme="light"]):not([data-theme="dark"]) .logo img {
-    filter: invert(1) hue-rotate(180deg);
+  html:not([data-theme="light"]):not([data-theme="dark"]) .nav-shade {
+    background: rgba(17, 16, 25, 0.58);
+  }
+
+  html:not([data-theme="light"]):not([data-theme="dark"]) .maker-brand {
+    background-color: #fff;
   }
 
   html:not([data-theme="light"]):not([data-theme="dark"]) :is(.btn-dark, .account-login),

@@ -1,4 +1,53 @@
 (() => {
+  const themeKey = "get3d-theme";
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const toneBtns = [...document.querySelectorAll(".tone-btn")];
+  const accountTone = document.getElementById("account-tone");
+  const toneState = document.getElementById("tone-state");
+  const systemTheme = () =>
+    window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const storedTheme = () => {
+    try {
+      const saved = localStorage.getItem(themeKey);
+      return saved === "light" || saved === "dark" ? saved : null;
+    } catch {
+      return null;
+    }
+  };
+  const currentTheme = () =>
+    document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  const applyTheme = (theme) => {
+    const dark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.style.colorScheme = theme;
+    toneBtns.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(dark));
+      btn.setAttribute("aria-label", dark ? "Włącz jasny motyw" : "Włącz ciemny motyw");
+    });
+    accountTone?.setAttribute("aria-pressed", String(dark));
+    accountTone?.setAttribute("aria-label", dark ? "Włącz jasny motyw" : "Włącz ciemny motyw");
+    if (toneState) toneState.textContent = dark ? "Ciemny" : "Jasny";
+    if (themeMeta) themeMeta.setAttribute("content", dark ? "#111019" : "#ffffff");
+  };
+  const setTheme = (theme, persist) => {
+    applyTheme(theme);
+    if (!persist) return;
+    try {
+      localStorage.setItem(themeKey, theme);
+    } catch {}
+  };
+  applyTheme(storedTheme() || currentTheme() || systemTheme());
+  const toggleTheme = () => setTheme(currentTheme() === "dark" ? "light" : "dark", true);
+  toneBtns.forEach((btn) => btn.addEventListener("click", toggleTheme));
+  accountTone?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleTheme();
+  });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+    if (storedTheme()) return;
+    applyTheme(event.matches ? "dark" : "light");
+  });
+
   document.querySelectorAll(".btn, .bf-cta, .mega-cart, .hero-caption-btn").forEach((el) => {
     if (el.querySelector(".btn-chip")) return;
     const text = [...el.childNodes].find((node) => node.nodeType === 3 && node.textContent.trim());
@@ -160,4 +209,57 @@
     dot.addEventListener("click", () => showHero(Number(dot.dataset.heroGo)));
   });
   showHero(0);
+
+  const tabList = document.querySelector("[data-sg-tabs]");
+  if (tabList) {
+    const indicator = tabList.querySelector(".tab-indicator");
+    const tabs = [...tabList.querySelectorAll("button")];
+    const placeTab = (button) => {
+      if (!indicator || !button) return;
+      indicator.style.width = `${button.offsetWidth}px`;
+      indicator.style.height = `${button.offsetHeight}px`;
+      indicator.style.transform = `translate(${button.offsetLeft}px, ${button.offsetTop}px)`;
+    };
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((item) => {
+          const on = item === tab;
+          item.classList.toggle("is-active", on);
+          item.setAttribute("aria-selected", String(on));
+        });
+        placeTab(tab);
+      });
+    });
+    const active = tabs.find((tab) => tab.classList.contains("is-active")) || tabs[0];
+    placeTab(active);
+    window.addEventListener("resize", () => placeTab(tabs.find((t) => t.classList.contains("is-active")) || tabs[0]));
+  }
+
+  document.querySelectorAll(".sg-faq .acc button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const acc = button.closest(".acc");
+      if (!acc) return;
+      const open = !acc.classList.contains("is-open");
+      acc.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", String(open));
+    });
+  });
+
+  const navLinks = [...document.querySelectorAll(".sg-bar nav a[href^='#']")];
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+  const syncNav = () => {
+    if (!sections.length) return;
+  let current = sections[0];
+  sections.forEach((section) => {
+  if (section.getBoundingClientRect().top <= 120) current = section;
+});
+    navLinks.forEach((link) => {
+      const on = current && link.getAttribute("href") === `#${current.id}`;
+      link.classList.toggle("is-active", on);
+    });
+  };
+  syncNav();
+  window.addEventListener("scroll", syncNav, { passive: true });
 })();

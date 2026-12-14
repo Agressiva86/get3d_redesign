@@ -2,16 +2,31 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var key = "get3d-theme";
+        var saved = localStorage.getItem(key);
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (err) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
   <title>Styleguide — get3D</title>
-  <meta name="description" content="Typografia, kolory, przyciski, karta produktu, header i hero strony get3D.">
+  <meta name="description" content="Referencyjny styleguide get3D: tokeny CSS, typografia, komponenty UI i podgląd wzorców e‑commerce.">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/geist-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/familjen-grotesk-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/styleguide.css">
+  <link rel="stylesheet" href="css/theme-mode.css">
+  <link rel="stylesheet" href="css/styleguide.css?v=11">
 </head>
 <body class="sg">
   <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -24,16 +39,25 @@
       <a href="#kolory">Kolory</a>
       <a href="#typografia">Typografia</a>
       <a href="#przyciski">Przyciski</a>
+      <a href="#ikony">Ikony</a>
       <a href="#karta">Karta</a>
+      <a href="#ui">UI</a>
+      <a href="#blog">Blog</a>
       <a href="#header">Header</a>
       <a href="#hero">Hero</a>
     </nav>
+    <button class="tool-btn tone-btn sg-theme-toggle" type="button" id="sg-theme-toggle" aria-label="Włącz ciemny motyw" aria-pressed="false">
+      <span class="icon icon-mode" aria-hidden="true"></span>
+    </button>
   </header>
 
   <main id="tresc">
-    <header class="sg-intro sg-wrap">
-      <h1>Styleguide</h1>
-      <p class="lead">Typografia, kolory i komponenty strony: przyciski z kwadratem ikony, karta produktu, header i hero.</p>
+    <header class="sg-intro">
+      <div class="sg-wrap">
+        <h1>Styleguide</h1>
+        <p class="lead">Styleguide to referencyjna dokumentacja warstwy wizualnej sklepu get3D: tokeny CSS, typografia, komponenty UI i ich stany w jednym, klikalnym podglądzie. Stosuje się go przy projektowaniu sekcji, kontroli spójności z makietą oraz przy wdrażaniu HTML/CSS — zamiast dublować wartości kolorów i odstępów, sięgamy po ustalone klasy i zmienne (<code>--paper</code>, <code>--accent</code>, <code>.product-card-main</code> itd.).</p>
+        <p class="sg-intro-scope">Ten przewodnik obejmuje paletę stone i czerwień, motyw jasny i ciemny (<code>get3d-theme</code> w <code>localStorage</code>), ikony, przyciski, kartę produktu, cookies, blog i poradniki oraz fragmenty headera i hero.</p>
+      </div>
     </header>
 
     <section class="sg-block" id="kolory">
@@ -42,55 +66,77 @@
           <h2>Kolory</h2>
           <p>Stone wychodzi z #150029, czerwień z koloru logo #e1415a. Akcent to red 500, ciemniejszy stopień to red 600. Zieleń ceny stoi obok tych skal.</p>
         </div>
-        <h3 class="sg-sub">Skala stone</h3>
-        <ul class="sg-colors">
-          <li><i style="background: var(--stone-50)"></i><div><strong>50</strong><span>--stone-50</span><span>#faf9fa</span></div></li>
-          <li><i style="background: var(--stone-100)"></i><div><strong>100</strong><span>--stone-100</span><span>#f4f3f6</span></div></li>
-          <li><i style="background: var(--stone-200)"></i><div><strong>200</strong><span>--stone-200</span><span>#e7e5ea</span></div></li>
-          <li><i style="background: var(--stone-300)"></i><div><strong>300</strong><span>--stone-300</span><span>#d4d1da</span></div></li>
-          <li><i style="background: var(--stone-400)"></i><div><strong>400</strong><span>--stone-400</span><span>#a49caf</span></div></li>
-          <li><i style="background: var(--stone-500)"></i><div><strong>500</strong><span>--stone-500</span><span>#786d88</span></div></li>
-          <li><i style="background: var(--stone-600)"></i><div><strong>600</strong><span>--stone-600</span><span>#5a4c6d</span></div></li>
-          <li><i style="background: var(--stone-700)"></i><div><strong>700</strong><span>--stone-700</span><span>#48395d</span></div></li>
-          <li><i style="background: var(--stone-800)"></i><div><strong>800</strong><span>--stone-800</span><span>#2d1b42</span></div></li>
-          <li><i style="background: var(--stone-900)"></i><div><strong>900</strong><span>--stone-900</span><span>#220d37</span></div></li>
-          <li><i style="background: var(--stone-950)"></i><div><strong>950</strong><span>--stone-950</span><span>#150029</span></div></li>
-        </ul>
-        <h3 class="sg-sub">Skala czerwieni</h3>
-        <ul class="sg-colors">
-          <li><i style="background: var(--red-50)"></i><div><strong>50</strong><span>--red-50</span><span>#fff1f1</span></div></li>
-          <li><i style="background: var(--red-100)"></i><div><strong>100</strong><span>--red-100</span><span>#ffe1e2</span></div></li>
-          <li><i style="background: var(--red-200)"></i><div><strong>200</strong><span>--red-200</span><span>#fdcacb</span></div></li>
-          <li><i style="background: var(--red-300)"></i><div><strong>300</strong><span>--red-300</span><span>#f9a6aa</span></div></li>
-          <li><i style="background: var(--red-400)"></i><div><strong>400</strong><span>--red-400</span><span>#ee747e</span></div></li>
-          <li><i style="background: var(--red-500)"></i><div><strong>500</strong><span>--red-500 · --accent</span><span>#e1415a</span></div></li>
-          <li><i style="background: var(--red-600)"></i><div><strong>600</strong><span>--red-600 · --accent-deep</span><span>#cf3b52</span></div></li>
-          <li><i style="background: var(--red-700)"></i><div><strong>700</strong><span>--red-700</span><span>#ac3043</span></div></li>
-          <li><i style="background: var(--red-800)"></i><div><strong>800</strong><span>--red-800</span><span>#912637</span></div></li>
-          <li><i style="background: var(--red-900)"></i><div><strong>900</strong><span>--red-900</span><span>#7b1f2e</span></div></li>
-          <li><i style="background: var(--red-950)"></i><div><strong>950</strong><span>--red-950</span><span>#430d15</span></div></li>
-        </ul>
-
-        <h3 class="sg-sub">Role</h3>
-        <ul class="sg-colors">
-          <li><i style="background: var(--paper)"></i><div><strong>Papier</strong><span>--paper</span><span>#ffffff</span></div></li>
-          <li><i style="background: var(--ink)"></i><div><strong>Atrament</strong><span>--ink · stone 950</span><span>Nagłówki</span></div></li>
-          <li><i style="background: var(--gray)"></i><div><strong>Tekst</strong><span>--gray · stone 600</span><span>Akapity</span></div></li>
-          <li><i style="background: var(--muted)"></i><div><strong>Wyciszone</strong><span>--muted · stone 500</span><span>Parametry, dopiski</span></div></li>
-          <li><i style="background: var(--line)"></i><div><strong>Linia</strong><span>--line · stone 200</span><span>Obramowania</span></div></li>
-          <li><i style="background: var(--accent)"></i><div><strong>Akcent</strong><span>--accent · red 500</span><span>#e1415a</span></div></li>
-          <li><i style="background: var(--accent-deep)"></i><div><strong>Akcent ciemny</strong><span>--accent-deep · red 600</span><span>#cf3b52</span></div></li>
-          <li><i style="background: #25a244"></i><div><strong>Cena</strong><span>#25a244</span><span>Promocja na karcie</span></div></li>
-          <li><i style="background: rgba(37, 162, 68, 0.12)"></i><div><strong>Tło obniżki</strong><span>rgba(37, 162, 68, 0.12)</span><span>Plakietka .mega-save</span></div></li>
-        </ul>
-        <p class="sg-meta" style="margin-top: 12px">--cream to alias stone 50. --beige to alias stone 100. --dark to stone 800, --dark-2 to stone 900.</p>
-
-        <h3 class="sg-sub">Powierzchnia</h3>
-        <div class="sg-surface">
-          <div class="sg-radius">promień 8px</div>
-          <div class="sg-shadow">cień karty</div>
+        <div class="sg-stack">
+          <div class="sg-panel">
+            <h3 class="sg-sub">Skala stone</h3>
+            <ul class="sg-colors">
+              <li><i style="background: var(--stone-50)"></i><div><strong>50</strong><span>--stone-50</span><span>#faf9fa</span></div></li>
+              <li><i style="background: var(--stone-100)"></i><div><strong>100</strong><span>--stone-100</span><span>#f4f3f6</span></div></li>
+              <li><i style="background: var(--stone-200)"></i><div><strong>200</strong><span>--stone-200</span><span>#e7e5ea</span></div></li>
+              <li><i style="background: var(--stone-300)"></i><div><strong>300</strong><span>--stone-300</span><span>#d4d1da</span></div></li>
+              <li><i style="background: var(--stone-400)"></i><div><strong>400</strong><span>--stone-400</span><span>#a49caf</span></div></li>
+              <li><i style="background: var(--stone-500)"></i><div><strong>500</strong><span>--stone-500</span><span>#786d88</span></div></li>
+              <li><i style="background: var(--stone-600)"></i><div><strong>600</strong><span>--stone-600</span><span>#5a4c6d</span></div></li>
+              <li><i style="background: var(--stone-700)"></i><div><strong>700</strong><span>--stone-700</span><span>#48395d</span></div></li>
+              <li><i style="background: var(--stone-800)"></i><div><strong>800</strong><span>--stone-800</span><span>#2d1b42</span></div></li>
+              <li><i style="background: var(--stone-850)"></i><div><strong>850</strong><span>--stone-850</span><span>#27143c</span></div></li>
+              <li><i style="background: var(--stone-900)"></i><div><strong>900</strong><span>--stone-900</span><span>#220d37</span></div></li>
+              <li><i style="background: var(--stone-950)"></i><div><strong>950</strong><span>--stone-950</span><span>#150029</span></div></li>
+            </ul>
+          </div>
+          <div class="sg-panel">
+            <h3 class="sg-sub">Skala czerwieni</h3>
+            <ul class="sg-colors">
+              <li><i style="background: var(--red-50)"></i><div><strong>50</strong><span>--red-50</span><span>#fff1f1</span></div></li>
+              <li><i style="background: var(--red-100)"></i><div><strong>100</strong><span>--red-100</span><span>#ffe1e2</span></div></li>
+              <li><i style="background: var(--red-200)"></i><div><strong>200</strong><span>--red-200</span><span>#fdcacb</span></div></li>
+              <li><i style="background: var(--red-300)"></i><div><strong>300</strong><span>--red-300</span><span>#f9a6aa</span></div></li>
+              <li><i style="background: var(--red-400)"></i><div><strong>400</strong><span>--red-400</span><span>#ee747e</span></div></li>
+              <li><i style="background: var(--red-500)"></i><div><strong>500</strong><span>--red-500 · --accent</span><span>#e1415a</span></div></li>
+              <li><i style="background: var(--red-600)"></i><div><strong>600</strong><span>--red-600 · --accent-deep</span><span>#cf3b52</span></div></li>
+              <li><i style="background: var(--red-700)"></i><div><strong>700</strong><span>--red-700</span><span>#ac3043</span></div></li>
+              <li><i style="background: var(--red-800)"></i><div><strong>800</strong><span>--red-800</span><span>#912637</span></div></li>
+              <li><i style="background: var(--red-900)"></i><div><strong>900</strong><span>--red-900</span><span>#7b1f2e</span></div></li>
+              <li><i style="background: var(--red-950)"></i><div><strong>950</strong><span>--red-950</span><span>#430d15</span></div></li>
+            </ul>
+          </div>
+          <div class="sg-panel">
+            <h3 class="sg-sub">Role semantyczne</h3>
+            <ul class="sg-colors">
+              <li><i style="background: var(--paper)"></i><div><strong>Papier</strong><span>--paper</span><span>#ffffff</span></div></li>
+              <li><i style="background: var(--ink)"></i><div><strong>Atrament</strong><span>--ink · stone 950</span><span>Nagłówki</span></div></li>
+              <li><i style="background: var(--gray)"></i><div><strong>Tekst</strong><span>--gray · stone 600</span><span>Akapity</span></div></li>
+              <li><i style="background: var(--muted)"></i><div><strong>Wyciszone</strong><span>--muted · stone 500</span><span>Dopiski</span></div></li>
+              <li><i style="background: var(--line)"></i><div><strong>Linia</strong><span>--line · stone 200</span><span>Obramowania</span></div></li>
+              <li><i style="background: var(--accent)"></i><div><strong>Akcent</strong><span>--accent · red 500</span><span>#e1415a</span></div></li>
+              <li><i style="background: var(--accent-deep)"></i><div><strong>Akcent ciemny</strong><span>--accent-deep · red 600</span><span>#cf3b52</span></div></li>
+              <li><i style="background: #25a244"></i><div><strong>Cena</strong><span>#25a244</span><span>Promocja na karcie</span></div></li>
+              <li><i style="background: rgba(37, 162, 68, 0.12)"></i><div><strong>Tło obniżki</strong><span>rgba(37, 162, 68, 0.12)</span><span>.mega-save</span></div></li>
+            </ul>
+            <p class="sg-meta">--cream i --cream-2 to stone 50 i 100. --beige / --beige-2 to stone 100 i 200. --dark i --dark-2 to stone 800 i 900 (w trybie ciemnym jaśniejsze odcienie pod przyciski UI).</p>
+          </div>
+          <div class="sg-panel">
+            <h3 class="sg-sub">Tryb ciemny — kluczowe wartości</h3>
+            <p class="sg-meta">Przełącz motyw ikoną w pasku przewodnika. Tokeny z <code>css/theme-mode.css</code> nadpisują skalę stone i role.</p>
+            <ul class="sg-colors sg-colors-compact">
+              <li><i style="background: #111019"></i><div><strong>Tło strony</strong><span>--paper</span><span>#111019</span></div></li>
+              <li><i style="background: #f4f3f6"></i><div><strong>Tekst</strong><span>--ink</span><span>#f4f3f6</span></div></li>
+              <li><i style="background: #4a4268"></i><div><strong>Przyciski ciemne</strong><span>--dark-2</span><span>UI w dark</span></div></li>
+              <li><i style="background: #faf9fa"></i><div><strong>Kadrowanie produktu</strong><span>--product-shot</span><span>#faf9fa + multiply</span></div></li>
+              <li><i style="background: rgba(17, 16, 25, 0.58)"></i><div><strong>Rozmycie menu</strong><span>.nav-shade</span><span>rgba + blur</span></div></li>
+              <li><i style="background: #ffffff"></i><div><strong>Logo producenta</strong><span>.maker-brand</span><span>białe tło 22px</span></div></li>
+            </ul>
+          </div>
+          <div class="sg-panel">
+            <h3 class="sg-sub">Powierzchnia</h3>
+            <div class="sg-surface">
+              <div class="sg-radius">promień UI 8px</div>
+              <div class="sg-radius-lg">karty 22px</div>
+              <div class="sg-shadow">cień karty</div>
+            </div>
+            <p class="sg-meta"><code>--radius: 8px</code> · karty produktów i modale: <code>22px</code> · <code>--shadow</code> (jaśniejszy w light, mocniejszy w dark)</p>
+          </div>
         </div>
-        <p class="sg-meta" style="margin-top: 10px"><code>--radius: 8px</code> <code>--shadow: 0 18px 50px rgba(21, 0, 41, 0.08)</code></p>
       </div>
     </section>
 
@@ -100,28 +146,29 @@
           <h2>Typografia</h2>
           <p>Tekst i interfejs używają Geist. Nagłówki, przyciski oraz górny poziom menu kategorii używają Familjen Grotesk. Zapasem jest Arial. Geist ma wagi 100–900 i kursywę. Familjen Grotesk ma wagi 400–700 i kursywę.</p>
         </div>
-        <h3 class="sg-sub">Geist</h3>
-        <div class="sg-sample">
-          <p class="sg-weights">
-            <span style="font-weight: 300">300 tekst</span>
-            <span style="font-weight: 400">400 UI</span>
-            <span style="font-weight: 500">500 dopisek</span>
-            <span style="font-weight: 600">600 menu</span>
-          </p>
-          <p class="sg-meta">--sans, --display i --serif. 300 to tekst strony. 400–600 zostają w interfejsie, który nie jest nagłówkiem ani przyciskiem: pasek informacyjny, linki wewnątrz menu, badge parametrów.</p>
-        </div>
-        <h3 class="sg-sub">Familjen Grotesk</h3>
-        <div class="sg-sample">
-          <p class="sg-weights sg-weights-heading">
-            <span style="font-weight: 500">500</span>
-            <span style="font-weight: 600">600 nagłówek</span>
-            <span style="font-weight: 700">700</span>
-          </p>
-          <p class="sg-meta">--heading. Nagłówki h1–h6, przyciski, górny pasek kategorii, nazwy kategorii i kolumn w menu, nazwy produktów, ceny i link „Szczegóły”. Letter-spacing 0. Wyróżnienie <em>kursywą</em> w nagłówku zostaje w Familjen Grotesk. Przyciski mają wagę 500.</p>
-        </div>
-
-        <h3 class="sg-sub">Skala</h3>
-        <div class="sg-type">
+        <div class="sg-stack">
+          <div class="sg-panel">
+            <h3 class="sg-sub">Geist</h3>
+            <p class="sg-weights">
+              <span style="font-weight: 300">300 tekst</span>
+              <span style="font-weight: 400">400 UI</span>
+              <span style="font-weight: 500">500 dopisek</span>
+              <span style="font-weight: 600">600 menu</span>
+            </p>
+            <p class="sg-meta">--sans, --display i --serif. 300 to tekst strony. 400–600 zostają w interfejsie, który nie jest nagłówkiem ani przyciskiem: pasek informacyjny, linki wewnątrz menu, status dostępności na karcie produktu.</p>
+          </div>
+          <div class="sg-panel">
+            <h3 class="sg-sub">Familjen Grotesk</h3>
+            <p class="sg-weights sg-weights-heading">
+              <span style="font-weight: 500">500</span>
+              <span style="font-weight: 600">600 nagłówek</span>
+              <span style="font-weight: 700">700</span>
+            </p>
+            <p class="sg-meta">--heading. Nagłówki h1–h6, przyciski, górny pasek kategorii, nazwy kategorii i kolumn w menu, nazwy produktów, ceny i link „Szczegóły”. Letter-spacing 0. Wyróżnienie <em>kursywą</em> w nagłówku zostaje w Familjen Grotesk. Przyciski mają wagę 500.</p>
+          </div>
+          <div class="sg-panel">
+            <h3 class="sg-sub">Skala nagłówków i tekstu</h3>
+            <div class="sg-type">
           <div class="sg-sample">
             <h1>Druk, który myśli do przodu</h1>
             <p class="sg-meta">h1 · 600 · clamp(44px, 5.2vw, 66px) · line-height 1.05 · --ink</p>
@@ -173,6 +220,8 @@
             <p class="mega-price"><span class="mega-amount"><small>od</small> 1&nbsp;160<sup>00</sup> <span class="mega-currency">zł</span></span></p>
             <p class="sg-meta">Cena · Familjen Grotesk · 26px / 600. „od” 13px / 500, grosze 12px, waluta 14px / 500.</p>
           </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -183,8 +232,10 @@
           <h2>Przyciski</h2>
           <p>Familjen Grotesk, waga 500, letter-spacing 0. Promień to 25% wysokości: 13 px przy 52 px, 12 px przy 48 px, 10 px przy 40 px. Tekst stoi z lewej, z prawej biały zaokrąglony kwadrat z ikoną. Strzałka idzie na skos w dół i w prawo. Najazd zmienia tło: ciemny przycisk na --accent, czerwony, Black Friday i „Kup teraz” na --dark-2. Linki tekstowe zostają tekstem ze strzałką.</p>
         </div>
-        <h3 class="sg-sub">Tekstowe</h3>
-        <div class="sg-row">
+        <div class="sg-stack">
+          <div class="sg-panel">
+            <h3 class="sg-sub">Tekstowe</h3>
+            <div class="sg-row">
           <div class="sg-item">
             <a class="btn btn-red" href="#hero">Zacznij</a>
             <p class="sg-meta"><code>.btn.btn-red</code><br>52 px · --accent. Najazd: --dark-2</p>
@@ -201,10 +252,11 @@
             <a class="bf-cta" href="#header"><span class="icon icon-fire" aria-hidden="true"></span>Black Friday</a>
             <p class="sg-meta"><code>.bf-cta</code><br>48 px · ikona ognia w kwadracie. Najazd: --dark-2</p>
           </div>
-        </div>
-
-        <h3 class="sg-sub">Z headera</h3>
-        <div class="sg-row">
+            </div>
+          </div>
+          <div class="sg-panel">
+            <h3 class="sg-sub">Z headera</h3>
+            <div class="sg-row">
           <div class="sg-item">
             <button class="account-login" type="button">Zaloguj się</button>
             <p class="sg-meta"><code>.account-login</code><br>Pełna szerokość panelu · stone 900</p>
@@ -227,21 +279,18 @@
                   <span class="cart-count" data-count="2">2</span>
                 </span>
               </button>
-              <button class="tool-btn tone-btn" type="button" aria-label="Jaśniejsze tło"><span class="icon icon-mode" aria-hidden="true"></span></button>
+              <button class="tool-btn tone-btn" type="button" aria-label="Włącz ciemny motyw"><span class="icon icon-mode" aria-hidden="true"></span></button>
             </div>
-            <p class="sg-meta"><code>.tool-btn</code><br>40×40. Licznik koszyka to --accent, chowa się przy 0.</p>
+            <p class="sg-meta"><code>.tool-btn</code> · <code>.tone-btn</code><br>40×40. Motyw: <code>get3d-theme</code>. Licznik koszyka to --accent.</p>
           </div>
-        </div>
-
-        <h3 class="sg-sub">Z hero i karty</h3>
-        <div class="sg-row">
+            </div>
+          </div>
+          <div class="sg-panel">
+            <h3 class="sg-sub">Z hero i karty</h3>
+            <div class="sg-row">
           <div class="sg-item">
             <button class="mega-cart" type="button" aria-label="Kup teraz"><span class="icon icon-cart" aria-hidden="true"></span> Kup teraz</button>
             <p class="sg-meta"><code>.mega-cart</code><br>40 px, szerokość treści. Koszyk w kwadracie. Najazd: --dark-2. „Wybierz wariant” jest stone 700 i też ma szerokość treści.</p>
-          </div>
-          <div class="sg-item">
-            <a class="hero-orbit" href="#hero" aria-label="Zobacz katalog drukarek"><span class="icon icon-arrow-corner" aria-hidden="true"></span></a>
-            <p class="sg-meta"><code>.hero-orbit</code><br>86×86. Najazd: obrys --ink, ikona --accent.</p>
           </div>
           <div class="sg-item">
             <div class="hero-slider-bar sg-slider-bar">
@@ -256,10 +305,11 @@
             </div>
             <p class="sg-meta"><code>.hero-slider-arrow</code> 36×36 · kropki 7px, aktywna --accent</p>
           </div>
-        </div>
-
-        <h3 class="sg-sub">Mini linki</h3>
-        <div class="sg-row">
+            </div>
+          </div>
+          <div class="sg-panel">
+            <h3 class="sg-sub">Mini linki i podpisy</h3>
+            <div class="sg-row">
           <div class="sg-item">
             <a class="mini-link" href="#karta">Szczegóły</a>
             <p class="sg-meta"><code>.mini-link</code><br>Familjen Grotesk · 13px / 600 · stone 700, strzałka na skos. Najazd: stone 850.</p>
@@ -268,6 +318,58 @@
             <a class="mini-link" href="#karta">Wszystkie</a>
             <p class="sg-meta">Ten sam link przy nagłówku sekcji i na karcie produktu.</p>
           </div>
+          <div class="sg-item sg-item-caption">
+            <div class="sg-caption-stage">
+              <a class="hero-caption-btn hero-caption-btn-solid" href="#hero">Najczęściej kupowane drukarki</a>
+            </div>
+            <p class="sg-meta"><code>.hero-caption-btn-solid</code></p>
+          </div>
+          <div class="sg-item sg-item-caption">
+            <div class="sg-caption-stage">
+              <a class="hero-caption-btn hero-caption-btn-line" href="#hero"><span class="icon icon-percent" aria-hidden="true"></span>Promocje Bambu Lab!</a>
+            </div>
+            <p class="sg-meta"><code>.hero-caption-btn-line</code></p>
+          </div>
+            </div>
+          </div>
+          <div class="sg-panel">
+            <h3 class="sg-sub">Pełna szerokość</h3>
+            <div class="sg-row sg-row-wide">
+              <div class="sg-item sg-item-wide">
+                <a class="btn btn-red btn-block" href="#hero">Zamów konsultację</a>
+                <p class="sg-meta"><code>.btn.btn-block</code> · 100% kontenera, chip ikony z prawej</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-block" id="ikony">
+      <div class="sg-wrap">
+        <div class="sg-head">
+          <h2>Ikony</h2>
+          <p>Klasa <code>.icon</code> z maską SVG z <code>assets/icons/</code>. Kolor z <code>currentColor</code>. Poniżej najczęstsze w nawigacji, produkcie i sekcjach.</p>
+        </div>
+        <div class="sg-panel">
+        <ul class="sg-icons">
+          <li><span class="icon icon-search" aria-hidden="true"></span>search</li>
+          <li><span class="icon icon-user" aria-hidden="true"></span>user</li>
+          <li><span class="icon icon-cart" aria-hidden="true"></span>cart</li>
+          <li><span class="icon icon-headphones" aria-hidden="true"></span>pomoc</li>
+          <li><span class="icon icon-mode" aria-hidden="true"></span>motyw</li>
+          <li><span class="icon icon-house" aria-hidden="true"></span>house</li>
+          <li><span class="icon icon-cube" aria-hidden="true"></span>wysyłka</li>
+          <li><span class="icon icon-layers" aria-hidden="true"></span>warianty</li>
+          <li><span class="icon icon-fire" aria-hidden="true"></span>promo</li>
+          <li><span class="icon icon-percent" aria-hidden="true"></span>procent</li>
+          <li><span class="icon icon-arrow-corner" aria-hidden="true"></span>corner</li>
+          <li><span class="icon icon-check" aria-hidden="true"></span>check</li>
+          <li><span class="icon icon-mail" aria-hidden="true"></span>mail</li>
+          <li><span class="icon icon-phone" aria-hidden="true"></span>phone</li>
+          <li><span class="icon icon-facebook" aria-hidden="true"></span>social</li>
+        </ul>
+        <p class="sg-meta">Rozmiary domyślne 18×18; strzałki slidera <code>.icon-back</code> / <code>.icon-arrow</code> mają własne wymiary.</p>
         </div>
       </div>
     </section>
@@ -276,169 +378,388 @@
       <div class="sg-wrap">
         <div class="sg-head">
           <h2>Karta produktu</h2>
-          <p>Ta sama karta jest w sliderze i w menu kategorii. Zdjęcie mieści się w ramce. Badge parametrów i wysyłki mają obrys stone 200 i tekst stone 400. Wiersz akcji ma z lewej mini link Szczegóły, z prawej Wybierz wariant albo czerwony „Kup teraz”. Cena bez obniżki jest w stone 900, cena z obniżką zostaje zielona. Przedrostek „od” daje badge wariantów.</p>
+          <p>Główna karta <code>.hero-slide.product-card-main</code> — hero, menu, bestsellery, listing. Osobno kompaktowa <code>.maker-product</code> w sliderze producentów (bez statusu dostępności i przycisków akcji). Cała karta główna jest klikalna; przyciski w podglądzie są dekoracyjne (<code>aria-hidden</code> na <code>.card-actions</code> w produkcji).</p>
         </div>
-        <h3 class="sg-sub">Składowe</h3>
-        <div class="sg-parts">
+        <div class="sg-stack">
+          <div class="sg-panel">
+            <h3 class="sg-sub">Składowe</h3>
+            <div class="sg-parts">
           <div class="sg-part">
-            <p class="sg-badge-line">P2S <span class="mega-new">Nowe</span></p>
-            <p class="sg-meta"><code>.mega-new</code><br>9px / 600 · uppercase · obrys --accent</p>
+            <div class="product-shot sg-shot-demo">
+              <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="">
+              <span class="variant-count">3 warianty</span>
+            </div>
+            <p class="sg-meta"><code>.product-shot</code> · <code>.variant-count</code><br>Kadrowanie 1:1, stone-50 / #faf9fa w dark + multiply na img.</p>
           </div>
           <div class="sg-part">
-            <p class="mega-offer-name">Bambu Lab A1 Combo</p>
-            <p class="sg-meta"><code>.mega-offer-name</code> Familjen Grotesk · 16px w menu<br><code>.hero-slide-name</code> Familjen Grotesk · 18px w hero</p>
-          </div>
-          <div class="sg-part">
-            <ul class="product-badges">
-              <li>256×256×256 mm</li>
-              <li>AMS</li>
-              <li>WiFi</li>
-              <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
+            <p class="hero-slide-name">Bambu Lab A1 Combo</p>
+            <ul class="product-card-status">
+              <li class="product-card-status-item in-stock">
+                <span class="icon icon-check product-card-status-icon" aria-hidden="true"></span>
+                <span>Produkt dostępny</span>
+              </li>
+              <li class="product-card-status-item">
+                <span class="icon icon-box product-card-status-icon" aria-hidden="true"></span>
+                <span>Wysyłamy w ciągu 24h</span>
+              </li>
             </ul>
-            <p class="sg-meta"><code>.product-badges</code><br>12px / 500 · tekst stone 400 · obrys stone 200</p>
+            <p class="sg-meta"><code>.hero-slide-name</code> · 18px / 600<br><code>.product-card-status</code> · 13px, zielony check przy dostępności.</p>
+          </div>
+          <div class="sg-part">
+            <ul class="product-card-status">
+              <li class="product-card-status-item out-of-stock">
+                <span class="icon icon-clock product-card-status-icon" aria-hidden="true"></span>
+                <span>Oczekujemy na dostawę</span>
+              </li>
+              <li class="product-card-status-item">
+                <span class="icon icon-box product-card-status-icon" aria-hidden="true"></span>
+                <span>Wysyłka ok 27.12.2026</span>
+              </li>
+            </ul>
+            <p class="sg-meta">Stan niedostępny · <code>.out-of-stock</code> · datę wysyłki podaje sklep.</p>
           </div>
           <div class="sg-part">
             <div class="mega-buy">
               <p class="mega-price"><span class="mega-amount"><small>od</small> 1&nbsp;160<sup>00</sup> <span class="mega-currency">zł</span></span> <span class="mega-save">-150&nbsp;zł</span></p>
-              <div class="card-actions"><a class="mini-link card-details" href="index.html#drukarki">Szczegóły</a><a class="mega-cart mega-cart-variant" href="index.html#drukarki"><span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant</a></div>
+              <div class="card-actions" aria-hidden="true">
+                <span class="mini-link card-details">Szczegóły</span>
+                <button type="button" class="mega-cart mega-cart-variant">
+                  <span class="btn-label">Wybierz wariant</span>
+                  <span class="btn-chip" aria-hidden="true"><span class="icon icon-layers" aria-hidden="true"></span></span>
+                </button>
+              </div>
               <p class="mega-low">Najniższa cena: 1&nbsp;310,00&nbsp;zł</p>
             </div>
-            <p class="sg-meta"><code>.mega-price</code> <code>.mega-save</code> <code>.mega-low</code></p>
+            <p class="sg-meta"><code>.mega-price</code> <code>.mega-save</code> <code>.mega-low</code><br><code>.mega-cart-variant</code> — stone 700 + chip z warstwami.</p>
+          </div>
+            </div>
+          </div>
+          <div class="sg-panel">
+            <h3 class="sg-sub">Modele</h3>
+            <div class="sg-cards">
+          <figure class="sg-item">
+            <article class="hero-slide product-card-main sg-card-demo">
+              <div class="product-shot">
+                <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1 Combo">
+                <span class="variant-count">3 warianty</span>
+              </div>
+              <p class="hero-slide-name">Bambu Lab A1 Combo</p>
+              <ul class="product-card-status">
+                <li class="product-card-status-item in-stock">
+                  <span class="icon icon-check product-card-status-icon" aria-hidden="true"></span>
+                  <span>Produkt dostępny</span>
+                </li>
+                <li class="product-card-status-item">
+                  <span class="icon icon-box product-card-status-icon" aria-hidden="true"></span>
+                  <span>Wysyłamy w ciągu 24h</span>
+                </li>
+              </ul>
+              <div class="mega-buy">
+                <p class="mega-price"><span class="mega-amount"><small>od</small> 1&nbsp;160<sup>00</sup> <span class="mega-currency">zł</span></span> <span class="mega-save">-150&nbsp;zł</span></p>
+                <div class="card-actions" aria-hidden="true">
+                  <span class="mini-link card-details">Szczegóły</span>
+                  <button type="button" class="mega-cart mega-cart-variant">
+                    <span class="btn-label">Wybierz wariant</span>
+                    <span class="btn-chip" aria-hidden="true"><span class="icon icon-layers" aria-hidden="true"></span></span>
+                  </button>
+                </div>
+                <p class="mega-low">Najniższa cena: 1&nbsp;310,00&nbsp;zł</p>
+              </div>
+            </article>
+            <figcaption class="sg-meta">Warianty + promocja + „od”. Zielona kwota, przycisk wariantu.</figcaption>
+          </figure>
+          <figure class="sg-item">
+            <article class="hero-slide product-card-main sg-card-demo">
+              <div class="product-shot">
+                <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab P1S">
+              </div>
+              <p class="hero-slide-name">Bambu Lab P1S</p>
+              <ul class="product-card-status">
+                <li class="product-card-status-item in-stock">
+                  <span class="icon icon-check product-card-status-icon" aria-hidden="true"></span>
+                  <span>Produkt dostępny</span>
+                </li>
+                <li class="product-card-status-item">
+                  <span class="icon icon-box product-card-status-icon" aria-hidden="true"></span>
+                  <span>Wysyłamy w ciągu 24h</span>
+                </li>
+              </ul>
+              <div class="mega-buy">
+                <p class="mega-price"><span class="mega-amount">2&nbsp;490<sup>00</sup> <span class="mega-currency">zł</span></span></p>
+                <div class="card-actions" aria-hidden="true">
+                  <span class="mini-link card-details">Szczegóły</span>
+                  <button class="mega-cart" type="button"><span class="icon icon-cart" aria-hidden="true"></span> Kup teraz</button>
+                </div>
+              </div>
+            </article>
+            <figcaption class="sg-meta">Cena stała, jeden SKU — czerwony <code>.mega-cart</code>.</figcaption>
+          </figure>
+          <figure class="sg-item">
+            <article class="hero-slide product-card-main sg-card-demo">
+              <div class="product-shot">
+                <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Prusa XL">
+                <span class="variant-count">2 warianty</span>
+              </div>
+              <p class="hero-slide-name">Prusa XL</p>
+              <ul class="product-card-status">
+                <li class="product-card-status-item out-of-stock">
+                  <span class="icon icon-clock product-card-status-icon" aria-hidden="true"></span>
+                  <span>Oczekujemy na dostawę</span>
+                </li>
+                <li class="product-card-status-item">
+                  <span class="icon icon-box product-card-status-icon" aria-hidden="true"></span>
+                  <span>Wysyłka ok 27.12.2026</span>
+                </li>
+              </ul>
+              <div class="mega-buy">
+                <p class="mega-price"><span class="mega-amount"><small>od</small> 24&nbsp;990<sup>00</sup> <span class="mega-currency">zł</span></span></p>
+                <div class="card-actions" aria-hidden="true">
+                  <span class="mini-link card-details">Szczegóły</span>
+                  <button type="button" class="mega-cart mega-cart-variant">
+                    <span class="btn-label">Wybierz wariant</span>
+                    <span class="btn-chip" aria-hidden="true"><span class="icon icon-layers" aria-hidden="true"></span></span>
+                  </button>
+                </div>
+              </div>
+            </article>
+            <figcaption class="sg-meta">Brak na magazynie — bursztynowy status, bez promocji.</figcaption>
+          </figure>
+            </div>
+          </div>
+          <div class="sg-panel">
+            <h3 class="sg-sub">Producenci — mini karta</h3>
+            <div class="sg-maker-product-demo">
+              <a class="maker-product" href="#karta">
+                <span class="maker-product-shot">
+                  <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1 Combo" width="76" height="76" loading="lazy">
+                </span>
+                <span class="maker-product-body">
+                  <span class="maker-product-name">Bambu Lab A1 Combo</span>
+                  <span class="maker-product-pricing">
+                    <span class="mega-price">
+                      <span class="mega-amount"><small>od</small> 1&nbsp;160<sup>00</sup> <span class="mega-currency">zł</span></span>
+                      <span class="mega-save">-150&nbsp;zł</span>
+                    </span>
+                    <p class="mega-low">Najniższa cena: 1&nbsp;310,00&nbsp;zł</p>
+                  </span>
+                </span>
+              </a>
+            </div>
+            <p class="sg-meta"><code>.maker-product</code> w <code>.maker-products</code> — 76 px miniatura, cena jak na karcie głównej, tło stone-50 (w dark: <code>--product-shot</code> na zdjęciu).</p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <h3 class="sg-sub">Modele</h3>
-        <div class="sg-cards">
-          <figure class="sg-item">
-            <div class="sg-card-frame">
-              <article class="hero-slide">
-                <div class="product-shot">
-                  <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1 Combo">
-                  <span class="variant-count">3 warianty</span>
-                </div>
-                <p class="hero-slide-name">Bambu Lab A1 Combo</p>
-                <div class="mega-buy">
-                  <p class="mega-price"><span class="mega-amount"><small>od</small> 1&nbsp;160<sup>00</sup> <span class="mega-currency">zł</span></span> <span class="mega-save">-150&nbsp;zł</span></p>
-                  <div class="card-actions"><a class="mini-link card-details" href="index.html#drukarki">Szczegóły</a><a class="mega-cart mega-cart-variant" href="index.html#drukarki"><span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant</a></div>
-                  <p class="mega-low">Najniższa cena: 1&nbsp;310,00&nbsp;zł</p>
-                </div>
-              </article>
+    <section class="sg-block" id="ui">
+      <div class="sg-wrap">
+        <div class="sg-head">
+          <h2>Komponenty UI</h2>
+          <p>Zakładki z pill indicator, akordeon FAQ, zgoda cookies (jak <code>CookieConsent.astro</code>) oraz logotyp producenta w sliderze makers.</p>
+        </div>
+
+        <div class="sg-stack">
+          <div class="sg-panel">
+            <h3 class="sg-sub">Zakładki (bestsellery / FAQ)</h3>
+            <div class="sg-sample faq">
+              <div class="tabs has-pill" role="tablist" aria-label="Przykładowe zakładki" data-sg-tabs>
+                <span class="tab-indicator" aria-hidden="true"></span>
+                <button type="button" class="is-active" role="tab" aria-selected="true">Drukarki 3D</button>
+                <button type="button" role="tab" aria-selected="false">Filamenty</button>
+                <button type="button" role="tab" aria-selected="false">Akcesoria</button>
+              </div>
+              <p class="sg-meta">Klasa <code>.tabs.has-pill</code> + <code>.tab-indicator</code> · aktywny przycisk <code>.is-active</code></p>
             </div>
-            <figcaption class="sg-meta">Bez badge parametrów. Cena „od” w promocji, przycisk Wybierz wariant.</figcaption>
-          </figure>
-          <figure class="sg-item">
-            <div class="sg-card-frame">
-              <article class="hero-slide">
-                <div class="product-shot">
-                  <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab P1S">
+          </div>
+          <div class="sg-panel">
+            <h3 class="sg-sub">FAQ — akordeon</h3>
+            <div class="sg-sample sg-faq">
+              <div class="acc is-open">
+                <button type="button"><span class="acc-q">Czy get3D pomaga we wdrożeniu drukarki?</span><span class="plus" aria-hidden="true"></span></button>
+                <div class="acc-panel">
+                  <div class="acc-panel-inner">
+                    <p>Tak — doradzamy przy wyborze, konfiguracji i pierwszym wydruku. Zespół serwisowy obsługuje gwarancję i przeglądy.</p>
+                  </div>
                 </div>
-                <p class="hero-slide-name">Bambu Lab P1S</p>
-                <div class="mega-buy">
-                  <p class="mega-price"><span class="mega-amount">2&nbsp;490<sup>00</sup> <span class="mega-currency">zł</span></span></p>
-                  <div class="card-actions"><a class="mini-link card-details" href="index.html#drukarki">Szczegóły</a><button class="mega-cart" type="button"><span class="icon icon-cart" aria-hidden="true"></span> Kup teraz</button></div>
+              </div>
+              <div class="acc">
+                <button type="button"><span class="acc-q">Jaki jest czas dostawy?</span><span class="plus" aria-hidden="true"></span></button>
+                <div class="acc-panel">
+                  <div class="acc-panel-inner">
+                    <p>Wiele modeli wysyłamy w 24h. Dokładny termin zależy od magazynu i wybranego przewoźnika.</p>
+                  </div>
                 </div>
-              </article>
+              </div>
             </div>
-            <figcaption class="sg-meta">Bez badge i bez wariantów. Cena stała, czerwony „Kup teraz”.</figcaption>
-          </figure>
-          <figure class="sg-item">
-            <div class="sg-card-frame">
-              <article class="hero-slide">
-                <div class="product-shot">
-                  <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1">
-                  <span class="variant-count">2 warianty</span>
-                </div>
-                <p class="hero-slide-name">Bambu Lab A1</p>
-                <ul class="product-badges">
-                  <li>256×256×256 mm</li>
-                  <li>AMS</li>
-                  <li>WiFi</li>
-                  <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
-                </ul>
-                <div class="mega-buy">
-                  <p class="mega-price"><span class="mega-amount"><small>od</small> 1&nbsp;160<sup>00</sup> <span class="mega-currency">zł</span></span></p>
-                  <div class="card-actions"><a class="mini-link card-details" href="index.html#drukarki">Szczegóły</a><a class="mega-cart mega-cart-variant" href="index.html#drukarki"><span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant</a></div>
-                </div>
-              </article>
+            <p class="sg-meta"><code>.acc</code> + <code>.acc-panel</code> · otwarcie przez klasę <code>.is-open</code> (na stronie produktu steruje JS)</p>
+          </div>
+          <div class="sg-panel">
+            <h3 class="sg-sub">Producenci — logo</h3>
+            <div class="sg-row">
+              <div class="sg-item">
+                <span class="maker-brand sg-maker-brand">
+                  <img class="maker-logo" src="assets/makers/new/BambuLab_logo.svg.webp" alt="Bambu Lab" width="132" height="36">
+                </span>
+                <p class="sg-meta"><code>.maker-brand</code> · zaokrąglenie 22px, białe tło (także w dark mode)</p>
+              </div>
             </div>
-            <figcaption class="sg-meta">Cena „od”, bez promocji. Przycisk Wybierz wariant, kwota w stone 900.</figcaption>
-          </figure>
-          <figure class="sg-item">
-            <div class="sg-card-frame">
-              <article class="hero-slide">
-                <div class="product-shot">
-                  <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1 mini">
-                  <span class="variant-count">4 warianty</span>
+          </div>
+          <div class="sg-panel">
+            <h3 class="sg-sub">Zgoda cookies — widok startowy</h3>
+            <div class="sg-cookie-demo">
+              <div class="cookie sg-cookie-static" aria-hidden="true">
+                <div class="cookie-card" role="dialog" aria-labelledby="sg-cookie-title">
+                  <div class="cookie-layout">
+                    <div class="cookie-layout-main">
+                      <h2 id="sg-cookie-title">Zarządzaj zgodą</h2>
+                      <p>Aby zapewnić jak najlepsze wrażenia, korzystamy z technologii, takich jak pliki cookie, do przechowywania i/lub uzyskiwania dostępu do informacji o urządzeniu. Zgoda na te technologie pozwoli nam przetwarzać dane, takie jak zachowanie podczas przeglądania lub unikalne identyfikatory na tej stronie. Brak wyrażenia zgody lub wycofanie zgody może niekorzystnie wpłynąć na niektóre cechy i funkcje.</p>
+                      <nav class="cookie-legal" aria-label="Dokumenty cookies">
+                        <a href="https://get3d.pl/polityka-plikow-cookies-eu/">Polityka plików cookies</a>
+                        <a href="https://get3d.pl/oswiadczenie-o-ochronie-prywatnosci-eu/">Oświadczenie o ochronie prywatności</a>
+                        <a href="https://get3d.pl/kontakt/">Imprint</a>
+                      </nav>
+                    </div>
+                    <div class="cookie-layout-actions">
+                      <button class="btn btn-dark btn-block" type="button">Akceptuję</button>
+                      <button class="btn btn-cookie-alt btn-block" type="button">Odmów</button>
+                      <button class="btn btn-cookie-alt btn-block" type="button">Zobacz preferencje</button>
+                    </div>
+                  </div>
                 </div>
-                <p class="hero-slide-name">Bambu Lab A1 mini</p>
-                <ul class="product-badges">
-                  <li>180×180×180 mm</li>
-                  <li>AMS</li>
-                  <li>WiFi</li>
-                  <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
-                </ul>
-                <div class="mega-buy">
-                  <p class="mega-price"><span class="mega-amount"><small>od</small> 845<sup>00</sup> <span class="mega-currency">zł</span></span> <span class="mega-save">-90&nbsp;zł</span></p>
-                  <div class="card-actions"><a class="mini-link card-details" href="index.html#drukarki">Szczegóły</a><a class="mega-cart mega-cart-variant" href="index.html#drukarki"><span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant</a></div>
-                  <p class="mega-low">Najniższa cena: 935,00&nbsp;zł</p>
-                </div>
-              </article>
+              </div>
             </div>
-            <figcaption class="sg-meta">Cena „od” w promocji. Przycisk Wybierz wariant, kwota zielona.</figcaption>
-          </figure>
-          <figure class="sg-item">
-            <div class="sg-card-frame">
-              <article class="hero-slide">
-                <div class="product-shot">
-                  <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab P1S">
+            <p class="sg-meta">Na stronie: <code>.cookie</code> (fixed, blur tła) · <code>.cookie-card</code> · układ <code>.cookie-layout</code> · przyciski wtórne <code>.btn-cookie-alt</code>.</p>
+          </div>
+          <div class="sg-panel">
+            <h3 class="sg-sub">Zgoda cookies — preferencje</h3>
+            <div class="sg-cookie-demo">
+              <div class="cookie sg-cookie-static" aria-hidden="true">
+                <div class="cookie-card" role="dialog" aria-labelledby="sg-cookie-prefs-title">
+                  <div class="cookie-layout">
+                    <div class="cookie-layout-main">
+                      <h2 id="sg-cookie-prefs-title">Zarządzaj zgodą</h2>
+                      <p>Aby zapewnić jak najlepsze wrażenia, korzystamy z technologii, takich jak pliki cookie, do przechowywania i/lub uzyskiwania dostępu do informacji o urządzeniu. Zgoda na te technologie pozwoli nam przetwarzać dane, takie jak zachowanie podczas przeglądania lub unikalne identyfikatory na tej stronie. Brak wyrażenia zgody lub wycofanie zgody może niekorzystnie wpłynąć na niektóre cechy i funkcje.</p>
+                      <nav class="cookie-legal cookie-legal--intro" aria-label="Dokumenty cookies">
+                        <a href="https://get3d.pl/polityka-plikow-cookies-eu/">Polityka plików cookies</a>
+                        <a href="https://get3d.pl/oswiadczenie-o-ochronie-prywatnosci-eu/">Oświadczenie o ochronie prywatności</a>
+                        <a href="https://get3d.pl/kontakt/">Imprint</a>
+                      </nav>
+                      <div class="cookie-cats">
+                        <section class="cookie-cat">
+                          <div class="cookie-cat-head">
+                            <h3>Funkcjonalne</h3>
+                            <span class="cookie-always">Zawsze aktywne</span>
+                          </div>
+                          <p>Przechowywanie lub dostęp do danych technicznych jest ściśle konieczny do uzasadnionego celu umożliwienia korzystania z konkretnej usługi wyraźnie żądanej przez subskrybenta lub użytkownika, lub wyłącznie w celu przeprowadzenia transmisji komunikatu przez sieć łączności elektronicznej.</p>
+                        </section>
+                        <section class="cookie-cat">
+                          <div class="cookie-cat-head">
+                            <h3>Preferencje</h3>
+                            <label class="cookie-switch">
+                              <input type="checkbox" checked />
+                              <span class="cookie-switch-ui" aria-hidden="true"></span>
+                              <span class="sr">Preferencje</span>
+                            </label>
+                          </div>
+                          <p>Przechowywanie lub dostęp techniczny jest niezbędny do uzasadnionego celu przechowywania preferencji, o które nie prosi subskrybent lub użytkownik.</p>
+                        </section>
+                        <section class="cookie-cat">
+                          <div class="cookie-cat-head">
+                            <h3>Statystyka</h3>
+                            <label class="cookie-switch">
+                              <input type="checkbox" checked />
+                              <span class="cookie-switch-ui" aria-hidden="true"></span>
+                              <span class="sr">Statystyka</span>
+                            </label>
+                          </div>
+                          <p>Przechowywanie techniczne lub dostęp, który jest używany wyłącznie do celów statystycznych.</p>
+                        </section>
+                        <section class="cookie-cat">
+                          <div class="cookie-cat-head">
+                            <h3>Marketing</h3>
+                            <label class="cookie-switch">
+                              <input type="checkbox" checked />
+                              <span class="cookie-switch-ui" aria-hidden="true"></span>
+                              <span class="sr">Marketing</span>
+                            </label>
+                          </div>
+                          <p>Przechowywanie lub dostęp techniczny jest wymagany do tworzenia profili użytkowników w celu wysyłania reklam lub śledzenia użytkownika na stronie internetowej lub na kilku stronach internetowych w podobnych celach marketingowych.</p>
+                        </section>
+                      </div>
+                    </div>
+                    <div class="cookie-layout-actions">
+                      <button class="btn btn-dark btn-block" type="button">Akceptuję</button>
+                      <button class="btn btn-cookie-alt btn-block" type="button">Odmów</button>
+                      <button class="btn btn-cookie-alt btn-block" type="button">Zapisz preferencje</button>
+                    </div>
+                  </div>
                 </div>
-                <p class="hero-slide-name">Bambu Lab P1S</p>
-                <ul class="product-badges">
-                  <li>256×256×256 mm</li>
-                  <li>AMS</li>
-                  <li>WiFi</li>
-                  <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
-                </ul>
-                <div class="mega-buy">
-                  <p class="mega-price"><span class="mega-amount">2&nbsp;490<sup>00</sup> <span class="mega-currency">zł</span></span></p>
-                  <div class="card-actions"><a class="mini-link card-details" href="index.html#drukarki">Szczegóły</a><button class="mega-cart" type="button"><span class="icon icon-cart" aria-hidden="true"></span> Kup teraz</button></div>
-                </div>
-              </article>
+              </div>
             </div>
-            <figcaption class="sg-meta">Cena stała, bez „od”. Czerwony „Kup teraz”, kwota w stone 900.</figcaption>
-          </figure>
-          <figure class="sg-item">
-            <div class="sg-card-frame">
-              <article class="hero-slide">
-                <div class="product-shot">
-                  <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab X2D Combo">
-                </div>
-                <p class="hero-slide-name">Bambu Lab X2D Combo</p>
-                <ul class="product-badges">
-                  <li>256×256×260 mm</li>
-                  <li>AMS</li>
-                  <li>WiFi</li>
-                  <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
-                </ul>
-                <div class="mega-buy">
-                  <p class="mega-price"><span class="mega-amount">3&nbsp;379<sup>00</sup> <span class="mega-currency">zł</span></span> <span class="mega-save">-400&nbsp;zł</span></p>
-                  <div class="card-actions"><a class="mini-link card-details" href="index.html#drukarki">Szczegóły</a><button class="mega-cart" type="button"><span class="icon icon-cart" aria-hidden="true"></span> Kup teraz</button></div>
-                  <p class="mega-low">Najniższa cena: 3&nbsp;779,00&nbsp;zł</p>
-                </div>
-              </article>
+            <p class="sg-meta">Przełączniki <code>.cookie-switch</code> · kategorie <code>.cookie-cat</code>. W dark mode karta i przyciski wtórne korzystają z tokenów <code>--paper</code> / stone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-block" id="blog">
+      <div class="sg-wrap">
+        <div class="sg-head">
+          <h2>Blog i poradniki</h2>
+          <p>Sekcja <code>#poradniki</code> na stronie głównej oraz listingi na get3d.pl (blog, baza poradników) korzystają z tego samego wiersza: miniatura, tytuł z animowanym podkreśleniem, zajawka i link „Czytaj dalej”.</p>
+        </div>
+        <div class="sg-stack">
+          <div class="sg-panel">
+            <h3 class="sg-sub">Nagłówek sekcji poradników</h3>
+            <div class="sg-poradniki-intro">
+              <h2 class="sg-poradniki-title">Poradniki get3D</h2>
+              <p class="sg-poradniki-lead">Poznaj bazę materiałów pomocniczych, które ułatwią Ci wejście w świat druku 3D, projektowania przestrzennego i termoformowania. Znajdziesz tu poradniki, instrukcje krok po kroku, broszury oraz case studies przygotowane przez naszych ekspertów lub producentów naszych produktów.</p>
+              <a class="btn btn-dark sg-poradniki-cta" href="https://get3d.pl/poradniki/">Wszystkie poradniki</a>
             </div>
-            <figcaption class="sg-meta">Cena w promocji. Czerwony „Kup teraz”, kwota zielona.</figcaption>
-          </figure>
+            <p class="sg-meta">Lewa kolumna układu <code>.poradniki</code> · nagłówek + lead + <code>.btn.btn-dark</code> (48 px).</p>
+          </div>
+          <div class="sg-panel">
+            <h3 class="sg-sub">Wiersze wpisów</h3>
+            <ul class="sg-poradniki-list">
+              <li>
+                <a class="sg-poradniki-row" href="https://get3d.pl/bambu-lab/bambu-lab-ams/">
+                  <span class="sg-poradniki-thumb">
+                    <img src="assets/images/poradniki/bambu-lab-ams-podlaczenie.png" alt="Konfiguracja podłączenia AMS do drukarki Bambu Lab" width="160" height="120" loading="lazy">
+                  </span>
+                  <span class="sg-poradniki-body">
+                    <span class="poradnik-title-link">Jak podłączyć wybrany AMS do swojej drukarki Bambu Lab?</span>
+                    <span class="sg-poradniki-excerpt">Zobacz, jakie części powinieneś posiadać, aby sprawnie podłączyć wybrany AMS do drukarki Bambu Lab. Rozpisaliśmy dla Ciebie wszystkie możliwe konfiguracje.</span>
+                    <span class="mini-link">Czytaj dalej</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="sg-poradniki-row" href="https://get3d.pl/blog/">
+                  <span class="sg-poradniki-thumb">
+                    <img src="assets/images/poradniki/jak-rozpoczac-druk-3d.png" alt="Ilustracja wpisu na blogu get3D" width="160" height="120" loading="lazy">
+                  </span>
+                  <span class="sg-poradniki-body">
+                    <span class="poradnik-title-link">Wpis na blogu get3D</span>
+                    <span class="sg-poradniki-excerpt">Ten sam komponent listy — miniatury 4:3, zaokrąglenie 22px, obramowanie stone między wierszami — stosowany na blogu i w bazie poradników poza stroną główną.</span>
+                    <span class="mini-link">Czytaj dalej</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+            <p class="sg-meta"><code>.poradnik-title-link</code> · podkreślenie na hover/focus · <code>.mini-link</code> pod zajawką.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="sg-block" id="header">
-      <div class="sg-wrap sg-head">
-        <h2>Header</h2>
-        <p>Trzy warstwy: pasek informacyjny, pasek z logo i szukaniem, pasek kategorii. Pole szukania ma promień 25% wysokości, a przycisk lupy jest zaokrąglonym kwadratem. Belka kategorii ma tło stone 50, jak hero, i co najmniej 22 px odstępu od krawędzi. Najedź na Drukarki 3D, konto, pomoc albo koszyk. Poniżej 980 px na stronie kategorie chowają się do szuflady — tutaj zostaje układ desktopowy.</p>
+      <div class="sg-wrap">
+        <div class="sg-head">
+          <h2>Header</h2>
+          <p>Trzy warstwy: pasek informacyjny, pasek z logo i szukaniem, pasek kategorii. Pole szukania ma promień 25% wysokości, a przycisk lupy jest zaokrąglonym kwadratem. Belka kategorii ma tło stone 50, jak hero, i co najmniej 22 px odstępu od krawędzi. Najedź na Drukarki 3D, konto, pomoc albo koszyk. Poniżej 980 px na stronie kategorie chowają się do szuflady — tutaj zostaje układ desktopowy.</p>
+        </div>
       </div>
-      <div class="sg-scroll">
+      <div class="sg-stage sg-scroll">
         <header class="nav">
           <ul class="info-bar">
             <li><span class="icon icon-house" aria-hidden="true"></span>Darmowa dostawa do showroomu od 250 zł</li>
@@ -470,9 +791,9 @@
                     <a href="index.html#cennik"><span class="icon icon-receipt" aria-hidden="true"></span>Zamówienia</a>
                     <a href="index.html#serwis"><span class="icon icon-box" aria-hidden="true"></span>Serwis</a>
                   </nav>
-                  <button class="account-tone" type="button" aria-pressed="false">
+                  <button class="account-tone" type="button" id="account-tone" aria-pressed="false" aria-label="Włącz ciemny motyw">
                     <span class="icon icon-mode" aria-hidden="true"></span>
-                    <span>Jaśniejsze tło<small>Wyłączone</small></span>
+                    <span>Motyw<small id="tone-state">Jasny</small></span>
                   </button>
                 </div>
               </div>
@@ -523,7 +844,7 @@
                   </div>
                 </div>
               </div>
-              <button class="tool-btn tone-btn" type="button" aria-label="Jaśniejsze tło" aria-pressed="false">
+              <button class="tool-btn tone-btn" type="button" aria-label="Włącz ciemny motyw" aria-pressed="false">
                 <span class="icon icon-mode" aria-hidden="true"></span>
               </button>
             </div>
@@ -567,23 +888,30 @@
                       </div>
                     </div>
                   </div>
-                  <div class="mega-feature hero-slide">
+                  <div class="mega-feature hero-slide product-card-main">
                     <div class="product-shot">
                       <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1 Combo">
                       <span class="variant-count">3 warianty</span>
                     </div>
                     <p class="hero-slide-name">Bambu Lab A1 Combo</p>
-                    <ul class="product-badges">
-                      <li>256×256×256 mm</li>
-                      <li>AMS</li>
-                      <li>WiFi</li>
-                      <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
+                    <ul class="product-card-status">
+                      <li class="product-card-status-item in-stock">
+                        <span class="icon icon-check product-card-status-icon" aria-hidden="true"></span>
+                        <span>Produkt dostępny</span>
+                      </li>
+                      <li class="product-card-status-item">
+                        <span class="icon icon-box product-card-status-icon" aria-hidden="true"></span>
+                        <span>Wysyłamy w ciągu 24h</span>
+                      </li>
                     </ul>
                     <div class="mega-buy">
                       <p class="mega-price"><span class="mega-amount"><small>od</small> 1&nbsp;160<sup>00</sup> <span class="mega-currency">zł</span></span> <span class="mega-save">-150&nbsp;zł</span></p>
-                      <div class="card-actions">
-                        <a class="mini-link card-details" href="index.html#drukarki">Szczegóły</a>
-                        <a class="mega-cart mega-cart-variant" href="index.html#drukarki"><span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant</a>
+                      <div class="card-actions" aria-hidden="true">
+                        <span class="mini-link card-details">Szczegóły</span>
+                        <button type="button" class="mega-cart mega-cart-variant">
+                          <span class="btn-label">Wybierz wariant</span>
+                          <span class="btn-chip" aria-hidden="true"><span class="icon icon-layers" aria-hidden="true"></span></span>
+                        </button>
                       </div>
                       <p class="mega-low">Najniższa cena: 1&nbsp;310,00&nbsp;zł</p>
                     </div>
@@ -611,12 +939,14 @@
     </section>
 
     <section class="sg-block" id="hero">
-      <div class="sg-wrap sg-head">
-        <h2>Hero</h2>
-        <p>Tekst, zdjęcie ze statystyką, skrót katalogu i slider karty produktu. Poniżej 980 px kolumny składają się w jeden stos.</p>
+      <div class="sg-wrap">
+        <div class="sg-head">
+          <h2>Hero</h2>
+          <p>Tekst, zdjęcie ze statystyką i slider z kartami <code>.product-card-main</code> po prawej (bez bloku katalogu nad sliderem). Status dostępności zamiast parametrów technicznych. Poniżej 980 px kolumny składają się w jeden stos.</p>
+        </div>
       </div>
-      <div class="sheet sg-hero">
-        <section class="hero">
+      <div class="sg-stage">
+        <section class="hero sg-hero">
           <div class="wrap hero-layout">
             <div class="hero-copy">
               <span class="eyebrow"><i>nowości</i> drukarki 3D</span>
@@ -647,85 +977,109 @@
                 </div>
               </div>
             </div>
-            <div class="hero-rail">
-              <div class="hero-catalog">
-                <div>
-                  <p class="hero-catalog-title">Katalog drukarek</p>
-                  <p>Marki i modele z menu, od biurka po krótką serię.</p>
-                </div>
-                <a class="hero-orbit" href="index.html#drukarki" aria-label="Zobacz katalog drukarek">
-                  <span class="icon icon-arrow-corner" aria-hidden="true"></span>
-                </a>
-              </div>
+            <div class="hero-rail sg-hero-rail">
               <div class="hero-slider" data-hero-slider>
                 <div class="hero-slider-viewport">
                   <div class="hero-slider-track">
-                    <article class="hero-slide">
+                    <article class="hero-slide product-card-main">
                       <div class="product-shot">
-                  <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1 Combo">
-                  <span class="variant-count">3 warianty</span>
-                </div>
+                        <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1 Combo">
+                        <span class="variant-count">3 warianty</span>
+                      </div>
                       <p class="hero-slide-name">Bambu Lab A1 Combo</p>
-                      <ul class="product-badges">
-                        <li>256×256×256 mm</li>
-                        <li>AMS</li>
-                        <li>WiFi</li>
-                        <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
+                      <ul class="product-card-status">
+                        <li class="product-card-status-item in-stock">
+                          <span class="icon icon-check product-card-status-icon" aria-hidden="true"></span>
+                          <span>Produkt dostępny</span>
+                        </li>
+                        <li class="product-card-status-item">
+                          <span class="icon icon-box product-card-status-icon" aria-hidden="true"></span>
+                          <span>Wysyłamy w ciągu 24h</span>
+                        </li>
                       </ul>
                       <div class="mega-buy">
                         <p class="mega-price"><span class="mega-amount"><small>od</small> 1&nbsp;160<sup>00</sup> <span class="mega-currency">zł</span></span> <span class="mega-save">-150&nbsp;zł</span></p>
-                        <div class="card-actions"><a class="mini-link card-details" href="index.html#drukarki">Szczegóły</a><a class="mega-cart mega-cart-variant" href="index.html#drukarki"><span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant</a></div>
+                        <div class="card-actions" aria-hidden="true">
+                          <span class="mini-link card-details">Szczegóły</span>
+                          <button type="button" class="mega-cart mega-cart-variant">
+                            <span class="btn-label">Wybierz wariant</span>
+                            <span class="btn-chip" aria-hidden="true"><span class="icon icon-layers" aria-hidden="true"></span></span>
+                          </button>
+                        </div>
                         <p class="mega-low">Najniższa cena: 1&nbsp;310,00&nbsp;zł</p>
                       </div>
                     </article>
-                    <article class="hero-slide">
+                    <article class="hero-slide product-card-main">
                       <div class="product-shot">
-                  <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1">
-                  <span class="variant-count">2 warianty</span>
-                </div>
+                        <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab P1S">
+                      </div>
+                      <p class="hero-slide-name">Bambu Lab P1S</p>
+                      <ul class="product-card-status">
+                        <li class="product-card-status-item in-stock">
+                          <span class="icon icon-check product-card-status-icon" aria-hidden="true"></span>
+                          <span>Produkt dostępny</span>
+                        </li>
+                        <li class="product-card-status-item">
+                          <span class="icon icon-box product-card-status-icon" aria-hidden="true"></span>
+                          <span>Wysyłamy w ciągu 24h</span>
+                        </li>
+                      </ul>
+                      <div class="mega-buy">
+                        <p class="mega-price"><span class="mega-amount">2&nbsp;490<sup>00</sup> <span class="mega-currency">zł</span></span></p>
+                        <div class="card-actions" aria-hidden="true">
+                          <span class="mini-link card-details">Szczegóły</span>
+                          <button type="button" class="mega-cart"><span class="icon icon-cart" aria-hidden="true"></span> Kup teraz</button>
+                        </div>
+                      </div>
+                    </article>
+                    <article class="hero-slide product-card-main">
+                      <div class="product-shot">
+                        <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1">
+                        <span class="variant-count">2 warianty</span>
+                      </div>
                       <p class="hero-slide-name">Bambu Lab A1</p>
-                      <ul class="product-badges">
-                        <li>256×256×256 mm</li>
-                        <li>AMS</li>
-                        <li>WiFi</li>
-                        <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
+                      <ul class="product-card-status">
+                        <li class="product-card-status-item in-stock">
+                          <span class="icon icon-check product-card-status-icon" aria-hidden="true"></span>
+                          <span>Produkt dostępny</span>
+                        </li>
+                        <li class="product-card-status-item">
+                          <span class="icon icon-box product-card-status-icon" aria-hidden="true"></span>
+                          <span>Wysyłamy w ciągu 24h</span>
+                        </li>
                       </ul>
                       <div class="mega-buy">
                         <p class="mega-price"><span class="mega-amount"><small>od</small> 1&nbsp;160<sup>00</sup> <span class="mega-currency">zł</span></span></p>
-                        <div class="card-actions"><a class="mini-link card-details" href="index.html#drukarki">Szczegóły</a><a class="mega-cart mega-cart-variant" href="index.html#drukarki"><span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant</a></div>
+                        <div class="card-actions" aria-hidden="true">
+                          <span class="mini-link card-details">Szczegóły</span>
+                          <button type="button" class="mega-cart mega-cart-variant">
+                            <span class="btn-label">Wybierz wariant</span>
+                            <span class="btn-chip" aria-hidden="true"><span class="icon icon-layers" aria-hidden="true"></span></span>
+                          </button>
+                        </div>
                       </div>
                     </article>
-                    <article class="hero-slide">
-                      <div class="product-shot">
-                      <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab A1 mini">
-                      <span class="variant-count">4 warianty</span>
-                    </div>
-                      <p class="hero-slide-name">Bambu Lab A1 mini</p>
-                      <ul class="product-badges">
-                        <li>180×180×180 mm</li>
-                        <li>AMS</li>
-                        <li>WiFi</li>
-                        <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
-                      </ul>
-                      <div class="mega-buy">
-                        <p class="mega-price"><span class="mega-amount"><small>od</small> 845<sup>00</sup> <span class="mega-currency">zł</span></span></p>
-                        <div class="card-actions"><a class="mini-link card-details" href="index.html#drukarki">Szczegóły</a><a class="mega-cart mega-cart-variant" href="index.html#drukarki"><span class="icon icon-layers" aria-hidden="true"></span> Wybierz wariant</a></div>
-                      </div>
-                    </article>
-                    <article class="hero-slide">
+                    <article class="hero-slide product-card-main">
                       <div class="product-shot">
                         <img src="assets/drukarka-3d-bambu-lab-a1-combo.webp" alt="Drukarka 3D Bambu Lab X2D Combo">
                       </div>
                       <p class="hero-slide-name">Bambu Lab X2D Combo</p>
-                      <ul class="product-badges">
-                        <li>256×256×260 mm</li>
-                        <li>AMS</li>
-                        <li>WiFi</li>
-                        <li><span class="icon icon-cube" aria-hidden="true"></span> Wysyłamy w 24h</li>
+                      <ul class="product-card-status">
+                        <li class="product-card-status-item in-stock">
+                          <span class="icon icon-check product-card-status-icon" aria-hidden="true"></span>
+                          <span>Produkt dostępny</span>
+                        </li>
+                        <li class="product-card-status-item">
+                          <span class="icon icon-box product-card-status-icon" aria-hidden="true"></span>
+                          <span>Wysyłamy w ciągu 24h</span>
+                        </li>
                       </ul>
                       <div class="mega-buy">
                         <p class="mega-price"><span class="mega-amount">3&nbsp;379<sup>00</sup> <span class="mega-currency">zł</span></span> <span class="mega-save">-400&nbsp;zł</span></p>
-                        <div class="card-actions"><a class="mini-link card-details" href="index.html#drukarki">Szczegóły</a><button class="mega-cart" type="button" aria-label="Kup teraz"><span class="icon icon-cart" aria-hidden="true"></span> Kup teraz</button></div>
+                        <div class="card-actions" aria-hidden="true">
+                          <span class="mini-link card-details">Szczegóły</span>
+                          <button type="button" class="mega-cart"><span class="icon icon-cart" aria-hidden="true"></span> Kup teraz</button>
+                        </div>
                         <p class="mega-low">Najniższa cena: 3&nbsp;779,00&nbsp;zł</p>
                       </div>
                     </article>
@@ -746,9 +1100,14 @@
           </div>
         </section>
       </div>
-      <p class="sg-wrap sg-foot"><a href="index.html">Wróć na stronę główną</a></p>
     </section>
+
+    <footer class="sg-outro">
+      <div class="sg-wrap">
+        <p class="sg-foot"><a href="index.html">Strona główna (legacy)</a> · <a href="/get3d_redesign/">Strona Astro</a></p>
+      </div>
+    </footer>
   </main>
-  <script src="js/styleguide.js?v=2"></script>
+  <script src="js/styleguide.js?v=7"></script>
 </body>
 </html>
