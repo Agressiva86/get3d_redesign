@@ -11,6 +11,10 @@ export function manufacturerHref(slug: string): string {
   return `${base}producent/${slug}.html`;
 }
 
+export function categoryHref(slug: string): string {
+  return `${base}kategoria/${slug}.html`;
+}
+
 export function homeHref(): string {
   return base;
 }

@@ -1,0 +1,45 @@
+---
+import type { CategoryFilterGroup } from "../../data/category-filters";
+import CategoryFilterGroupBlock from "./CategoryFilterGroupBlock.astro";
+
+type Props = {
+  groups: CategoryFilterGroup[];
+};
+
+const { groups } = Astro.props;
+const primary = groups.filter((g) => g.priority === "primary");
+const extra = groups.filter((g) => g.priority === "more");
+---
+
+<aside class="category-filters" aria-labelledby="category-filters-title" data-category-filters>
+  <div class="category-filters-head">
+    <h2 class="category-filters-title" id="category-filters-title">Filtruj</h2>
+    <button type="button" class="category-filters-reset" data-category-filters-clear hidden>
+      Wyczyść
+    </button>
+  </div>
+  <form class="category-filters-form" data-category-filters-form onsubmit="return false">
+    {primary.map((group) => (
+      <CategoryFilterGroupBlock group={group} />
+    ))}
+
+    {extra.length ? (
+      <div class="category-filters-extra" data-category-filters-extra hidden>
+        {extra.map((group) => (
+          <CategoryFilterGroupBlock group={group} />
+        ))}
+      </div>
+    ) : null}
+
+    {extra.length ? (
+      <button
+        type="button"
+        class="category-filters-more"
+        data-category-filters-more
+        aria-expanded="false"
+      >
+        Więcej filtrów
+      </button>
+    ) : null}
+  </form>
+</aside>

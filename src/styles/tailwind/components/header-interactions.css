@@ -223,6 +223,7 @@ body.nav-fixed .nav {
 .drop-btn, .tool-btn {
   background: none;
   border: 0;
+  text-decoration: none;
   color: var(--stone-700);
   font-weight: 400;
   font-size: 12px;

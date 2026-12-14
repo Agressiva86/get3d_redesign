@@ -1,0 +1,39 @@
+---
+import { categorySortOptions } from "../../data/category-sort";
+
+type Props = {
+  total: number;
+  pageSize?: number;
+};
+
+const { total, pageSize = 24 } = Astro.props;
+const pageSizeOptions = [12, 24, 36];
+const from = total ? 1 : 0;
+const to = Math.min(pageSize, total);
+---
+
+<div class="category-listing-pager" data-category-pager>
+  <p class="category-listing-range">
+    Wyświetlane <span data-range-from>{from}</span>–<span data-range-to>{to}</span>
+    {" "}z <span data-category-total>{total}</span> produktów
+  </p>
+  <div class="category-listing-pager-controls">
+    <label class="category-listing-pager-field">
+      <span>Sortuj:</span>
+      <select data-category-sort aria-label="Sortowanie produktów">
+        {categorySortOptions.map((opt) => (
+          <option value={opt.value}>{opt.label}</option>
+        ))}
+      </select>
+    </label>
+    <label class="category-listing-pager-field">
+      <span>Na stronie:</span>
+      <select data-category-pagesize aria-label="Liczba produktów na stronie">
+        {pageSizeOptions.map((size) => (
+          <option value={size} selected={size === pageSize}>{size}</option>
+        ))}
+      </select>
+    </label>
+    <nav class="category-listing-pages" data-category-pages aria-label="Strony listy"></nav>
+  </div>
+</div>

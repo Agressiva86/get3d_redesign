@@ -1,0 +1,120 @@
+---
+import type { CategoryFilterGroup } from "../../data/category-filters";
+
+type Props = {
+  group: CategoryFilterGroup;
+};
+
+const { group } = Astro.props;
+const unit = group.range?.unit ?? "";
+const rangeKey = group.range?.key ?? group.id;
+---
+
+<details
+  class="category-filter-group"
+  open
+  data-filter-group={group.id}
+  data-filter-type={group.type}
+  data-filter-priority={group.priority}
+>
+  <summary class="category-filter-summary">
+    <span class="category-filter-legend">{group.title}</span>
+    <span class="icon icon-caret" aria-hidden="true"></span>
+  </summary>
+  <div class="category-filter-body">
+    {group.type === "range" && group.range ? (
+      <div
+        class="category-filter-range"
+        data-spec-range
+        data-range-key={rangeKey}
+        data-range-min={group.range.min}
+        data-range-max={group.range.max}
+        style="--range-from: 0%; --range-to: 100%;"
+      >
+        <div class="category-filter-slider">
+          <input
+            type="range"
+            min={group.range.min}
+            max={group.range.max}
+            value={group.range.min}
+            step="1"
+            data-range="min"
+            aria-label={`${group.title} od`}
+          />
+          <input
+            type="range"
+            min={group.range.min}
+            max={group.range.max}
+            value={group.range.max}
+            step="1"
+            data-range="max"
+            aria-label={`${group.title} do`}
+          />
+        </div>
+        <div class="category-filter-range-fields">
+          <label class="category-filter-price-field">
+            <span class="sr-only">{group.title} od</span>
+            <input
+              type="number"
+              data-range-input="min"
+              value={group.range.min}
+              min={group.range.min}
+              max={group.range.max}
+            />
+            {unit ? <span>{unit}</span> : null}
+          </label>
+          <span class="category-filter-range-sep" aria-hidden="true">–</span>
+          <label class="category-filter-price-field">
+            <span class="sr-only">{group.title} do</span>
+            <input
+              type="number"
+              data-range-input="max"
+              value={group.range.max}
+              min={group.range.min}
+              max={group.range.max}
+            />
+            {unit ? <span>{unit}</span> : null}
+          </label>
+        </div>
+      </div>
+    ) : null}
+
+    {group.type === "checkbox" ? (
+      <>
+        {group.searchable ? (
+          <label class="category-filter-search">
+            <span class="sr-only">Szukaj w grupie {group.title}</span>
+            <input type="search" data-filter-search placeholder="Szukaj" />
+          </label>
+        ) : null}
+        <ul class="category-filter-list">
+          {group.options?.map((opt, index) => {
+            const collapsed = Boolean(group.collapseAfter && index >= group.collapseAfter);
+            return (
+              <li data-filter-option={opt.label} class={collapsed ? "is-overflow" : undefined}>
+                <label class="category-filter-label">
+                  <input
+                    type="checkbox"
+                    value={opt.id}
+                    data-filter-id={opt.id}
+                    data-filter-group={group.id}
+                  />
+                  <span class="category-filter-box" aria-hidden="true"></span>
+                  <span class="category-filter-name">{opt.label}</span>
+                  {typeof opt.count === "number" ? (
+                    <span class="category-filter-count">{opt.count}</span>
+                  ) : null}
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+        {group.collapseAfter && (group.options?.length ?? 0) > group.collapseAfter ? (
+          <button type="button" class="category-filter-more-opts" data-filter-more-opts>
+            Pokaż więcej (+{(group.options?.length ?? 0) - group.collapseAfter})
+          </button>
+        ) : null}
+      </>
+    ) : null}
+  </div>
+</details>

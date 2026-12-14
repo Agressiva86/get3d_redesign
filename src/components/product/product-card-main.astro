@@ -11,9 +11,31 @@ type Props = {
   as?: "article" | "div";
   listItem?: boolean;
   shotClass?: string;
+  /** Atrybuty data-* do sortowania na liście kategorii */
+  listingMeta?: {
+    tier: string;
+    name: string;
+    price: string;
+    manufacturer: string;
+    priority: string;
+    filters: string;
+    bedX?: string;
+    bedY?: string;
+    bedZ?: string;
+    heads?: string;
+    bedTemp?: string;
+    nozzleTemp?: string;
+  };
 };
 
-const { product: source, class: extraClass = "", as: Tag = "article", listItem = false, shotClass = "" } = Astro.props;
+const {
+  product: source,
+  class: extraClass = "",
+  as: Tag = "article",
+  listItem = false,
+  shotClass = "",
+  listingMeta,
+} = Astro.props;
 
 const product: MainCardProduct =
   "slug" in source
@@ -39,7 +61,23 @@ const hitClass =
   "product-card-main-hit pointer-events-auto absolute inset-0 z-[10] rounded-[inherit] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-2";
 ---
 
-<Tag class={shellClass} role={listItem ? "listitem" : undefined}>
+<Tag
+  class={shellClass}
+  role={listItem ? "listitem" : undefined}
+  data-listing-item={listingMeta ? "" : undefined}
+  data-tier={listingMeta?.tier}
+  data-name={listingMeta?.name}
+  data-price={listingMeta?.price}
+  data-manufacturer={listingMeta?.manufacturer}
+  data-priority={listingMeta?.priority}
+  data-filters={listingMeta?.filters}
+  data-bed-x={listingMeta?.bedX}
+  data-bed-y={listingMeta?.bedY}
+  data-bed-z={listingMeta?.bedZ}
+  data-heads={listingMeta?.heads}
+  data-bed-temp={listingMeta?.bedTemp}
+  data-nozzle-temp={listingMeta?.nozzleTemp}
+>
   <a class={hitClass} href={product.href} aria-label={`Zobacz produkt: ${product.name}`}></a>
   <div class:list={["product-shot", shotClass]}>
     <img src={product.img} alt={product.alt} loading="lazy" width="220" height="220" />

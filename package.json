@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "sync:css": "python scripts/build_tailwind_layers.py",
-    "sync:js": "node -e \"import fs from 'fs'; fs.mkdirSync('public/js',{recursive:true}); fs.copyFileSync('js/main.js','public/js/main.js');\"",
+    "sync:js": "node -e \"import fs from 'fs'; fs.mkdirSync('public/js',{recursive:true}); fs.copyFileSync('js/main.js','public/js/main.js'); fs.copyFileSync('js/category-listing.js','public/js/category-listing.js');\"",
     "build:favicons": "node scripts/build_favicons.mjs",
     "build": "npm run sync:css && python scripts/sync_public_assets.py && npm run sync:js && npm run build:favicons && astro build",
     "preview": "astro preview",

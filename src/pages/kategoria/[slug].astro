@@ -1,0 +1,113 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SkipLink from "../../components/sections/SkipLink.astro";
+import Header from "../../components/sections/Header.astro";
+import Footer from "../../components/sections/Footer.astro";
+import SiteOverlay from "../../components/sections/SiteOverlay.astro";
+import CartDrawer from "../../components/sections/CartDrawer.astro";
+import CookieConsent from "../../components/sections/CookieConsent.astro";
+import ProductCardMain from "../../components/product/product-card-main.astro";
+import { shopCategories } from "../../data/categories";
+import { sortCategoryProducts } from "../../data/category-sort";
+import CategoryFiltersSidebar from "../../components/category/CategoryFiltersSidebar.astro";
+import CategoryPager from "../../components/category/CategoryPager.astro";
+import {
+  getCategoryFilterGroups,
+  listingFilterDataset,
+  listingFilterMeta,
+  listingRangeAttrs,
+} from "../../data/category-filters";
+import { getManufacturersInCategory, getProductsByCategory } from "../../data/products";
+import { homeHref } from "../../data/product-url";
+
+export function getStaticPaths() {
+  return shopCategories.map((category) => ({
+    params: { slug: category.slug },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+const manufacturers = getManufacturersInCategory(category.slug);
+const products = sortCategoryProducts(getProductsByCategory(category.slug), "default");
+const filterGroups = getCategoryFilterGroups(category.slug, manufacturers, products);
+const wrapClass = "mx-auto w-full max-w-[1500px] px-[30px]";
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title={category.metaTitle} description={category.metaDescription}>
+  <SkipLink />
+  <Header />
+  <main id="tresc" class="category-listing m-0 bg-white py-9 pb-16">
+    <div class={wrapClass}>
+      <nav class="product-breadcrumb woocommerce-breadcrumb" aria-label="Okruszki">
+        <ol class="product-breadcrumb-list">
+          <li><a href={homeHref()}>Strona główna</a></li>
+          <li><span aria-current="page">{category.name}</span></li>
+        </ol>
+      </nav>
+
+      <div class="category-listing-body">
+        <CategoryFiltersSidebar groups={filterGroups} />
+
+        <div class="category-listing-main">
+          <header class="category-listing-head">
+            <h1>{category.heading}</h1>
+            {category.intro.includes("<") ? (
+              <div class="category-listing-intro" set:html={category.intro} />
+            ) : (
+              <p>{category.intro}</p>
+            )}
+          </header>
+
+          <CategoryPager total={products.length} />
+
+          <p class="sr-only" aria-live="polite" data-category-live />
+
+          <div
+            class="category-listing-grid bestsellery-grid"
+            role="list"
+            data-category-grid
+            data-category-listing
+          >
+            {products.map((product) => {
+              const fmeta = listingFilterMeta(product);
+              const fdata = listingFilterDataset(fmeta, product.manufacturer.slug);
+              const ranges = listingRangeAttrs(product);
+              return (
+                <ProductCardMain
+                  product={product}
+                  listItem
+                  class="border border-stone-100"
+                  listingMeta={{
+                    tier: product.inStock ? "0" : "1",
+                    name: product.name,
+                    price: String(product.priceAmount),
+                    manufacturer: product.manufacturer.slug,
+                    priority: String(product.listingPriority ?? 0),
+                    filters: fdata.filters,
+                    ...ranges,
+                  }}
+                />
+              );
+            })}
+          </div>
+
+          <CategoryPager total={products.length} />
+
+          <section class="category-seo" aria-labelledby="category-seo-title">
+            <h2 id="category-seo-title" class="sr-only">
+              Informacje o kategorii {category.name}
+            </h2>
+            <div class="category-seo-prose" set:html={category.seoHtml} />
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+  <SiteOverlay />
+  <CartDrawer />
+  <CookieConsent />
+  <script src={`${base}js/category-listing.js`} is:inline></script>
+</BaseLayout>

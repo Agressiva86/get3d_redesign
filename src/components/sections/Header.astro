@@ -1,6 +1,14 @@
 ---
 import ProductCardMain from "../product/product-card-main.astro";
 import { menuFeaturedProduct } from "../../data/product-card";
+import { categoryHref } from "../../data/product-url";
+
+const catDrukarki = categoryHref("drukarki-3d");
+const catFormierki = categoryHref("formierki-3d");
+const catFilamenty = categoryHref("filamenty");
+const catZywice = categoryHref("zywice");
+const catAkcesoria = categoryHref("akcesoria");
+const catSzkolenia = categoryHref("szkolenia");
 
 /** Powłoka nagłówka — bez utilities (stany .is-compact / .is-open w header-interactions + responsive). */
 const navClass = "nav";
@@ -240,12 +248,12 @@ const bfCtaClass = "bf-cta";
       <div class={drawerBodyClass}>
         <p class={drawerKickerClass}>Kategorie</p>
       <div class={catDropClass}>
-        <button class={catDropBtnClass} type="button" aria-expanded="false">Drukarki 3D <span class={chevClass} aria-hidden="true"></span></button>
+        <a class={catDropBtnClass} href={catDrukarki} aria-expanded="false">Drukarki 3D <span class={chevClass} aria-hidden="true"></span></a>
         <div class={catDropPanelClass}>
-          <a class={drawerAllClass} href="#drukarki">Pokaż drukarki 3D</a>
+          <a class={drawerAllClass} href={catDrukarki}>Pokaż drukarki 3D</a>
           <div class={megaClass}>
             <div class={megaSideClass}>
-              <a class={megaAllClass} href="#drukarki">Wszystkie</a>
+              <a class={megaAllClass} href={catDrukarki}>Wszystkie</a>
               <div class={megaBranchClass}>
                 <a class={megaNameClass} href="#drukarki">Bambu Lab <span class="icon icon-caret chev" aria-hidden="true"></span></a>
                 <div class={megaKidsClass}>
@@ -392,12 +400,12 @@ const bfCtaClass = "bf-cta";
         </div>
       </div>
       <div class={catDropClass}>
-        <button class={catDropBtnClass} type="button" aria-expanded="false">Formierki 3D <span class={chevClass} aria-hidden="true"></span></button>
+        <a class={catDropBtnClass} href={catFormierki} aria-expanded="false">Formierki 3D <span class={chevClass} aria-hidden="true"></span></a>
         <div class={dropFormierkiClass}>
-          <a class={drawerAllClass} href="#drukarki">Pokaż formierki 3D</a>
+          <a class={drawerAllClass} href={catFormierki}>Pokaż formierki 3D</a>
           <div class={megaClass}>
             <div class={megaSideClass}>
-              <a class={megaAllClass} href="#kontakt">Wszystkie</a>
+              <a class={megaAllClass} href={catFormierki}>Wszystkie</a>
               <div class={megaBranchClass}>
                 <a class={megaNameClass} href="#kontakt">Formierki <span class="icon icon-caret chev" aria-hidden="true"></span></a>
                 <div class={megaKidsClass}>
@@ -414,14 +422,14 @@ const bfCtaClass = "bf-cta";
         </div>
       </div>
       <div class={catDropClass}>
-        <button class={catDropBtnClass} type="button" aria-expanded="false">Materiały <span class={chevClass} aria-hidden="true"></span></button>
+        <a class={catDropBtnClass} href={catFilamenty} aria-expanded="false">Materiały <span class={chevClass} aria-hidden="true"></span></a>
         <div class={catDropPanelClass}>
-          <a class={drawerAllClass} href="#materialy">Pokaż materiały</a>
+          <a class={drawerAllClass} href={catFilamenty}>Pokaż materiały</a>
           <div class={megaClass}>
             <div class={megaSideClass}>
-              <a class={megaAllClass} href="#materialy">Wszystkie</a>
+              <a class={megaAllClass} href={catFilamenty}>Wszystkie filamenty</a>
               <div class={megaBranchClass}>
-                <a class={megaNameClass} href="#materialy">Filamenty <span class="icon icon-caret chev" aria-hidden="true"></span></a>
+                <a class={megaNameClass} href={catFilamenty}>Filamenty <span class="icon icon-caret chev" aria-hidden="true"></span></a>
                 <div class={megaKidsClass}>
                   <p class={megaKickerClass}>Filamenty</p>
                   <a href="#materialy">PLA</a>
@@ -430,9 +438,10 @@ const bfCtaClass = "bf-cta";
                 </div>
               </div>
               <div class={megaBranchClass}>
-                <a class={megaNameClass} href="#materialy">Żywice <span class="icon icon-caret chev" aria-hidden="true"></span></a>
+                <a class={megaNameClass} href={catZywice}>Żywice <span class="icon icon-caret chev" aria-hidden="true"></span></a>
                 <div class={megaKidsClass}>
                   <p class={megaKickerClass}>Żywice</p>
+                  <a href={catZywice}>Wszystkie żywice</a>
                   <a href="#materialy">Standard</a>
                   <a href="#materialy">Tough</a>
                   <a href="#materialy">Water-wash</a>
@@ -453,12 +462,12 @@ const bfCtaClass = "bf-cta";
         </div>
       </div>
       <div class={catDropClass}>
-        <button class={catDropBtnClass} type="button" aria-expanded="false">Akcesoria <span class={chevClass} aria-hidden="true"></span></button>
+        <a class={catDropBtnClass} href={catAkcesoria} aria-expanded="false">Akcesoria <span class={chevClass} aria-hidden="true"></span></a>
         <div class={catDropPanelClass}>
-          <a class={drawerAllClass} href="#akcesoria">Pokaż akcesoria</a>
+          <a class={drawerAllClass} href={catAkcesoria}>Pokaż akcesoria</a>
           <div class={megaClass}>
             <div class={megaSideClass}>
-              <a class={megaAllClass} href="#akcesoria">Wszystkie</a>
+              <a class={megaAllClass} href={catAkcesoria}>Wszystkie</a>
               <div class={megaBranchClass}>
                 <a class={megaNameClass} href="#akcesoria">Części zamienne <span class="icon icon-caret chev" aria-hidden="true"></span></a>
                 <div class={megaKidsClass}>
@@ -478,12 +487,12 @@ const bfCtaClass = "bf-cta";
         </div>
       </div>
       <div class={catDropClass}>
-        <button class={catDropBtnClass} type="button" aria-expanded="false">Szkolenia <span class={chevClass} aria-hidden="true"></span></button>
+        <a class={catDropBtnClass} href={catSzkolenia} aria-expanded="false">Szkolenia <span class={chevClass} aria-hidden="true"></span></a>
         <div class={catDropPanelClass}>
-          <a class={drawerAllClass} href="#serwis">Pokaż szkolenia</a>
+          <a class={drawerAllClass} href={catSzkolenia}>Pokaż szkolenia</a>
           <div class={megaClass}>
             <div class={megaSideClass}>
-              <a class={megaAllClass} href="#serwis">Wszystkie</a>
+              <a class={megaAllClass} href={catSzkolenia}>Wszystkie</a>
               <div class={megaBranchClass}><a class={megaNameClass} href="#serwis">Operatorzy</a></div>
               <div class={megaBranchClass}><a class={megaNameClass} href="#kontakt">Grupy i szkoły</a></div>
             </div>

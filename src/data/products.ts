@@ -1,3 +1,4 @@
+import { listingCatalog } from "./listing-catalog";
 import { productHref } from "./product-url";
 
 export type ProductManufacturer = {
@@ -84,6 +85,15 @@ export type ProductRecord = {
   videoUrl?: string;
   /** Koszyk — data-* jak na stronie głównej */
   addToCartId?: string;
+  /** Sortowanie na liście kategorii (wyżej = nowsze / ważniejsze). */
+  listingPriority?: number;
+  /** Tagi filtrów bocznych (technologia, materiał itd.). */
+  listingFilterTags?: {
+    tech?: string;
+    material?: string;
+    resin?: string;
+    freeDelivery?: boolean;
+  };
 };
 
 const defaultImg = "assets/drukarka-3d-bambu-lab-a1-combo.webp";
@@ -113,6 +123,7 @@ const imgZywice = "assets/images/get3d-zywice.webp";
 const imgAkcesoria = "assets/images/get3d-akcesoria.webp";
 
 const bambu: ProductManufacturer = { slug: "bambu-lab", name: "Bambu Lab" };
+
 const catDrukarki: ProductCategory = { slug: "drukarki-3d", name: "Drukarki 3D" };
 
 const genericFaq: ProductFaqItem[] = [
@@ -315,6 +326,7 @@ const catalog: ProductRecord[] = [
     lowestDisplay: "1 945,00",
     inStock: true,
     stockLabel: "Dostępny",
+    listingPriority: 100,
     variants: [
       { id: "a2l", label: "A2L", priceDisplay: "1 745", priceAmount: 1745, inStock: true },
       { id: "a2l-combo", label: "A2L Combo (z AMS Lite)", priceDisplay: "2 199", priceAmount: 2199, inStock: true },
@@ -389,7 +401,9 @@ const catalog: ProductRecord[] = [
   }),
 ];
 
-export const products: ProductRecord[] = catalog;
+const allCatalogProducts: ProductRecord[] = [...catalog, ...listingCatalog];
+
+export const products: ProductRecord[] = allCatalogProducts;
 
 export const productsBySlug: Record<string, ProductRecord> = Object.fromEntries(
   products.map((p) => [p.slug, p]),
@@ -400,10 +414,23 @@ export function getProduct(slug: string): ProductRecord | undefined {
 }
 
 export function getProductsByManufacturer(manufacturerSlug: string): ProductRecord[] {
-  return products.filter((p) => p.manufacturer.slug === manufacturerSlug);
+  return allCatalogProducts.filter((p) => p.manufacturer.slug === manufacturerSlug);
 }
 
-export const manufacturers = [...new Map(products.map((p) => [p.manufacturer.slug, p.manufacturer])).values()];
+export function getProductsByCategory(categorySlug: string): ProductRecord[] {
+  return allCatalogProducts.filter((p) => p.category.slug === categorySlug);
+}
+
+export function getManufacturersInCategory(categorySlug: string): ProductManufacturer[] {
+  const items = getProductsByCategory(categorySlug);
+  return [...new Map(items.map((p) => [p.manufacturer.slug, p.manufacturer])).values()].sort(
+    (a, b) => a.name.localeCompare(b.name, "pl"),
+  );
+}
+
+export const manufacturers = [
+  ...new Map(allCatalogProducts.map((p) => [p.manufacturer.slug, p.manufacturer])).values(),
+];
 
 /** Pola karty jak w Bestsellery — jeden katalog. */
 export function toCardProduct(p: ProductRecord) {

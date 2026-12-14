@@ -407,6 +407,10 @@
   document.querySelectorAll(".drop").forEach((drop) => {
     const button = drop.querySelector(".drop-btn");
     button.addEventListener("click", (event) => {
+      const listingHref = drop.closest(".nav-cats") && button.getAttribute("href");
+      const accordionMode = mobileNav() || nav.classList.contains("is-compact");
+      if (listingHref && !accordionMode) return;
+      if (listingHref) event.preventDefault();
       event.stopPropagation();
       const willOpen = !drop.classList.contains("is-open");
       closeDrops();
