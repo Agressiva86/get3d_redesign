@@ -5,6 +5,7 @@ Podgląd na GitHub Pages:
 - [Strona główna](https://agressiva86.github.io/get3d_redesign/)
 - [Pojedynczy produkt](https://agressiva86.github.io/get3d_redesign/produkt/bambu-lab-a2l.html)
 - [Lista produktów w kategorii](https://agressiva86.github.io/get3d_redesign/kategoria/drukarki-3d.html)
+- [Styleguide](https://agressiva86.github.io/get3d_redesign/styleguide.html)
 
 ## Struktura stylów (Tailwind)
 

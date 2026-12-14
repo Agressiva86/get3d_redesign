@@ -1,4 +1,5 @@
 ---
+import AiPhotoBadge from "../AiPhotoBadge.astro";
 import ProductCardMain from "../product/product-card-main.astro";
 import { heroSliderProducts } from "../../data/product-card";
 
@@ -101,6 +102,7 @@ const slideClass =
 
     <div class={stageClass}>
       <img class={stageImgClass} src="assets/hero-drukarka.webp" alt="Drukarka Bambu Lab na stanowisku w pracowni" />
+      <AiPhotoBadge tipId="hero-ai-photo-tip" />
       <svg class={markClass} viewBox="105.9 0.4 32.3 23.8" aria-hidden="true">
         <path
           d="M138 3.09999C138.089 4.62816 137.197 5.8507 135.635 6.24366H111.899C110.382 6.19999 109.311 4.67183 109.267 3.3183C109.267 2.00845 110.338 0.436615 111.899 0.436615H135.368C136.885 0.436615 137.911 1.87746 138 3.09999Z"

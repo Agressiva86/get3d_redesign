@@ -34,7 +34,12 @@ SECTION_INTERACTIONS = {
 }
 
 # Komponenty spoza monolitu styles.css (np. widok produktu WooCommerce).
-EXTRA_COMPONENT_IMPORTS = ("poradniki.css", "product.css", "category-listing.css")
+EXTRA_COMPONENT_IMPORTS = (
+    "ai-photo-badge.css",
+    "poradniki.css",
+    "product.css",
+    "category-listing.css",
+)
 
 # Sekcje usunięte z witryny — nie generuj CSS.
 REMOVED_SECTIONS = frozenset(
