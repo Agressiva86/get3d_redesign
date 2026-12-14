@@ -32,7 +32,7 @@ const sheetTitleClass = "sheet-title";
 const sheetXClass = "sheet-x";
 
 const accountLoginClass =
-  "account-login min-h-12 w-full border-0 bg-stone-900 text-white hover:bg-stone-800";
+  "account-login min-h-12 w-full border-0 bg-dark-2 text-white hover:bg-dark";
 const accountRegisterClass =
   "account-register min-h-12 w-full border-0 bg-stone-100 text-ink hover:bg-stone-200";
 const accountOrClass =
@@ -166,9 +166,9 @@ const bfCtaClass = "bf-cta";
               <a href="#kontakt"><span class="icon icon-pin" aria-hidden="true"></span>Dane do zamówień</a>
               <button type="button" id="logout" hidden><span class="icon icon-out" aria-hidden="true"></span>Wyloguj</button>
             </nav>
-            <button class={accountToneClass} type="button" id="account-tone" aria-pressed="false">
+            <button class={accountToneClass} type="button" id="account-tone" aria-pressed="false" aria-label="Włącz ciemny motyw">
               <span class="icon icon-mode" aria-hidden="true"></span>
-              <span>Jaśniejsze tło<small id="tone-state">Wyłączone</small></span>
+              <span>Motyw<small id="tone-state">Jasny</small></span>
             </button>
           </div>
         </div>
@@ -232,7 +232,7 @@ const bfCtaClass = "bf-cta";
             </div>
           </div>
         </div>
-        <button class={toneBtnClass} type="button" aria-label="Jaśniejsze tło" aria-pressed="false">
+        <button class={toneBtnClass} type="button" aria-label="Włącz ciemny motyw" aria-pressed="false">
           <span class="icon icon-mode" aria-hidden="true"></span>
         </button>
       </div>

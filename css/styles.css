@@ -138,7 +138,7 @@ html {
 }
 body {
   margin: 0;
-  background: #fff;
+  background: var(--paper);
   color: var(--gray);
   font-family: var(--sans);
   font-weight: 300;
@@ -146,7 +146,6 @@ body {
   line-height: 1.6;
 }
 strong, b { font-weight: 400; }
-body.is-soft { background: var(--stone-50); }
 img, svg { display: block; max-width: 100%; }
 button, input { font: inherit; }
 a { color: inherit; text-decoration: none; }

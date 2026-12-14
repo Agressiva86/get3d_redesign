@@ -34,6 +34,8 @@
   --color-ink: #150029;
   --color-ink-soft: #2d1b42;
   --color-paper: #ffffff;
+  --color-dark: #2d1b42;
+  --color-dark-2: #220d37;
 
   --breakpoint-nav: 61.25rem;
   --breakpoint-lg: 73.75rem;

@@ -18,6 +18,19 @@ const base = import.meta.env.BASE_URL;
 <html lang="pl">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      (function () {
+        try {
+          var key = "get3d-theme";
+          var saved = localStorage.getItem(key);
+          var theme = saved === "dark" || saved === "light"
+            ? saved
+            : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (err) {}
+      })();
+    </script>
     <base href={base} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>

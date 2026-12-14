@@ -146,7 +146,7 @@ body.nav-fixed .nav {
   top: calc(100% + 8px);
   left: 0;
   right: 0;
-  background: #fff;
+  background: var(--paper);
   border-radius: 22px;
   box-shadow: var(--shadow);
   padding: 8px;
@@ -749,7 +749,7 @@ body.nav-fixed .nav {
   padding: 3px 8px;
   border: 1px solid var(--stone-200);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--paper);
   color: var(--stone-700);
   font-family: var(--sans);
   font-size: 11px;
@@ -763,7 +763,7 @@ body.nav-fixed .nav {
   top: calc(100% + 8px);
   left: 0;
   width: 320px;
-  background: #fff;
+  background: var(--paper);
   border-radius: 22px;
   box-shadow: var(--shadow);
   padding: 8px;
@@ -807,7 +807,7 @@ body.nav-fixed .nav {
   top: calc(100% + 10px);
   right: -12px;
   width: 320px;
-  background: #fff;
+  background: var(--paper);
   border-radius: 22px;
   box-shadow: var(--shadow);
   padding: 12px;
@@ -826,8 +826,8 @@ body.nav-fixed .nav {
   padding-top: 0;
   border-top: 0;
 }
-.account-login { background: var(--stone-900); color: #fff; }
-.account-login:hover { background: var(--stone-800); }
+.account-login { background: var(--dark-2); color: #fff; }
+.account-login:hover { background: var(--dark); }
 .account-register { background: var(--stone-100); color: var(--ink); }
 .account-register:hover { background: var(--stone-200); }
 .account-or {
@@ -997,7 +997,7 @@ body.nav-fixed .nav {
   height: 40px;
   border-radius: 22px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--paper);
   display: none;
   place-items: center;
   color: var(--ink);
@@ -1008,7 +1008,7 @@ body.nav-fixed .nav {
   top: calc(100% + 10px);
   right: -22px;
   width: 340px;
-  background: #fff;
+  background: var(--paper);
   border-radius: 22px;
   box-shadow: var(--shadow);
   padding: 28px 22px 18px;
@@ -1043,7 +1043,7 @@ body.nav-fixed .nav {
   width: 100%;
   min-height: 48px;
   border: 1px solid var(--stone-300);
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
 }
 .cart-filled[hidden], .cart-empty[hidden] { display: none; }

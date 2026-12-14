@@ -32,7 +32,7 @@
   height: fit-content;
   padding: 18px 18px 20px;
   border-radius: 22px;
-  background: #fff;
+  background: var(--paper);
   box-shadow: 0 14px 40px rgba(21, 0, 41, 0.08);
 }
 .bs-deal::before {
@@ -108,7 +108,7 @@
   min-width: 0;
   padding: 10px 6px 8px;
   border-radius: 12px;
-  background: #fff;
+  background: var(--paper);
   box-shadow: 0 4px 14px rgba(21, 0, 41, 0.06);
 }
 .bs-deal-timer-num {

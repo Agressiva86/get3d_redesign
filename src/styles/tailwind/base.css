@@ -49,6 +49,8 @@
 
 * { box-sizing: border-box; }
 html {
+  color-scheme: light;
+  background: var(--paper);
   scroll-behavior: smooth;
   --sb-track-color: var(--stone-50);
   --sb-thumb-color: var(--accent);
@@ -74,7 +76,7 @@ html {
 }
 body {
   margin: 0;
-  background: #fff;
+  background: var(--paper);
   color: var(--gray);
   font-family: var(--sans);
   font-weight: 300;
@@ -82,7 +84,6 @@ body {
   line-height: 1.6;
 }
 strong, b { font-weight: 400; }
-body.is-soft { background: var(--stone-50); }
 img, svg { display: block; max-width: 100%; }
 button, input { font: inherit; }
 a { color: inherit; text-decoration: none; }

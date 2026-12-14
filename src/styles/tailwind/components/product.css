@@ -95,7 +95,7 @@
     width: 100%;
     border: 1px solid var(--stone-200);
     border-radius: 18px;
-    background: #fff;
+    background: var(--paper);
     overflow: hidden;
   }
 
@@ -111,7 +111,7 @@
     gap: 16px;
     padding: 16px 18px;
     border: 0;
-    background: #fff;
+    background: var(--paper);
     font-family: var(--heading);
     font-size: 16px;
     font-weight: 500;
@@ -123,7 +123,7 @@
 
   .product-gallery-downloads-trigger:hover,
   .product-gallery-downloads-trigger:focus-visible {
-    background: #fff;
+    background: var(--paper);
     outline: none;
   }
 
@@ -228,7 +228,7 @@
     padding: 0;
     border: 1px solid var(--stone-200);
     border-radius: 10px;
-    background: #fff;
+    background: var(--paper);
     color: var(--ink);
     cursor: pointer;
     transition:
@@ -296,7 +296,7 @@
   .product-gallery-main-nav:hover,
   .product-gallery-main-nav:focus-visible {
     border-color: var(--stone-300);
-    background: #fff;
+    background: var(--paper);
     outline: none;
   }
 
@@ -615,7 +615,7 @@
     max-height: min(78vh, 840px);
     object-fit: contain;
     border-radius: 12px;
-    background: #fff;
+    background: var(--paper);
   }
 
   .product-gallery-lightbox-nav {
@@ -817,7 +817,7 @@
     flex: none;
     border: 1px solid var(--stone-200);
     border-radius: calc(48px * 0.25);
-    background: #fff;
+    background: var(--paper);
     overflow: hidden;
   }
 
@@ -828,7 +828,7 @@
     min-height: 48px;
     padding: 0;
     border: 0;
-    background: #fff;
+    background: var(--paper);
     font-size: 20px;
     line-height: 1;
     color: var(--ink);
@@ -847,7 +847,7 @@
     padding: 0 4px;
     border: 0;
     border-inline: 1px solid var(--stone-200);
-    background: #fff;
+    background: var(--paper);
     font-family: inherit;
     font-size: 15px;
     font-weight: 600;
@@ -1037,7 +1037,7 @@
     padding: 14px 14px 36px;
     border: 1px solid var(--stone-200);
     border-radius: 14px;
-    background: #fff;
+    background: var(--paper);
     cursor: pointer;
     transition:
       border-color 0.2s ease,
@@ -1153,7 +1153,7 @@
   .product-buybox-block {
     padding: 16px 18px;
     border-bottom: 1px solid var(--stone-200);
-    background: #fff;
+    background: var(--paper);
   }
 
   .product-buybox-cta {
@@ -1260,7 +1260,7 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    background: #fff;
+    background: var(--paper);
     border-bottom: 1px solid var(--stone-200);
     font-size: 14px;
     line-height: 1.35;
@@ -1362,7 +1362,7 @@
     padding: 8px 16px;
     border-radius: calc(52px * 0.25);
     border: 1px solid var(--stone-200);
-    background: #fff;
+    background: var(--paper);
     font-size: 15px;
     font-weight: 500;
     transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -1380,7 +1380,7 @@
     padding: 20px 22px 22px;
     border: 1px solid var(--stone-200);
     border-radius: 18px;
-    background: #fff;
+    background: var(--paper);
   }
 
   .product-cross-sell-title {
@@ -1883,7 +1883,7 @@
     border-radius: 14px;
     padding: 12px 14px;
     font: inherit;
-    background: #fff;
+    background: var(--paper);
   }
 
   .product-expert-field input:focus-visible,

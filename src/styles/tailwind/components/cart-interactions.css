@@ -19,7 +19,7 @@
   height: 26px;
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--paper);
 }
 .empty {
   color: var(--muted);

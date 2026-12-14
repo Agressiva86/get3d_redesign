@@ -156,16 +156,48 @@
   const tone = document.querySelector(".tone-btn");
   const accountTone = document.getElementById("account-tone");
   const toneState = document.getElementById("tone-state");
-  const setTone = (on) => {
-    document.body.classList.toggle("is-soft", on);
-    tone?.setAttribute("aria-pressed", String(on));
-    accountTone?.setAttribute("aria-pressed", String(on));
-    if (toneState) toneState.textContent = on ? "Włączone" : "Wyłączone";
+  const themeKey = "get3d-theme";
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const systemTheme = () =>
+    window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const storedTheme = () => {
+    try {
+      const saved = localStorage.getItem(themeKey);
+      return saved === "light" || saved === "dark" ? saved : null;
+    } catch {
+      return null;
+    }
   };
-  tone?.addEventListener("click", () => setTone(!document.body.classList.contains("is-soft")));
+  const currentTheme = () =>
+    document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  const applyTheme = (theme) => {
+    const dark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.style.colorScheme = theme;
+    tone?.setAttribute("aria-pressed", String(dark));
+    tone?.setAttribute("aria-label", dark ? "Włącz jasny motyw" : "Włącz ciemny motyw");
+    accountTone?.setAttribute("aria-pressed", String(dark));
+    accountTone?.setAttribute("aria-label", dark ? "Włącz jasny motyw" : "Włącz ciemny motyw");
+    if (toneState) toneState.textContent = dark ? "Ciemny" : "Jasny";
+    if (themeMeta) themeMeta.setAttribute("content", dark ? "#111019" : "#ffffff");
+  };
+  const setTheme = (theme, persist) => {
+    applyTheme(theme);
+    if (!persist) return;
+    try {
+      localStorage.setItem(themeKey, theme);
+    } catch {}
+  };
+  applyTheme(storedTheme() || currentTheme() || systemTheme());
+  const toggleTheme = () => setTheme(currentTheme() === "dark" ? "light" : "dark", true);
+  tone?.addEventListener("click", toggleTheme);
   accountTone?.addEventListener("click", (event) => {
     event.stopPropagation();
-    setTone(!document.body.classList.contains("is-soft"));
+    toggleTheme();
+  });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+    if (storedTheme()) return;
+    applyTheme(event.matches ? "dark" : "light");
   });
 
   burger.addEventListener("click", () => {

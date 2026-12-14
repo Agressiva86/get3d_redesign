@@ -1,6 +1,7 @@
 @import "./theme.css";
 @import "./fonts.css";
 @import "./base.css";
+@import "./theme-mode.css";
 @import "./components/layout.css";
 @import "./components/primitives.css";
 @import "./components/header-icons.css";

@@ -7,7 +7,7 @@
   margin-right: auto;
 }
 .sheet {
-  background: #fff;
+  background: var(--paper);
   margin: 0;
   overflow: clip;
 }

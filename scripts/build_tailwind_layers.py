@@ -98,7 +98,7 @@ def apply_base_enhancements(typography_block: str) -> str:
     return typography_block.replace(
         """body {
   margin: 0;
-  background: #fff;
+  background: var(--paper);
   color: var(--gray);
   font-family: var(--sans);
   font-weight: 300;
@@ -106,8 +106,11 @@ def apply_base_enhancements(typography_block: str) -> str:
   line-height: 1.6;
 }""",
         """body {
-  @apply m-0 bg-white font-sans text-base font-light leading-relaxed text-stone-600;
+  @apply m-0 bg-paper font-sans text-base font-light leading-relaxed text-stone-600;
 }""",
+    ).replace(
+        "body.is-soft { background: var(--stone-50); }\n",
+        "",
     ).replace(
         """h1, h2, h3, h4, h5, h6 {
   font-family: var(--heading);
@@ -209,6 +212,8 @@ def main() -> None:
   --color-ink: #150029;
   --color-ink-soft: #2d1b42;
   --color-paper: #ffffff;
+  --color-dark: #2d1b42;
+  --color-dark-2: #220d37;
 
   --breakpoint-nav: 61.25rem;
   --breakpoint-lg: 73.75rem;
@@ -295,6 +300,7 @@ def main() -> None:
         '@import "./theme.css";',
         '@import "./fonts.css";',
         '@import "./base.css";',
+        '@import "./theme-mode.css";',
         '@import "./components/layout.css";',
         '@import "./components/primitives.css";',
         '@import "./components/header-icons.css";',
