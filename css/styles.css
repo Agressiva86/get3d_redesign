@@ -113,6 +113,8 @@
 
 * { box-sizing: border-box; }
 html {
+  color-scheme: light;
+  background: var(--paper);
   scroll-behavior: smooth;
   --sb-track-color: var(--stone-50);
   --sb-thumb-color: var(--accent);
@@ -188,7 +190,7 @@ p { margin: 0; }
   margin-right: auto;
 }
 .sheet {
-  background: #fff;
+  background: var(--paper);
   margin: 0;
   overflow: clip;
 }

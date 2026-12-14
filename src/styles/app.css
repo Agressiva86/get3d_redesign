@@ -4,6 +4,5 @@
 /* Breakpoint sklepu (nawigacja / layout, jak dawne 980px) */
 @custom-variant nav (@media (width >= 61.25rem));
 @custom-variant max-nav (@media (width < 61.25rem));
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @import "./tailwind/index.css";

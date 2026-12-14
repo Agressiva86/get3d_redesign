@@ -233,6 +233,10 @@ def main() -> None:
     def line_index(pred) -> int:
         return next(i for i, line in enumerate(lines) if pred(line))
 
+    root_start = line_index(lambda l: l.startswith(":root {"))
+    typography_start = line_index(lambda l: l.startswith("body {"))
+    layout_start = line_index(lambda l: l.startswith(".wrap,"))
+    primitives_start = line_index(lambda l: l.startswith(".btn,"))
     header_start = line_index(lambda l: l.startswith("/* Header */"))
     hero_start = line_index(lambda l: l.startswith("/* Hero */"))
     cat_picks_start = line_index(lambda l: l.startswith(".cat-picks {"))
@@ -249,10 +253,10 @@ def main() -> None:
     makers_start = line_index(lambda l: l.startswith(".makers {"))
     faq_block_start = line_index(lambda l: l.startswith(".faq {"))
 
-    root_tokens = "".join(lines[65:139])
-    typography = apply_base_enhancements("".join(lines[139:181]))
-    layout = "".join(lines[183:196])
-    primitives = "".join(lines[196:header_start])
+    root_tokens = "".join(lines[root_start:typography_start])
+    typography = apply_base_enhancements("".join(lines[typography_start:layout_start]))
+    layout = "".join(lines[layout_start:primitives_start])
+    primitives = "".join(lines[primitives_start:header_start])
     write(OUT / "base.css", wrap("base", root_tokens + typography))
     write(OUT / "components" / "layout.css", wrap("components", layout))
     write(OUT / "components" / "primitives.css", wrap("components", primitives))

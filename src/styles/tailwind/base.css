@@ -75,13 +75,7 @@ html {
   }
 }
 body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--gray);
-  font-family: var(--sans);
-  font-weight: 300;
-  font-size: 16px;
-  line-height: 1.6;
+  @apply m-0 bg-paper font-sans text-base font-light leading-relaxed text-stone-600;
 }
 strong, b { font-weight: 400; }
 img, svg { display: block; max-width: 100%; }
