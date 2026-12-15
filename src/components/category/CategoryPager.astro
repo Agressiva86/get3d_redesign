@@ -20,7 +20,7 @@ const to = Math.min(pageSize, total);
   <div class="category-listing-pager-controls">
     <label class="category-listing-pager-field">
       <span>Sortuj:</span>
-      <select data-category-sort aria-label="Sortowanie produktów">
+      <select class="get3d-select get3d-select--sm" data-category-sort aria-label="Sortowanie produktów">
         {categorySortOptions.map((opt) => (
           <option value={opt.value}>{opt.label}</option>
         ))}
@@ -28,7 +28,7 @@ const to = Math.min(pageSize, total);
     </label>
     <label class="category-listing-pager-field">
       <span>Na stronie:</span>
-      <select data-category-pagesize aria-label="Liczba produktów na stronie">
+      <select class="get3d-select get3d-select--sm" data-category-pagesize aria-label="Liczba produktów na stronie">
         {pageSizeOptions.map((size) => (
           <option value={size} selected={size === pageSize}>{size}</option>
         ))}

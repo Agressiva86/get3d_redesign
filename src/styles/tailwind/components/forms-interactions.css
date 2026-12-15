@@ -1,0 +1,41 @@
+.get3d-select-list {
+  opacity: 0;
+  transform: translateY(4px);
+  transform-origin: top center;
+  pointer-events: none;
+  transition:
+    opacity 0.16s ease,
+    transform 0.18s ease,
+    visibility 0.18s allow-discrete;
+  visibility: hidden;
+}
+
+.get3d-select-list.is-flip {
+  transform-origin: bottom center;
+}
+
+.get3d-select-wrap.is-open .get3d-select-list {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  visibility: visible;
+  transition:
+    opacity 0.2s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.28s allow-discrete;
+}
+
+@starting-style {
+  .get3d-select-wrap.is-open .get3d-select-list {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .get3d-select-trigger-chevron,
+  .get3d-select-list,
+  .get3d-select-wrap.is-open .get3d-select-list {
+    transition: none;
+  }
+}

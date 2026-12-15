@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "sync:css": "python scripts/build_tailwind_layers.py",
-    "sync:js": "node -e \"import fs from 'fs'; import path from 'path'; const cp=(s,d)=>{fs.mkdirSync(path.dirname(d),{recursive:true});fs.copyFileSync(s,d);}; cp('js/main.js','public/js/main.js'); cp('js/category-listing.js','public/js/category-listing.js'); cp('js/styleguide.js','public/js/styleguide.js'); cp('styleguide.html','public/styleguide.html'); cp('css/styles.css','public/css/styles.css'); cp('css/styleguide.css','public/css/styleguide.css'); cp('src/styles/tailwind/theme-mode.css','css/theme-mode.css'); cp('css/theme-mode.css','public/css/theme-mode.css');\"",
+    "sync:js": "node -e \"import fs from 'fs'; import path from 'path'; const cp=(s,d)=>{fs.mkdirSync(path.dirname(d),{recursive:true});fs.copyFileSync(s,d);}; cp('js/main.js','public/js/main.js'); cp('js/get3d-select.js','public/js/get3d-select.js'); cp('js/category-listing.js','public/js/category-listing.js'); cp('js/styleguide.js','public/js/styleguide.js'); cp('styleguide.html','public/styleguide.html'); cp('css/styles.css','public/css/styles.css'); cp('css/styleguide.css','public/css/styleguide.css'); cp('src/styles/tailwind/theme-mode.css','css/theme-mode.css'); cp('css/theme-mode.css','public/css/theme-mode.css');\"",
     "build:favicons": "node scripts/build_favicons.mjs",
     "build": "npm run sync:css && python scripts/sync_public_assets.py && npm run sync:js && npm run build:favicons && astro build",
     "preview": "astro preview",

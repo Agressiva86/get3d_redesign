@@ -35,6 +35,8 @@ SECTION_INTERACTIONS = {
 
 # Komponenty spoza monolitu styles.css (np. widok produktu WooCommerce).
 EXTRA_COMPONENT_IMPORTS = (
+    "forms.css",
+    "forms-interactions.css",
     "ai-photo-badge.css",
     "poradniki.css",
     "product.css",

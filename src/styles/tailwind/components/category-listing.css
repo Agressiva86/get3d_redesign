@@ -93,22 +93,8 @@
     white-space: nowrap;
   }
 
-  .category-listing-pager-field select {
-    --btn-h: 36px;
-    min-height: var(--btn-h);
-    border: 1px solid var(--color-stone-200);
-    border-radius: calc(var(--btn-h) * 0.25);
-    background: var(--paper);
-    padding: 0 12px;
-    font-family: inherit;
-    font-size: 14px;
-    color: var(--color-ink);
-    cursor: pointer;
-  }
-
-  .category-listing-pager-field select:focus-visible {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 2px;
+  .category-listing-pager-field .get3d-select-wrap:has([data-category-pagesize]) {
+    min-width: 4.25rem;
   }
 
   .category-listing-pages {

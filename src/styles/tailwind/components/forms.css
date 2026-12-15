@@ -1,0 +1,192 @@
+@layer components {
+  .get3d-select-wrap,
+  select.get3d-select {
+    --get3d-select-h: 44px;
+    --get3d-select-fs: 15px;
+    --get3d-select-pad-x: 12px;
+    --get3d-select-radius: calc(var(--get3d-select-h) * 0.25);
+    --get3d-select-chevron-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='black' d='m4.25 6.25 3.75 3.75 3.75-3.75'/%3E%3C/svg%3E");
+  }
+
+  .get3d-select-wrap.get3d-select--sm,
+  select.get3d-select.get3d-select--sm {
+    --get3d-select-h: 36px;
+    --get3d-select-fs: 14px;
+    --get3d-select-pad-x: 10px;
+  }
+
+  .get3d-select-wrap {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    min-width: 0;
+  }
+
+  select.get3d-select {
+    width: 100%;
+    min-height: var(--get3d-select-h);
+    border: 1px solid var(--stone-200);
+    border-radius: var(--get3d-select-radius);
+    background-color: var(--paper);
+    padding: 0 calc(var(--get3d-select-pad-x) + 22px) 0 var(--get3d-select-pad-x);
+    font-family: var(--display);
+    font-size: var(--get3d-select-fs);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+    cursor: pointer;
+    appearance: none;
+  }
+
+  select.get3d-select:not(.get3d-select-native) {
+    background-image: var(--get3d-select-chevron-shape);
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px 16px;
+    filter: none;
+  }
+
+  select.get3d-select:hover:not(:disabled) {
+    border-color: var(--stone-300);
+  }
+
+  select.get3d-select:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  select.get3d-select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  select.get3d-select option {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .get3d-select-wrap.is-enhanced .get3d-select-native {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .get3d-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: var(--get3d-select-h);
+    border: 1px solid var(--stone-200);
+    border-radius: var(--get3d-select-radius);
+    background-color: var(--paper);
+    padding: 0 calc(var(--get3d-select-pad-x) + 4px) 0 var(--get3d-select-pad-x);
+    font-family: var(--display);
+    font-size: var(--get3d-select-fs);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .get3d-select-trigger:hover:not(:disabled) {
+    border-color: var(--stone-300);
+  }
+
+  .get3d-select-trigger:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .get3d-select-trigger:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .get3d-select-trigger-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .get3d-select-trigger-chevron {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    background-color: var(--ink);
+    mask: var(--get3d-select-chevron-shape) center / contain no-repeat;
+    -webkit-mask: var(--get3d-select-chevron-shape) center / contain no-repeat;
+    transition: transform 0.2s ease;
+  }
+
+  .get3d-select-wrap.is-open .get3d-select-trigger-chevron {
+    transform: rotate(180deg);
+  }
+
+  .get3d-select-list {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: auto;
+    z-index: 40;
+    box-sizing: border-box;
+    min-width: 100%;
+    width: max-content;
+    max-width: min(22rem, calc(100vw - 40px));
+    max-height: min(280px, 50vh);
+    margin: 0;
+    padding: 6px;
+    overflow: auto;
+    list-style: none;
+    border-radius: 14px;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--stone-200);
+  }
+
+  .get3d-select-list.is-flip {
+    top: auto;
+    bottom: calc(100% + 6px);
+  }
+
+  .get3d-select-option {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    padding: 9px 14px;
+    white-space: nowrap;
+    font-family: inherit;
+    font-size: var(--get3d-select-fs);
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .get3d-select-option:hover,
+  .get3d-select-option:focus-visible {
+    background: var(--cream);
+    outline: none;
+  }
+
+  .get3d-select-option[aria-selected="true"] {
+    background: var(--stone-100);
+    font-weight: 500;
+  }
+
+  .get3d-select-option[aria-selected="true"]:hover {
+    background: var(--stone-100);
+  }
+}
